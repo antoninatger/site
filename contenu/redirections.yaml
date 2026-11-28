@@ -19,6 +19,8 @@
 /cv/: /a-propos/
 /conseils-decriture/: /blog/conseils-d-ecriture/
 /categories/: /blog/
+# ancienne page Formations (doublon des fiches enseignants et entreprise), fusionnée dans Interventions le 28/11/2026
+/formations/: /interventions/#adultes
 # anciennes catégories WordPress
 /category/uncategorized/: /blog/
 /category/actualites/: /blog/actualites/

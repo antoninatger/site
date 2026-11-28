@@ -20,7 +20,7 @@ photo_legende: Intervention « Fake News et esprit critique » au collège Jean 
 portes:
   - { titre: "Je suis enseignant·e, CPE ou professeur·e-documentaliste", url: "/interventions/#scolaire" }
   - { titre: "Je programme pour une médiathèque, un centre social, une association", url: "/interventions/#scolaire" }
-  - { titre: "Je forme une équipe en entreprise ou en collectivité", url: "/formations/#entreprise" }
+  - { titre: "Je forme une équipe en entreprise ou en collectivité", url: "/interventions/formation-entreprise/" }
 
 # Le texte qui s'allume mot à mot. Les passages entre <em> et </em> passent en couleur.
 manifeste_titre: Le but de mon intervention

@@ -3,7 +3,7 @@ titre: "Formation enseignants : l'esprit critique en classe"
 titre_seo: "Formation enseignants : esprit critique et fake news en classe"
 sous_titre: Une formation gratuite en ligne, et une version sur place pour les équipes
 duree: 1 h 15 en ligne ; une demi-journée sur place
-publics: [Enseignants, CPE, Professeurs-documentalistes, Formateurs]
+publics: [Enseignants, CPE, Professeurs-documentalistes, Animateurs, Formateurs]
 groupe: adultes
 ordre: 20
 distance: true
@@ -29,3 +29,7 @@ Les professeurs sont de plus en plus sollicités pour enseigner l'esprit critiqu
 Une demi-journée en établissement, à la demande d'un chef d'établissement, d'une EAFC ou d'un atelier Canopé : la formation ci-dessus, augmentée d'un temps de pratique sur les jeux pédagogiques, d'un travail sur les situations vécues par l'équipe (l'élève complotiste, le parent qui conteste, le débat qui dérape) et d'un module sur l'humilité épistémique : et si c'était vous qui changiez d'avis ? Les enseignants repartent avec l'accès aux jeux pour l'année et des séquences prêtes à l'emploi.
 
 Elle existe aussi en anglais, *Critical Thinking & Media Literacy for Education Staff*, donnée en Croatie.
+
+## Pour les animateurs et l'éducation populaire {#animateurs}
+
+Une journée pour comprendre les mécanismes de la désinformation et des biais cognitifs, et surtout repartir avec une méthode et des jeux prêts à l'emploi pour animer soi-même des séances avec les jeunes. Construite à partir d'un [parcours de six séances](/parcours/#perpignan) conçu et animé pour des CM1-CM2 avec l'ALAE Georges Dagneaux (Léo Lagrange, Perpignan).

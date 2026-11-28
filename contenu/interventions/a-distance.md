@@ -13,6 +13,7 @@ materiel: Un vidéoprojecteur, le son, et une connexion stable ; je fournis le l
 ou: Partout, y compris à l'étranger
 programmes: [ADAGE (format « à distance »), AEFE, Mission laïque française]
 description: "Fake news, désinformation, arnaques, rhétorique : quatre interventions existent en version à distance, aussi interactives que sur place, sans frais de déplacement."
+liste_attente: true
 visuel: /images/interventions/a-distance.jpg
 visuel_alt: "Antonin Atger devant un public qui filme avec un téléphone et des enfants qui lèvent la main"
 ---

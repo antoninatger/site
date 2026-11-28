@@ -37,7 +37,7 @@ La désinformation abîme la confiance entre les habitants et leurs institutions
 
 - **Former les agents** : [information et désinformation](/interventions/formation-entreprise/) pour les équipes et les encadrants, ou une variante sur le climat pour les services environnement et transition.
 - **Sensibiliser les habitants** : des conférences grand public dans vos médiathèques et centres sociaux ([pour les médiathèques](/pour/mediatheques/)), sur les fake news, les [arnaques en ligne](/interventions/arnaques-en-ligne/) ou la [désinformation climatique](/interventions/fake-news-environnement/).
-- **Les jeunes et les animateurs** : des ateliers pour les structures jeunesse, et une [journée de formation pour les animateurs](/formations/#animateurs) qui repartent avec une méthode et des jeux prêts à l'emploi.
+- **Les jeunes et les animateurs** : des ateliers pour les structures jeunesse, et une [journée de formation pour les animateurs](/interventions/formation-enseignants/#animateurs) qui repartent avec une méthode et des jeux prêts à l'emploi.
 - **Un projet sur un territoire** : un [parcours sur plusieurs mois](/parcours/), avec des classes, une médiathèque et une restitution publique.
 
 <p><a class="btn btn--primary" href="/contact/">Parlons de votre projet</a></p>

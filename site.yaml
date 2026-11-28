@@ -12,7 +12,6 @@ image_par_defaut: /images/site/partage.jpg      # image de partage (Open Graph) 
 
 menu:
   - { titre: Interventions, url: /interventions/ }
-  - { titre: Formations, url: /formations/ }
   - { titre: Jeux et outils, url: /jeux/ }
   - { titre: Livres, url: /livres/ }
   - { titre: Blog, url: /blog/ }
@@ -27,7 +26,6 @@ pied:
         - { titre: Toutes les interventions, url: /interventions/ }
         - { titre: Parcours et projets sur mesure, url: /parcours/ }
         - { titre: Interventions à distance, url: /interventions/a-distance/ }
-        - { titre: Formations, url: /formations/ }
     - titre: Pour vous
       liens:
         - { titre: "Écoles, collèges, lycées", url: /pour/etablissements-scolaires/ }

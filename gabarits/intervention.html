@@ -30,6 +30,7 @@
       {% if page.photo %}<figure class="photo"><img src="{{ page.photo }}" alt="{{ page.photo_alt or '' }}" width="1600" height="1067">{% if page.photo_legende %}<figcaption>{{ page.photo_legende }}</figcaption>{% endif %}</figure>{% endif %}
       {% if page.video %}{{ youtube(page.video, page.titre) | safe }}{% endif %}
       {{ page.html | safe }}
+      {% if page.liste_attente %}{% include "_liste_attente.html" %}{% endif %}
       {% if page.programmes %}
       <h2>S'inscrit dans</h2>
       <div class="tags">{% for p in page.programmes %}<span class="tag">{{ p }}</span>{% endfor %}</div>
