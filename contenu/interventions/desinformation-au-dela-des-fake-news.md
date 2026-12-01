@@ -8,7 +8,7 @@ groupe: scolaire
 ordre: 2
 adage: true
 distance: true
-video: HLEhkhCJCyw
+video: SfVkdgvUeJg
 programmes: [EMI, EMC, SNT, HGGSP]
 description: "Et si l'on pouvait vous tromper sans jamais vous mentir ? Astroturfing, fabrique du doute, mute news : la suite de « Fake news et esprit critique », pour le lycée et le supérieur."
 visuel: /images/interventions/desinformation-au-dela-des-fake-news.jpg
