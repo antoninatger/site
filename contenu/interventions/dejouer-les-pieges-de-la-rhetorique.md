@@ -8,6 +8,7 @@ groupe: scolaire
 ordre: 3
 adage: true
 distance: true
+video: HLEhkhCJCyw
 programmes: [EMC, EMI, Français, Grand oral]
 description: "Si les mots sont une arme, la rhétorique est l'art de s'en servir. Un atelier très interactif pour comprendre la persuasion, repérer les sophismes et débattre honnêtement."
 visuel: /images/interventions/dejouer-les-pieges-de-la-rhetorique.jpg
