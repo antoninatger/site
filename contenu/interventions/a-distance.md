@@ -16,7 +16,6 @@ description: "Fake news, désinformation, arnaques, rhétorique : quatre interve
 liste_attente: true
 visuel: /images/interventions/a-distance.jpg
 visuel_alt: "Antonin Atger devant un public qui filme avec un téléphone et des enfants qui lèvent la main"
-script: /static/js/demo-direct.js
 ---
 
 Je suis basé à Lyon et je me déplace partout en France, mais tout le monde ne peut pas faire venir un intervenant. Quatre interventions existent donc en version à distance : [Fake news et esprit critique](/interventions/fake-news-et-esprit-critique/), [Désinformation : comment manipuler l’opinion](/interventions/desinformation-au-dela-des-fake-news/), [Se protéger des arnaques en ligne](/interventions/arnaques-en-ligne/) et [Déjouer les pièges de la rhétorique](/interventions/dejouer-les-pieges-de-la-rhetorique/).
@@ -47,47 +46,19 @@ Pas de panique, ça marche très bien. Je fais beaucoup d'interventions en dista
 </section>
 </div>
 
-<figure class="demo-direct" data-demo-direct="1" aria-label="Animation : un étudiant vote depuis son téléphone, le vote arrive sur la présentation, puis des commentaires d'étudiants s'affichent">
-<div class="demo-direct__scene">
-<div class="dd-ecran" aria-hidden="true">
-<div class="dd-ecran__barre"><span></span><span></span><span></span><b>Cours à distance</b><i class="dd-qr"><span class="dd-qr__code"></span>Votez sur votre écran</i></div>
-<div class="dd-diapo dd-diapo--vote">
-<p class="dd-titre">Le scandale du Watergate</p>
-<p class="dd-consigne">Théorie du complot, ou complot réel ?</p>
-<ul class="dd-options">
-<li>Théorie du complot</li>
-<li class="dd-cible">Complot réel<span class="dd-plus">+1</span></li>
-<li>Ni l'un ni l'autre</li>
-</ul>
-</div>
-<div class="dd-diapo dd-diapo--mur">
-<p class="dd-titre">Votre avis sur le cours</p>
-<ul class="dd-mur">
-<li class="dd-c1">Clair, efficace, participatif. Le cours était agréable même avec le distanciel (c'est dire !)</li>
-<li class="dd-c2">J'ai beaucoup aimé les interactions et les votes, qui ont rendu le cours beaucoup plus vivant.</li>
-<li class="dd-c3">Vraiment parfait, c'était très interactif.</li>
-<li class="dd-c4">Le seul cours qui a retenu à 100 % mon attention, du début jusqu'à la fin.</li>
-</ul>
-</div>
-</div>
-<div class="dd-tel" aria-hidden="true">
-<div class="dd-tel__haut"></div>
-<div class="dd-tel__vote">
-<p class="dd-tel__q">Le scandale du Watergate</p>
-<p class="dd-tel__b">Théorie du complot</p>
-<p class="dd-tel__b dd-tel__b--cible">Complot réel<span class="dd-doigt"></span></p>
-<p class="dd-tel__b">Ni l'un ni l'autre</p>
-<p class="dd-tel__ok">✓ Vote envoyé</p>
-</div>
-<div class="dd-tel__com">
-<p class="dd-tel__q">Votre avis sur le cours</p>
-<p class="dd-tel__champ">Le seul cours qui a retenu à 100 % mon attention<span class="dd-curseur"></span></p>
-<p class="dd-tel__envoyer">Envoyer</p>
-</div>
-</div>
-</div>
-<figcaption>Une vraie question du cours sur le complotisme donné à distance aux étudiants de master 2 MASNI d'Aix-Marseille Université (décembre 2026), et de vrais commentaires laissés par ces étudiants, anonymes. Les résultats des votes, eux, ne sont pas gardés : ils sont effacés après la séance.</figcaption>
+<figure class="video-direct">
+<video src="/images/interventions/distanciel/vote-en-direct.mp4" poster="/images/interventions/distanciel/vote-en-direct.jpg" width="1200" height="560" autoplay muted loop playsinline preload="metadata" aria-label="Démonstration : un participant vote et envoie un message depuis son ordinateur, les résultats et les messages s'affichent en direct sur la présentation"></video>
+<figcaption>Les vraies diapos de mon cours « Politique et complotisme », en mode « chacun sur son écran ». Pour cette démonstration, les votes, les réactions et les messages sont simulés.</figcaption>
 </figure>
+
+Ce qu'en ont dit les étudiants de master 2 d'Aix-Marseille Université, qui ont suivi ce cours à distance en décembre 2026 :
+
+<div class="retours-distanciel">
+<figure class="avis"><blockquote>Merci aussi pour le format du cours avec les votes, qui ont permis à ces quelques heures d'être vivantes malgré le distanciel !</blockquote><figcaption>Étudiant·e en master 2, Aix-Marseille Université · <b>19/20</b></figcaption></figure>
+<figure class="avis"><blockquote>Superbe intervention, vous avez adapté le contenu aux modalités du distanciel et on a vécu un cours dynamique et engageant !</blockquote><figcaption>Étudiant·e en master 2, Aix-Marseille Université · <b>18/20</b></figcaption></figure>
+<figure class="avis"><blockquote>Clair, efficace, participatif. Le cours était agréable même avec le distanciel (c'est dire !)</blockquote><figcaption>Étudiant·e en master 2, Aix-Marseille Université · <b>18/20</b></figcaption></figure>
+<figure class="avis"><blockquote>Le seul cours qui a retenu à 100 % mon attention, du début jusqu'à la fin.</blockquote><figcaption>Étudiant·e en master 2, Aix-Marseille Université</figcaption></figure>
+</div>
 
 ## Comment ça se passe
 

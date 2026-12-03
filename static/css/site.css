@@ -803,45 +803,6 @@ a.jeu-card--image:hover .jeu-card__visuel::after { transition: transform .9s eas
 .format-distance h3 { margin: 0 0 .4em; }
 .format-distance p { font-size: 1rem; }
 .prose .format-distance__num { display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 0 0 8px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--serif); font-weight: 600; font-size: .95rem; }
-.demo-direct { margin: 1.6em 0 2.2em; }
-.demo-direct__scene { position: relative; display: grid; grid-template-columns: 1fr 26%; gap: 4%; align-items: center; padding: 22px; border-radius: 18px; background: linear-gradient(135deg, var(--sapin-clair, #e2f1ed), var(--bleu-clair, #e3f1f7) 55%, var(--rose-clair, #f8e8ed)); }
-.demo-direct figcaption { margin-top: 10px; font-size: .88rem; color: var(--ink-mute); }
-.dd-ecran { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: radial-gradient(120% 120% at 20% 0%, #1f3346, #0f1a24 70%); box-shadow: 0 14px 30px rgba(20, 34, 44, .22); color: #eef4f8; font-family: var(--sans); }
-.dd-ecran__barre { display: flex; align-items: center; gap: 5px; height: 8%; padding: 0 3%; background: rgba(255, 255, 255, .06); font-size: clamp(8px, 1.4vw, 11px); }
-.dd-ecran__barre span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
-.dd-ecran__barre b { margin-left: 6px; font-weight: 500; opacity: .7; }
-.dd-diapo { position: absolute; inset: 8% 0 0; padding: 4% 7%; opacity: 0; transition: opacity .5s ease; }
-.prose .dd-diapo p, .prose .dd-tel p { margin: 0; }
-.dd-titre { font-family: var(--serif); font-weight: 600; font-size: clamp(13px, 2.6vw, 24px); background: linear-gradient(90deg, var(--rose-nuit, #f0a3b8), var(--bleu-nuit, #7fc4e6)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.dd-consigne { margin-top: 1% !important; font-size: clamp(9px, 1.5vw, 13px); opacity: .75; }
-.prose ul.dd-options, .prose ul.dd-mur { list-style: none; margin: 4% 0 0; padding: 0; }
-.prose ul.dd-mur { margin-top: 3%; }
-.prose .dd-options li { position: relative; margin: 0 0 2.4%; padding: 2.2% 3.4%; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px; background: rgba(255, 255, 255, .05); font-size: clamp(9px, 1.6vw, 14px); transition: background .4s, border-color .4s; }
-.dd-plus { position: absolute; right: 3%; top: 50%; transform: translateY(-50%) scale(.4); opacity: 0; padding: 1px 8px; border-radius: 99px; background: var(--bleu-nuit, #7fc4e6); color: #0f1a24; font-weight: 700; font-size: .85em; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; }
-.dd-qr { margin-left: auto; display: flex; align-items: center; gap: 6px; font-style: normal; opacity: .75; }
-.dd-qr__code { width: clamp(9px, 1.4vw, 13px); aspect-ratio: 1; border-radius: 3px; background: conic-gradient(#fff 25%, #0f1a24 0 50%, #fff 0 75%, #0f1a24 0) 0 0 / 33% 33%, #fff; border: 1px solid #fff; }
-.prose .dd-mur li { margin: 0 0 1.6%; padding: 1.5% 2.6%; border-radius: 8px; background: rgba(255, 255, 255, .08); border-left: 3px solid var(--bleu-nuit, #7fc4e6); font-size: clamp(8px, 1.3vw, 12px); line-height: 1.3; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
-.prose .dd-mur li:nth-child(2n) { border-left-color: var(--rose-nuit, #f0a3b8); }
-.dd-tel { position: relative; aspect-ratio: 9 / 18.5; border-radius: 18px; border: 5px solid #14222c; background: #fff; box-shadow: 0 14px 30px rgba(20, 34, 44, .25); overflow: hidden; color: var(--ink); font-family: var(--sans); }
-.dd-tel__haut { width: 34%; height: 3%; margin: 4% auto 0; border-radius: 99px; background: #14222c; }
-.dd-tel__vote, .dd-tel__com { position: absolute; inset: 12% 8% 4%; opacity: 0; transition: opacity .45s ease; }
-.dd-tel__q { font-family: var(--serif); font-weight: 600; font-size: clamp(8px, 1.5vw, 13px); line-height: 1.2; margin-bottom: 10% !important; }
-.dd-tel__b { position: relative; margin-bottom: 7% !important; padding: 9% 6%; border-radius: 8px; border: 1px solid var(--border); font-size: clamp(7.5px, 1.3vw, 11px); text-align: center; transition: background .25s, color .25s, border-color .25s; }
-.dd-doigt { position: absolute; right: 12%; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: rgba(27, 106, 143, .35); box-shadow: 0 0 0 0 rgba(27, 106, 143, .4); opacity: 0; transform: scale(1.6); transition: opacity .25s, transform .25s; }
-.dd-tel__ok { margin-top: 10% !important; text-align: center; color: var(--ok); font-weight: 600; font-size: clamp(8px, 1.35vw, 12px); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
-.dd-tel__champ { min-height: 36%; padding: 7%; border: 1px solid var(--border); border-radius: 8px; font-size: clamp(7.5px, 1.3vw, 11px); line-height: 1.35; }
-.dd-curseur { display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--ink); animation: dd-clignote 1s steps(1) infinite; }
-@keyframes dd-clignote { 50% { opacity: 0; } }
-.dd-tel__envoyer { margin-top: 8% !important; padding: 7%; border-radius: 8px; background: var(--accent); color: #fff; text-align: center; font-weight: 600; font-size: clamp(7.5px, 1.3vw, 11px); }
-/* Les étapes (classes posées par demo-direct.js) */
-.demo-direct.s1 .dd-diapo--vote, .demo-direct.s1 .dd-tel__vote,
-.demo-direct.s2 .dd-diapo--mur, .demo-direct.s2 .dd-tel__com { opacity: 1; }
-.demo-direct.tap .dd-doigt { opacity: 1; transform: scale(1); }
-.demo-direct.envoye .dd-tel__b--cible { background: var(--accent); border-color: var(--accent); color: #fff; }
-.demo-direct.envoye .dd-tel__ok { opacity: 1; transform: none; }
-.demo-direct.envoye .dd-doigt { opacity: 0; }
-.prose .demo-direct.recu .dd-cible { background: rgba(127, 196, 230, .2); border-color: var(--bleu-nuit, #7fc4e6); }
-.demo-direct.recu .dd-plus { opacity: 1; transform: translateY(-50%) scale(1); }
-.prose .demo-direct.c1 .dd-c1, .prose .demo-direct.c2 .dd-c2, .prose .demo-direct.c3 .dd-c3, .prose .demo-direct.c4 .dd-c4 { opacity: 1; transform: none; }
-.demo-direct.fixe .dd-curseur { animation: none; }
-@media (max-width: 560px) { .demo-direct__scene { padding: 12px; grid-template-columns: 1fr 30%; gap: 3%; } .dd-ecran { aspect-ratio: 4 / 3.6; } .dd-tel { border-width: 3px; border-radius: 12px; } }
+.video-direct { margin: 1.6em 0 1.4em; }
+.video-direct video { display: block; width: 100%; height: auto; border-radius: 14px; background: #0d141e; box-shadow: 0 14px 30px rgba(20, 34, 44, .2); }
+.video-direct figcaption { margin-top: 10px; font-size: .88rem; color: var(--ink-mute); }
