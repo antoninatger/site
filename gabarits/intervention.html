@@ -92,4 +92,5 @@
   {% endif %}
 </div>
 <script src="/static/js/retours.js" defer></script>
+{% if page.script %}<script src="{{ page.script }}" defer></script>{% endif %}
 {% endblock %}

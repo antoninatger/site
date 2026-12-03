@@ -3,6 +3,150 @@
 # (ou colonnes « Sur le site » / « Texte pour le site » de l'Excel).
 retours:
 - type: prof
+  texte: Très bon pédagogue. Intervention très ludique avec un intervenant qui s'adapte très vite.
+  qui: Karine RATOEN, organisatrice
+  etablissement: Centre social La Maison des familles - Gentilly
+  mode: Présentiel
+  sujet: Fake News et esprit critique
+  cadre: Centre social
+  note: 20
+  date: '2026-12-02'
+- type: eleve
+  texte: Très dynamique, très clair, le plan était facile à suivre (parfois compliqué avec des profs de fac mdr)
+  qui: Élève de MASNI M2
+  etablissement: AMU
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 17
+  date: '2026-12-01'
+- type: eleve
+  texte: Très éclairante, bien amenée et délivrée
+  qui: Élève de M2 Masni
+  etablissement: Aix Marseille université
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 18
+  date: '2026-12-01'
+- type: eleve
+  texte: merci pour votre intervention ! je me souviendrais
+  qui: Élève de Master 2 Masni
+  etablissement: Aix marseille université
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 19
+  date: '2026-12-01'
+- type: eleve
+  texte: Ressenti très positif. J'ai apprécié le dynamisme de l'intervenant !
+  qui: Élève de M2 MASNI
+  etablissement: AMU
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 16
+  date: '2026-12-01'
+- type: eleve
+  texte: Merci beaucoup pour votre intervention ! J'ai beaucoup appris et le cours était vraiment intéressant. Merci aussi pour le format du cours avec les votes etc, qui ont permis à ces quelques heures d'être vivantes malgré le distanciel !
+  qui: Élève de MASNI Master 2
+  etablissement: Aix-Marseille Université (ALLSH)
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 19
+  date: '2026-12-01'
+- type: eleve
+  texte: Superbe intervention, vous avez adapté le contenu aux modalités du distanciel et on a vécu un cours dynamique et engageant !
+  qui: Élève de M2
+  etablissement: Aix Marseille Université
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 18
+  date: '2026-12-01'
+- type: eleve
+  texte: Clair, efficace, participatif. Le cours était agréable même avec le distanciel (c’est dire !)
+  qui: Élève de M2 Masni
+  etablissement: Université Aix-Marseille
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 18
+  date: '2026-12-01'
+- type: eleve
+  texte: Très heureux d’avoir eu l’opportunité d’avoir cours avec Monsieur ATGER ! Son intervention sur les sujets concernant la désinformation dans les médias mais aussi dans pleins d’autres domaines peu connus comme l’utilisation des complots et théories du complot furent vraiment très intéressantes, et…
+  qui: Élève de M2 MASNI
+  etablissement: Aix-Marseille Université
+  mode: Distanciel
+  sujet: Cours universitaires
+  cadre: Établissement scolaire
+  note: 20
+  date: '2026-12-01'
+- type: eleve
+  texte: Intervenant drôle et intéressant, le cours est participatif et ludique ce qui le rend très dynamique. C'est toujours un plaisir d'apprendre en s'amusant ! Merci :)
+  qui: Élève de M2 - MASNI
+  etablissement: Faculté ALLSH - Aix-Marseille Université
+  mode: Distanciel
+  sujet: Fake News et esprit critique
+  cadre: Établissement scolaire
+  note: 19
+  date: '2026-12-01'
+- type: jeu
+  texte: Bravo pour cette belle initiative. Découvert grâce à la revue " Science et pseudo science ".
+  qui: Partie de Fakemètre, niveau junior
+  etablissement: ''
+  mode: ''
+  sujet: Fakemètre
+  cadre: ''
+  note: null
+  date: '2026-11-27'
+- type: prof
+  texte: 'Excellente séance pour mes étudiants de BTS2 : très pédagogique, très interactive et jugée très utile par les étudiants eux-mêmes.'
+  qui: Valérie Menut, enseignante
+  etablissement: Lycée Victor Hugo - 53200 Château-gontier - académie de Nantes
+  mode: Distanciel
+  sujet: Fake News et esprit critique
+  cadre: Établissement scolaire
+  note: 18
+  date: '2026-11-25'
+- type: jeu
+  texte: Bien ! Efficace. Sujets intéressants sur lesquels on croit à tort tout savoir. Aide au débunkage de pseudo-consensus (y compris dans des domaiones auxquels je crois comme l'écologie...). Salutaire !
+  qui: Partie de Fakemètre, niveau pro
+  etablissement: ''
+  mode: ''
+  sujet: Fakemètre
+  cadre: ''
+  note: null
+  date: '2026-11-22'
+- type: jeu
+  texte: Bravo, super jeu très éducatif, je pense le proposer à mies élèves et un grand merci au créateur
+  qui: Partie de Fakemètre, niveau pro
+  etablissement: ''
+  mode: ''
+  sujet: Fakemètre
+  cadre: ''
+  note: null
+  date: '2026-11-17'
+- type: prof
+  texte: Une intervention tout à fait adaptée à un public scolaire dont le contenu peut aisément être réexploité en cours.
+  qui: Agnès DURO, enseignant
+  etablissement: Lycée Carriat Bourg en Bresse
+  mode: Présentiel
+  sujet: Fake News et esprit critique
+  cadre: Établissement scolaire
+  note: 17
+  date: '2026-11-10'
+- type: eleve
+  texte: Intervention au top, avec un animateur accessible, dynamique et bienveillant. Je ne me suis pas ennuyé, il y avait toujours de quoi attirer notre attention (anecdotes,vidéos, images...)
+  qui: Élève de 2emme année BTS MCO
+  etablissement: Lycée Carriat bourg-en-bresse
+  mode: Présentiel
+  sujet: Fake News et esprit critique
+  cadre: Établissement scolaire
+  note: 19
+  date: '2026-11-10'
+- type: prof
   texte: Une intervention de grande qualité et vraiment passionnante. Les élèves ont été très actifs et intéressés. Je souhaite renouveler l'expérience l'année prochaine.
   qui: Séverine Tournoux, enseignante
   etablissement: lycée de la Vallée de Chevreuse
@@ -111,6 +255,15 @@ retours:
   note: 18
   date: '2026-11-04'
 - type: eleve
+  texte: C'était très enrichissant, je ne me suis pas ennuyé
+  qui: Élève de Seconde 04
+  etablissement: Lycée de la Vallée de Chevreuse
+  mode: Présentiel
+  sujet: Fake News et esprit critique
+  cadre: Établissement scolaire
+  note: 20
+  date: '2026-11-04'
+- type: eleve
   texte: Présentation passionnante que je recommande fortement.
   qui: Élève de S04
   etablissement: Lycée de la Vallée de Chevreuse
@@ -173,6 +326,15 @@ retours:
   cadre: Établissement scolaire
   note: 18
   date: '2026-11-03'
+- type: eleve
+  texte: Je l'ai trouvé intéressent et bien expliqué.
+  qui: Élève de S7
+  etablissement: LVC
+  mode: Présentiel
+  sujet: Fake News et esprit critique
+  cadre: Établissement scolaire
+  note: 16
+  date: '2026-11-03'
 - type: jeu
   texte: Bravo, pas mal en apprend des choses en même temps de s'exercer
   qui: Partie de Fakemètre, niveau junior
@@ -200,165 +362,3 @@ retours:
   cadre: Établissement scolaire
   note: 18
   date: '2026-11-02'
-- type: jeu
-  texte: Ce jeu est super, on apprend beaucoup de choses
-  qui: Partie de Fakemètre, niveau junior
-  etablissement: ''
-  mode: ''
-  sujet: Fakemètre
-  cadre: ''
-  note: null
-  date: '2026-10-27'
-- type: prof
-  texte: L'intervenant était dynamique et passionnant. Les jeunes étaient encouragés à participer et ont aimé mener l'enquête, proposer leurs idées et donner leur avis.
-  qui: Léa HENNETEAU, organisatrice
-  etablissement: Espace Fontaines
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Centre social
-  note: 18
-  date: '2026-10-20'
-- type: prof
-  texte: Instructif pour les enfants et les organisateurs
-  qui: Aaliyah GROSSET, organisateur
-  etablissement: Maison de l'Europe
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Centre social
-  note: 17
-  date: '2026-10-20'
-- type: jeu
-  texte: Merci beaucoup pour ce super outil ! Je suis journaliste spécialisée en éducation aux médias et ce jeu me sera très utile pour illustrer mes propos concernant les fausses informations, la vérification et les sources :)
-  qui: Partie de Fakemètre, niveau junior
-  etablissement: ''
-  mode: ''
-  sujet: Fakemètre
-  cadre: ''
-  note: null
-  date: '2026-10-19'
-- type: jeu
-  texte: Bravo pour l'idée et le contenu
-  qui: Partie de Fakemètre, niveau junior
-  etablissement: ''
-  mode: ''
-  sujet: Fakemètre
-  cadre: ''
-  note: null
-  date: '2026-10-19'
-- type: eleve
-  texte: Merci pour cette intervention autour des fake news et de l’esprit critique. Cette intervention pousse à se questionner et à porter un regard différent sur les informations qui nous entourent au quotidien.
-  qui: Élève de DECESF
-  etablissement: Lycée Notre Dame Le Ménimur
-  mode: Distanciel
-  sujet: Fake News et esprit critique
-  cadre: Établissement scolaire
-  note: 20
-  date: '2026-10-14'
-- type: eleve
-  texte: Bonne interactivité , fluide , intéressant
-  qui: Élève de BTS SP3S
-  etablissement: Notre Dame De Menimur a Vannes
-  mode: Distanciel
-  sujet: Fake News et esprit critique
-  cadre: Établissement scolaire
-  note: 17
-  date: '2026-10-14'
-- type: eleve
-  texte: Intervention très intéressante et interactive. Merci
-  qui: Élève de BTS SP3S 2
-  etablissement: Pôle sup Notre-Dame Le Ménimur
-  mode: Distanciel
-  sujet: Fake News et esprit critique
-  cadre: Établissement scolaire
-  note: 17
-  date: '2026-10-14'
-- type: jeu
-  texte: jeu d'utilité publique ! super travail
-  qui: Partie de Fakemètre, niveau junior
-  etablissement: ''
-  mode: ''
-  sujet: Fakemètre
-  cadre: ''
-  note: null
-  date: '2026-10-14'
-- type: jeu
-  texte: Bravo et merci
-  qui: Partie de Fakemètre, niveau junior
-  etablissement: ''
-  mode: ''
-  sujet: Fakemètre
-  cadre: ''
-  note: null
-  date: '2026-10-12'
-- type: prof
-  texte: Echange très intéressant, qui parvient à être solide sur les notions tout en cherchant des exemples ou des anecdotes simples et parlantes
-  qui: Marie-Charlotte Damasco, enseignante
-  etablissement: Collège Joliot-Curie
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Établissement scolaire
-  note: 18
-  date: '2026-10-08'
-- type: prof
-  texte: Votre conférence fut très appréciée par la qualité de son contenu, mais aussi par la façon dont vous l'avez présentée en interactivité avec le public. Nous n'avons pas vu le temps passer, elle aurait pu durer encore plus longtemps tellement le propos était riche et passionnant.
-  qui: Stéphanie Dupuis, directrice de la MéMO
-  etablissement: Médiathèque municipale d'Osny
-  mode: Présentiel
-  sujet: Fake News et écologie
-  cadre: Médiathèque
-  note: null
-  date: '2026-10-07'
-- type: jeu
-  texte: Super initiative ! J'ai trouvé le jeu vraiment bien fait, ludique et très beau !
-  qui: Partie de Fakemètre, niveau pro
-  etablissement: ''
-  mode: ''
-  sujet: Fakemètre
-  cadre: ''
-  note: null
-  date: '2026-10-07'
-- type: prof
-  texte: Une conférence ludique qui a emporté le public sans prendre parti, avec des exemples pertinents et drôles. Une belle interaction avec le public et un propos clair, rigoureux et accessible.
-  qui: Eva Teirlynck, organisatrice
-  etablissement: Médiathèque de Mâcon
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Médiathèque
-  note: 18
-  date: '2026-10-06'
-- type: prof
-  texte: Antonin a su captiver l'auditoire dès le début par des jeux, puis tout au long de la conférence par ses explications surprenantes, claires et précises. J'ai également apprécié le temps d'échange à la fin, où Antonin répondait à nos questions.
-  qui: Sylvie Chagnaud, spectatrice
-  etablissement: Médiathèque de Mâcon
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Médiathèque
-  note: 19
-  date: '2026-10-06'
-- type: prof
-  texte: 'Conférence qui m''a agréablement surprise quant à la qualité et la pertinence du contenu : très intéressant de savoir comment notre cerveau fonctionne. Un grand merci !'
-  qui: Sylvie Lacoste, spectatrice
-  etablissement: Médiathèque de Mâcon
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Médiathèque
-  note: 19
-  date: '2026-10-06'
-- type: prof
-  texte: Passionnant, je n'ai pas vu le temps passer et je regrette de ne pas avoir averti mes amis de cette conférence.
-  qui: Richard Sylvie, spectateur
-  etablissement: Macon
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Médiathèque
-  note: 14
-  date: '2026-10-06'
-- type: prof
-  texte: Conférence très intéressante j'ai appris plein de choses
-  qui: Martine Auboeuf, spectatrice
-  etablissement: Médiathèque de Mâcon
-  mode: Présentiel
-  sujet: Fake News et esprit critique
-  cadre: Médiathèque
-  note: 18
-  date: '2026-10-06'
