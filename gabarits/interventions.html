@@ -46,6 +46,12 @@
   </section>
   {% endif %}
   {% endfor %}
+  <section class="section section--tight">
+    <div class="encart">
+      <h3>Intervention à distance</h3>
+      <p>Trop loin de Lyon ou de Paris ? L'intervention se fait aussi en visio : projetée devant la classe, ou suivie par chacun sur son ordinateur ou son téléphone, avec des votes et des commentaires en direct. <a href="/interventions/a-distance/">Voir comment ça se passe →</a></p>
+    </div>
+  </section>
   {% set retours_seances = (retours or []) | rejectattr('type', 'equalto', 'jeu') | list %}
   {% if retours_seances %}
   <section class="section section--tight" id="retours">
