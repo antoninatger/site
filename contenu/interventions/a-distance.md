@@ -22,7 +22,7 @@ Je suis basé à Lyon et je me déplace partout en France, mais tout le monde ne
 
 <blockquote class="inquietude"><p>« Une intervention en visio, avec une classe ? J'ai peur que les élèves décrochent au bout de dix minutes… »</p></blockquote>
 
-Pas de panique, ça marche très bien. Je fais beaucoup d'interventions en distanciel, et voici les retours des étudiants qui ont vécu cette rencontre.
+C'est une inquiétude légitime, et c'est justement ce que j'ai travaillé. Une intervention à distance peut être aussi vivante et aussi exigeante qu'une intervention sur place, à une condition : que les participants agissent tout le temps. Je fais beaucoup d'interventions en distanciel, et voici les retours des étudiants qui les ont vécues.
 
 <div class="retours-distanciel">
 <figure class="avis"><blockquote>J'ai trouvé cette intervention très intéressante et enrichissante. Vous avez une manière d'amener les choses qui est vraiment géniale. Elle pousse à se questionner et à porter un regard différent sur les informations qui nous entourent au quotidien.</blockquote><figcaption>Étudiant·e en DE CESF, lycée Notre-Dame Le Ménimur, Vannes · <b>20/20</b></figcaption></figure>
@@ -31,18 +31,20 @@ Pas de panique, ça marche très bien. Je fais beaucoup d'interventions en dista
 <figure class="avis"><blockquote>Intervention intéressante et pertinente : les exemples donnés et le fait de nous faire interagir. Ce que je retiens : les énigmes.</blockquote><figcaption>Étudiant·e en BTS SP3S, lycée Notre-Dame Le Ménimur, Vannes · <b>14/20</b></figcaption></figure>
 </div>
 
-## Deux façons de suivre l'intervention
+## Deux façons de rendre la visio vivante
+
+Selon votre salle et votre équipement, on choisit l'une ou l'autre, ou on les combine. Dans les deux cas, les participants ne regardent pas une vidéo : ils répondent, votent, réagissent, et je rebondis sur ce qu'ils disent.
 
 <div class="deux-formats">
 <section class="format-distance">
 <p class="format-distance__num">1</p>
-<h3>Projetée devant le groupe</h3>
-<p>La classe est réunie dans une salle avec un vidéoprojecteur et le son ; je suis en visio, en grand sur l'écran. Pas besoin d'un ordinateur par élève. On interagit comme sur place : questions à main levée, énigmes, jeux en direct. Un enseignant relaie les réponses, et je vois la salle grâce à la webcam.</p>
+<h3>Le groupe réuni, qui interagit avec moi</h3>
+<p>La classe est réunie devant un vidéoprojecteur ; je suis en visio, en grand sur l'écran, et je vois la salle grâce à la webcam. Pas besoin d'un ordinateur par élève. On interagit comme sur place : questions à main levée, énigmes, jeux en direct, débats. Les élèves me répondent à voix haute, et l'enseignant m'aide à faire circuler la parole.</p>
 </section>
 <section class="format-distance">
 <p class="format-distance__num">2</p>
-<h3>Chacun sur son écran</h3>
-<p>Chaque participant suit depuis son ordinateur ou son téléphone, en classe ou chez lui. Il scanne un QR code une seule fois : à chaque question, la réponse s'affiche sur son écran, il vote ou écrit un commentaire, et les résultats apparaissent en direct sur la présentation. Pas de compte, pas d'application, des réponses anonymes, et tout est effacé dans les 12 heures.</p>
+<h3>Chacun sur son ordinateur, qui vote en direct</h3>
+<p>Chaque participant suit depuis son ordinateur (ou son téléphone), en classe ou chez lui. Il ouvre un lien une seule fois : à chaque question, elle s'affiche sur son écran, il vote, réagit ou m'écrit un message, et les résultats apparaissent en direct sur la présentation. Même les plus discrets participent. Pas de compte, pas d'application, des réponses anonymes, et tout est effacé dans les 12 heures.</p>
 </section>
 </div>
 
