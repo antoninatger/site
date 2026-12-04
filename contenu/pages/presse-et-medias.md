@@ -5,7 +5,7 @@ lead: >-
   Pour voir comment je travaille avant de m'inviter, ou pour un journaliste qui prépare un sujet : les enregistrements
   sont ici, classés par type. Pour une interview, passez par la page contact.
 description: >-
-  Antonin Atger dans les médias : audition à l'Assemblée nationale, TEDx, France 3, podcasts (Debatology, Projet Utopia),
+  Antonin Atger dans les médias : tribune dans Le Monde, audition à l'Assemblée nationale, TEDx, France 3, podcasts (Debatology, Projet Utopia),
   Le Progrès, Le Dauphiné, Tribune de Lyon, et les conférences filmées.
 image: /images/uploads/2024/12/tedx2024_by_fred_giraud-21281291258691058558378665.jpg
 large: true
@@ -70,6 +70,7 @@ large: true
 
 <h2 id="presse">Presse écrite</h2>
 <ul class="presse-liste">
+<li><span>Le Monde</span><span><a href="https://www.lemonde.fr/idees/article/2026/12/03/presidentielle-2027-ce-serait-un-recul-democratique-que-certains-videastes-par-crainte-des-sanctions-de-l-autorite-de-regulation-des-medias-renoncent-a-parler-de-politique_6817855_3232.html" rel="noopener" target="_blank">Présidentielle 2027 : « Ce serait un recul démocratique que certains vidéastes, par crainte des sanctions de l'autorité de régulation des médias, renoncent à parler de politique »</a> (tribune, rubrique Idées, 3 décembre 2026), cosignée avec Peter Barrett et Antoine Marie</span></li>
 <li><span>Science et pseudo-sciences</span><span><a href="https://www.afis.org/358-Octobre-2026" rel="noopener" target="_blank">« Complotisme et applications de rencontre » dans le n°358 (AFIS, octobre 2026)</a>, rubrique Esprit critique · <a href="https://www.afis.org/357-Juillet-2026" rel="noopener" target="_blank">Deux articles dans le n°357 (AFIS, juillet 2026)</a> : « Esprit critique à l'école : un retour d'expérience » et « Le Fakemètre : un jeu en ligne pour s'exercer à l'esprit critique ».</span></li>
 <li><span>France Info</span><span><a href="https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-presidentielle-americaine-2024-kamala-harris-a-t-elle-vraiment-repris-un-slogan-nazi-lors-de-sa-campagne_6749470.html" rel="noopener" target="_blank">Vrai ou faux : Kamala Harris a-t-elle vraiment repris un slogan nazi lors de sa campagne ?</a> (rubrique Vrai ou fake, présidentielle américaine 2024)</span></li>
 <li><span>Tribune de Lyon</span><span><a href="https://tribunedelyon.fr/education/rencontre-avec-antonin-atger-auteur-science-fiction-chercheur-lyonnais" rel="noopener" target="_blank">Rencontre avec Antonin Atger, auteur de science-fiction et chercheur lyonnais</a></span></li>
