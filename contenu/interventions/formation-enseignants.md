@@ -1,7 +1,7 @@
 ---
 titre: "Formation enseignants : l'esprit critique en classe"
 titre_seo: "Formation enseignants : esprit critique et fake news en classe"
-sous_titre: Une formation gratuite en ligne, et une version sur place pour les équipes
+sous_titre: Formation présentiel et à distance
 duree: 1 h 15 en ligne ; une demi-journée sur place
 publics: [Enseignants, CPE, Professeurs-documentalistes, Animateurs, Formateurs]
 groupe: adultes
@@ -10,7 +10,7 @@ distance: true
 video: DgjadOfdhmI
 materiel: Rien pour la version en ligne ; un vidéoprojecteur sur place.
 programmes: [Formation d'établissement, EAFC, Canopé, Journée pédagogique]
-description: "Les professeurs sont de plus en plus sollicités pour enseigner l'esprit critique, mais sont-ils formés à cet enseignement ? Une formation gratuite en ligne, et une version pour les équipes."
+description: "Les professeurs sont de plus en plus sollicités pour enseigner l'esprit critique, mais sont-ils formés à cet enseignement ? Formation présentiel et à distance."
 visuel: /images/interventions/formation-enseignants.jpg
 visuel_alt: "Antonin Atger, le bras tendu, devant des salles de classe vides"
 ---
