@@ -1,5 +1,6 @@
 ---
 titre: "Je comprends TELLEMENT que les américains détestent 🤣"
+brouillon: true
 date: "2026-10-18T08:00:00"
 slug: "je-comprends-tellement-que-les-americains-detestent"
 categories: ["Esprit critique"]

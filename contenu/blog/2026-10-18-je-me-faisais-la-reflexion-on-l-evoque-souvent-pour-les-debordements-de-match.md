@@ -1,5 +1,6 @@
 ---
 titre: "Je me faisais la réflexion : on l'évoque souvent pour les débordements de match, mais pas ici"
+brouillon: true
 date: "2026-10-18T15:42:00"
 slug: "je-me-faisais-la-reflexion-on-l-evoque-souvent-pour-les-debordements-de-match"
 categories: ["Esprit critique"]

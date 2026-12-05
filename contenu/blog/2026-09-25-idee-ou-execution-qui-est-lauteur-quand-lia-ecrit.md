@@ -1,8 +1,8 @@
 ---
 titre: "Idée ou exécution : qui est l'auteur quand l'IA écrit ?"
 date: "2026-09-25T10:38:00"
-slug: "sans-titre-7"
-url: "https://antoninatger.com/2026/09/25/sans-titre-7/"
+slug: "idee-ou-execution-qui-est-lauteur-quand-lia-ecrit"
+url: "https://antoninatger.com/2026/09/25/idee-ou-execution-qui-est-lauteur-quand-lia-ecrit/"
 categories: ["Esprit critique"]
 themes: [reseaux, fiction]
 etiquettes: []

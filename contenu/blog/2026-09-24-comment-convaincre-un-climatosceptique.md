@@ -1,8 +1,8 @@
 ---
 titre: "Comment convaincre un climatosceptique ? Retour sur deux rencontres en bibliothèque"
 date: "2026-09-24T11:07:00"
-slug: "sans-titre-6"
-url: "https://antoninatger.com/2026/09/24/sans-titre-6/"
+slug: "comment-convaincre-un-climatosceptique"
+url: "https://antoninatger.com/2026/09/24/comment-convaincre-un-climatosceptique/"
 categories: ["Actualités"]
 themes: [science]
 etiquettes: []

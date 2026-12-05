@@ -1,8 +1,8 @@
 ---
 titre: "Guillaume Pley et l’illusion de la neutralité"
 date: "2026-08-06T16:34:27"
-slug: "sans-titre-4"
-url: "https://antoninatger.com/2026/08/06/sans-titre-4/"
+slug: "guillaume-pley-et-lillusion-de-la-neutralite"
+url: "https://antoninatger.com/2026/08/06/guillaume-pley-et-lillusion-de-la-neutralite/"
 categories: ["Uncategorized"]
 etiquettes: []
 image_une: ""
