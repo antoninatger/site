@@ -8,7 +8,7 @@ etiquettes: []
 image_une: ""
 ---
 
-Voici les images que présente CNews pour illustrer la manifestation du 24 novembre à Paris.
+Voici les images que présente CNews pour illustrer la manifestation du 24 octobre à Paris.
 
 Ne soyez pas trop surprise de voir un drapeau albanais flotter : CNews a diffusé des images de la manifestation albanaise pour illustrer celle de Paris.
 
