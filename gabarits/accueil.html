@@ -17,7 +17,7 @@
       </div>
     </div>
     <figure class="ouverture__photo" data-rv-clip>
-      <div class="cadre"><img data-parallax src="{{ page.photo }}" alt="{{ page.photo_alt }}" width="960" height="1056"></div>
+      <div class="cadre"><img data-parallax {{ image_reduite(page.photo, [640, 1000], "(min-width: 900px) 480px, 100vw") }} alt="{{ page.photo_alt }}" width="960" height="1056"></div>
       {% if page.photo_legende %}<figcaption>{{ page.photo_legende }}</figcaption>{% endif %}
     </figure>
   </div>
@@ -61,13 +61,13 @@
     <h2 class="mots" data-mots>{{ page.temps_titre }}</h2>
     <div class="recit__grille">
       <div class="recit__visuel" aria-hidden="true">
-        {% for t in page.temps %}<img{% if loop.first %} class="actif"{% endif %} src="{{ t.photo }}"{% if t.cadrage %} style="object-position: {{ t.cadrage }}"{% endif %} alt="" loading="lazy">{% endfor %}
+        {% for t in page.temps %}<img{% if loop.first %} class="actif"{% endif %} {{ image_reduite(t.photo, [640, 1000, 1400], "(min-width: 900px) 45vw, 100vw") }}{% if t.cadrage %} style="object-position: {{ t.cadrage }}"{% endif %} alt="" loading="lazy">{% endfor %}
         <span class="recit__num" data-recit-num>1</span>
       </div>
       <div>
         {% for t in page.temps %}
         <div class="etape{% if loop.first %} actif{% endif %}" data-etape="{{ loop.index0 }}" data-rv-etape>
-          <img class="etape__img" src="{{ t.photo }}"{% if t.cadrage %} style="object-position: {{ t.cadrage }}"{% endif %} alt="" loading="lazy">
+          <img class="etape__img" {{ image_reduite(t.photo, [640, 1000], "100vw") }}{% if t.cadrage %} style="object-position: {{ t.cadrage }}"{% endif %} alt="" loading="lazy">
           <div class="n">{{ t.etiquette }}</div>
           <h3>{{ t.titre }}</h3>
           <p>{{ t.texte }}</p>
@@ -111,8 +111,8 @@
       {% for f in page.facettes %}
       <article class="facette pilier-{{ f.pilier or (f.nom|slug) }}{% if f.ouverte %} ouverte{% endif %}" data-rv style="--d:{{ '%.2f' % (loop.index0 * 0.15) }}s" tabindex="0" aria-expanded="{{ 'true' if f.ouverte else 'false' }}">
         {% set couvs = (f.couvertures or [])|select('existe')|list %}
-        {% if couvs %}<div class="facette__visuel facette__visuel--couv">{% for c in couvs %}<img src="{{ c }}" alt="" loading="lazy">{% endfor %}</div>
-        {% elif f.visuel and existe(f.visuel) %}<div class="facette__visuel"><img src="{{ f.visuel }}" alt="" loading="lazy"></div>{% endif %}
+        {% if couvs %}<div class="facette__visuel facette__visuel--couv">{% for c in couvs %}<img src="{{ c | miniature(300) }}" alt="" loading="lazy">{% endfor %}</div>
+        {% elif f.visuel and existe(f.visuel) %}<div class="facette__visuel"><img {{ image_reduite(f.visuel, [640, 1000, 1400], "(min-width: 900px) 560px, 100vw") }} alt="" loading="lazy"></div>{% endif %}
         <div class="facette__corps">
           <h3>{{ f.nom }}</h3>
           {% if f.sous_titre %}<div class="facette__sous">{{ f.sous_titre }}</div>{% endif %}
@@ -121,7 +121,7 @@
           <div class="facette__detail">
           <ul class="facette__points" data-ligne>
             <span class="facette__trait" aria-hidden="true"></span>
-            {% for p in f.points %}{% set v = p.vignette if (p.vignette and existe(p.vignette)) else '' %}<li{% if v or p.url %} class="{{ 'avec-vignette' if v }}{{ ' ' if v and p.url }}{{ 'cliquable' if p.url }}"{% endif %}>{% if p.url %}<a class="facette__point-lien" href="{{ p.url }}" aria-label="{{ p.an }} : {{ p.texte|striptags }}"></a>{% endif %}<span class="an">{{ p.an }}</span><span class="txt">{{ p.texte|safe }}</span>{% if v %}<img class="facette__vignette{% if p.vignette_format == 'couv' %} facette__vignette--couv{% endif %}" src="{{ v }}" alt="" loading="lazy">{% endif %}</li>{% endfor %}
+            {% for p in f.points %}{% set v = p.vignette if (p.vignette and existe(p.vignette)) else '' %}<li{% if v or p.url %} class="{{ 'avec-vignette' if v }}{{ ' ' if v and p.url }}{{ 'cliquable' if p.url }}"{% endif %}>{% if p.url %}<a class="facette__point-lien" href="{{ p.url }}" aria-label="{{ p.an }} : {{ p.texte|striptags }}"></a>{% endif %}<span class="an">{{ p.an }}</span><span class="txt">{{ p.texte|safe }}</span>{% if v %}<img class="facette__vignette{% if p.vignette_format == 'couv' %} facette__vignette--couv{% endif %}" src="{{ v | miniature(160) }}" alt="" loading="lazy">{% endif %}</li>{% endfor %}
           </ul>
           {% if f.lieux %}<div class="facette__lieux"><b>{{ f.lieux.chiffres }}</b><span>{{ f.lieux.exemples }}</span>{% if f.lieux.lien %}<a href="{{ f.lieux.lien.url }}">{{ f.lieux.lien.titre }}</a>{% endif %}</div>{% endif %}
           {% if f.lien %}<a class="facette__lien" href="{{ f.lien.url }}">{{ f.lien.titre }}</a>{% endif %}
@@ -255,7 +255,7 @@
     <div class="fil__grille">
       {% for b in derniers_billets[:3] %}
       <a class="carte-billet" data-rv style="--d:{{ '%.2f' % (loop.index0 * 0.12) }}s" href="{{ b.url }}">
-        <div class="carte-billet__img">{% if b.vignette %}<img src="{{ b.vignette }}" alt="" loading="lazy">{% endif %}</div>
+        <div class="carte-billet__img">{% if b.vignette %}<img {{ image_reduite(b.vignette, [480, 800], "(min-width: 900px) 360px, 100vw") }} alt="" loading="lazy">{% endif %}</div>
         <time datetime="{{ b.dt.isoformat() }}">{{ b.date_fr }}</time>
         <h3>{{ b.titre }}</h3>
         <p>{{ b.extrait|striptags|truncate(150, killwords=False, end='…') }}</p>

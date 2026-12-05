@@ -26,11 +26,12 @@ Sortie : `_site/` — à servir tel quel (GitHub Pages, ou `python -m http.serve
 
 Dépendances : pip install -r requirements.txt  (markdown, jinja2, pyyaml)
 """
-import argparse, datetime, html, json, math, re, shutil, sys, unicodedata
+import argparse, datetime, html, json, math, re, shutil, sys, unicodedata, urllib.parse
 from pathlib import Path
 
 import markdown, yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 ICI = Path(__file__).resolve().parent
 SORTIE = ICI / "_site"
@@ -602,6 +603,79 @@ def normaliser_image(src):
     return src
 
 
+# ---------------------------------------------------------------- miniatures
+
+MINI_CACHE = ICI / "_miniatures"          # réutilisées d'une construction à l'autre sur le PC (non versionné)
+MINI_URL = "/images/mini"
+MINI_FAITES = set()
+
+
+def _source_image(src):
+    """Chemin du fichier d'une image du site (/images/…, /static/…), ou None."""
+    if not src or not src.startswith("/") or src.startswith("//"):
+        return None
+    chemin = urllib.parse.unquote(src.split("?")[0].split("#")[0]).lstrip("/")
+    for f in (ICI / chemin, ICI / "static" / chemin):
+        if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+            return f
+    return None
+
+
+def miniature(src, largeur):
+    """Version réduite (WebP) d'une image du site, à `largeur` pixels au plus. Renvoie son adresse,
+    ou l'image d'origine si elle est déjà assez petite ou ne peut pas être réduite."""
+    f = _source_image(src)
+    if not f:
+        return src
+    rel = f.relative_to(ICI).with_suffix(".webp")
+    cache = MINI_CACHE / str(largeur) / rel
+    try:
+        if not cache.exists() or cache.stat().st_mtime < f.stat().st_mtime:
+            from PIL import Image, ImageOps
+            with Image.open(f) as im:
+                if im.width <= largeur * 1.15:      # gain négligeable : on garde l'original
+                    return src
+                im = ImageOps.exif_transpose(im)
+                im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+                im.thumbnail((largeur, largeur * 4), Image.LANCZOS)
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                im.save(cache, "WEBP", quality=80, method=4)
+    except Exception as e:
+        print(f"  ! miniature impossible pour {src} ({e})")
+        return src
+    MINI_FAITES.add((largeur, rel))
+    return f"{MINI_URL}/{largeur}/" + urllib.parse.quote(rel.as_posix())
+
+
+def image_reduite(src, largeurs, sizes):
+    """Attributs src, srcset et sizes d'une <img> : le navigateur choisit la plus petite version suffisante
+    pour la taille à l'écran (sizes) et la densité de l'écran."""
+    f = _source_image(src)
+    if not f:
+        return Markup(f'src="{escape(src)}"')
+    try:
+        from PIL import Image
+        with Image.open(f) as im:
+            larg_orig = im.width
+    except Exception:
+        return Markup(f'src="{escape(src)}"')
+    choix = [(miniature(src, l), l) for l in largeurs if l * 1.15 < larg_orig]
+    choix = [(u, l) for u, l in choix if u != src]      # réduction impossible (fichier abîmé…) : écartée
+    if not choix:
+        return Markup(f'src="{escape(src)}"')
+    srcset = ", ".join(f"{escape(u)} {l}w" for u, l in choix)
+    return Markup(f'src="{escape(choix[-1][0])}" srcset="{srcset}" sizes="{escape(sizes)}"')
+
+
+def copier_miniatures():
+    for largeur, rel in MINI_FAITES:
+        dest = SORTIE / MINI_URL.strip("/") / str(largeur) / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(MINI_CACHE / str(largeur) / rel, dest)
+    if MINI_FAITES:
+        print(f"  miniatures : {len(MINI_FAITES)} images réduites")
+
+
 # ---------------------------------------------------------------- construction
 
 def construire(verifier=False):
@@ -617,6 +691,8 @@ def construire(verifier=False):
     env.globals["site"] = CONF
     env.globals["annee"] = datetime.date.today().year
     env.globals["youtube"] = lambda vid, titre="": youtube_html(vid, titre)
+    env.globals["image_reduite"] = image_reduite
+    env.filters["miniature"] = miniature
 
     preparer_galerie()
     pages = charger_pages()
@@ -735,6 +811,7 @@ def construire(verifier=False):
     urls += copier_jeux()
     dates = {b["url"]: f"{b['dt']:%Y-%m-%d}" for b in billets}
     ecrire("/sitemap.xml", env.get_template("sitemap.xml").render(urls=urls, dates=dates))
+    copier_miniatures()
     ecrire("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {CONF['url']}/sitemap.xml\n")
     # index des commentaires affichés (pour la page de modération du serveur), les plus récents d'abord
     index = [{"cle": c["cle"], "titre": b["titre"], "url": b["url"], "nom": c["nom"], "date_fr": c.get("date_fr", ""), "dt": c["dt"],
