@@ -1,5 +1,6 @@
 ---
 titre: "Claude : désolé, je ne peux pas télécharger cette vidéo, même pour ton usage !"
+brouillon: true
 date: "2026-10-18T11:35:00"
 slug: "claude-desole-je-ne-peux-pas-telecharger-cette-video-meme-pour-ton-usage"
 categories: ["Esprit critique"]

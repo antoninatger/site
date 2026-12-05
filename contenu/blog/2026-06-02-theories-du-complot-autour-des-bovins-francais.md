@@ -1,8 +1,8 @@
 ---
 titre: "Théories du complot autour des bovins français"
 date: "2026-06-02T11:32:00"
-slug: "sans-titre"
-url: "https://antoninatger.com/2026/06/02/sans-titre/"
+slug: "theories-du-complot-autour-des-bovins-francais"
+url: "https://antoninatger.com/2026/06/02/theories-du-complot-autour-des-bovins-francais/"
 categories: ["Uncategorized"]
 etiquettes: []
 image_une: ""
