@@ -65,8 +65,8 @@ L'adresse sera `/2026/09/10/mon-titre/`. `categories` : Esprit critique, Actuali
 - **Abonnement au blog** : le formulaire envoie l'adresse à WordPress.com (site `amanalat.wordpress.com`, identifiant 31556844), qui gère la liste existante et le mail de confirmation. Rien à créer.
 - **Mise en ligne** : dépôt GitHub → Settings → Pages → Source « GitHub Actions » ; domaine `antoninatger.com` (le fichier `CNAME` est prêt) et DNS chez le registrar (voir `A-FAIRE-ANTONIN.md`).
 - **Jeux** : les jeux en accès libre (Fakemètre, Radar'naque, Agorateur à `/jeux/agorateur/`, Planète connaissance, Fausses conversations) sont servis sur `antoninatger.com/jeux/…`. Ils restent écrits dans les dépôts `jeux` et `fakemetre` ; à chaque construction, le site recopie les fichiers listés dans `site.yaml` → `jeux_copies` (GitHub Actions récupère les dépôts dans `_sources/` ; en local, le script les cherche dans `..\jeux` et `..\fakemetre`). Une modification d'un jeu apparaît donc sur le site à la construction suivante (au plus tard dans l'heure). Les anciennes adresses `antoninatger.github.io/…` renvoient vers les nouvelles (`partage.js` du dépôt `jeux`). Pour ajouter un jeu libre : l'ajouter à `jeux_copies`, et à la liste de `partage.js`.
-- **Image de partage par défaut** : `images/site/partage.jpg` (1200 × 630) à fournir ; en attendant, les pages sans image n'ont pas de vignette sur LinkedIn.
-- **Mesure d'audience** : aucune. À décider (Plausible, Umami ou rien).
+- **Image de partage par défaut** : `images/site/partage.jpg` (1200 × 630), pour les pages sans image. Un billet sans `image_une` prend sa première image.
+- **Mesure d'audience** : Cloudflare Web Analytics, sans cookie (`site.yaml`, `mesure_audience`).
 
 ## Vérifier avant la mise en ligne
 

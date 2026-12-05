@@ -122,7 +122,36 @@ def rendre_md(corps):
     corps = RE_EMBED_MD.sub(lambda m: embed_html(m.group(1)), corps)
     corps = RE_PLEIN_ECRAN.sub("", corps)
     md = markdown.Markdown(extensions=MD_EXT, extension_configs=MD_CFG, output_format="html5")
-    return md.convert(corps)
+    return lier_adresses_nues(md.convert(corps))
+
+
+RE_ADRESSE_NUE = re.compile(r"(?<![\w/=\"'])https?://[^\s<>\"']+")
+
+
+def _lien_nu(a):
+    u, fin = a.group(0), ""
+    # ponctuation finale hors du lien, sauf la parenthèse fermante d'une adresse qui en ouvre une (Wikipédia)
+    while u and (u[-1] in ".,;:!?»]" or (u[-1] == ")" and u.count("(") < u.count(")"))):
+        u, fin = u[:-1], u[-1] + fin
+    return f'<a href="{u}">{u}</a>{fin}'
+
+
+def lier_adresses_nues(h):
+    """Adresses collées telles quelles dans un billet (souvent depuis LinkedIn) → liens cliquables.
+    Seulement dans le texte, jamais dans une balise, un lien, du code ou un script."""
+    morceaux = re.split(r"(<[^>]+>)", h)
+    dans = 0
+    for i, m in enumerate(morceaux):
+        if m.startswith("<"):
+            t = re.match(r"</?\s*([a-zA-Z0-9]+)", m)
+            if t and t.group(1).lower() in ("a", "code", "pre", "script", "style", "iframe", "textarea"):
+                if m.startswith("</"):
+                    dans = max(0, dans - 1)
+                elif not m.endswith("/>"):
+                    dans += 1
+        elif not dans and "http" in m:
+            morceaux[i] = RE_ADRESSE_NUE.sub(_lien_nu, m)
+    return "".join(morceaux)
 
 
 def extrait_de(html_txt, n=200):
@@ -348,6 +377,7 @@ def charger_billets(cats):
         # extraits WordPress du type « Découvrez ici… Continuer la lecture → » : trop pauvres
         # pour Google, on reprend alors le début du billet
         meta["extrait"] = re.sub(r"\s*Continuer la lecture\s*(→|&rarr;)?\s*$", "", meta.get("extrait") or "").strip()
+        meta["extrait"] = re.sub(r"\s+", " ", re.sub(r"https?://\S+", " ", meta["extrait"])).strip()   # adresses nues : illisibles (et trop larges sur téléphone)
         if len(meta["extrait"]) < 70:   # (sans les citations, souvent un tweet en tête de billet)
             meta["extrait"] = extrait_de(re.sub(r"<blockquote.*?</blockquote>", "", meta["html"], flags=re.S), 220)
         meta["image_une"] = normaliser_image(meta.get("image_une") or "")
@@ -698,7 +728,7 @@ def construire(verifier=False):
         precedent = billets[i + 1] if i + 1 < len(billets) else None
         suivant = billets[i - 1] if i > 0 else None
         cats_b = [categories[c] for c in b["categories"] if c in categories]
-        rendre("billet.html", b["url"], page=b, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"], precedent=precedent, suivant=suivant, cats=cats_b)
+        rendre("billet.html", b["url"], page=b, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"] or b["vignette"], precedent=precedent, suivant=suivant, cats=cats_b)
     # flux, plan, robots, 404, redirections, CNAME
     ecrire("/feed.xml", env.get_template("feed.xml").render(billets=billets[:20], maj=datetime.datetime.now()))
     urls = ["/", "/interventions/", "/blog/", "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/"] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees] + [b["url"] for b in billets]

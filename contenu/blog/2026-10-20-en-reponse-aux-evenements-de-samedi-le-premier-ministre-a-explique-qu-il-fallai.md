@@ -1,5 +1,5 @@
 ---
-titre: "En réponse aux évènements de samedi, le Premier ministre a expliqué qu'il fallai"
+titre: "Forces de l'ordre ou casseurs : le faux dilemme du Premier ministre"
 date: "2026-10-20T07:30:00"
 slug: "en-reponse-aux-evenements-de-samedi-le-premier-ministre-a-explique-qu-il-fallai"
 categories: ["Esprit critique"]

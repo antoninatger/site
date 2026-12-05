@@ -1,5 +1,5 @@
 ---
-titre: "Perso j'utilise l'IA pour les rédactions de doc administratif, mais je veux pas"
+titre: "J'utilise l'IA pour les documents administratifs, sans lui donner mes données personnelles"
 date: "2026-10-22T10:47:00"
 slug: "perso-j-utilise-l-ia-pour-les-redactions-de-doc-administratif-mais-je-veux-pas"
 categories: ["Esprit critique"]

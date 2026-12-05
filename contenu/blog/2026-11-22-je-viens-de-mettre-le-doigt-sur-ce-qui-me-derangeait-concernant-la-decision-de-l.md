@@ -1,5 +1,5 @@
 ---
-titre: "Je viens de mettre le doigt sur ce qui me dérangeait concernant la décision de l"
+titre: "Ce qui me dérange dans la décision de l'ARCOM sur les youtubeurs"
 date: "2026-11-22T09:30:00"
 slug: "je-viens-de-mettre-le-doigt-sur-ce-qui-me-derangeait-concernant-la-decision-de-l"
 categories: ["Esprit critique"]

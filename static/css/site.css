@@ -59,6 +59,10 @@ th, td { text-align: left; padding: .5em .6em; border-bottom: 1px solid var(--bo
 .prose { max-width: var(--mesure); }
 .prose img { border-radius: 4px; }
 .eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.eyebrow a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* Adresses longues collées dans les billets : coupées plutôt que de faire défiler la page sur téléphone */
+main { overflow-wrap: break-word; }
+main a:not(.btn), main .card p, .commentaire__texte { overflow-wrap: anywhere; }
 .lead { font-size: 1.2rem; color: var(--ink-soft); text-wrap: pretty; }
 .tag { display: inline-block; background: var(--tag); color: var(--ink-soft); font-size: .72rem; font-weight: 500; padding: .25em .7em; border-radius: 20px; white-space: nowrap; letter-spacing: .02em; }
 .tag--accent { background: var(--accent-light); color: var(--accent-dark); }

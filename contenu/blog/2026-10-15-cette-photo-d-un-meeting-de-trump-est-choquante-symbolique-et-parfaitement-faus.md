@@ -1,5 +1,5 @@
 ---
-titre: "Cette photo d'un meeting de Trump est choquante, symbolique et parfaitement faus"
+titre: "Cette photo d'un meeting de Trump est choquante, symbolique et parfaitement fausse"
 date: "2026-10-15T11:09:00"
 slug: "cette-photo-d-un-meeting-de-trump-est-choquante-symbolique-et-parfaitement-faus"
 categories: ["Esprit critique"]
