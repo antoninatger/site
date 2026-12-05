@@ -46,6 +46,12 @@ correspondance:
   "Paroles !": Écrits
 
 surcharges:
+  # 5 décembre 2026 : billets importés depuis octobre qui racontent une intervention, un jeu ou une parution
+  moi-en-intervention-ce-matin-devant-40-enfants-de-6-a-10-ans: [Actualités]
+  plonger-dans-la-rhetorique-avec-un-jeu-en-ligne: [Actualités]
+  deux-journees-d-esprit-critique-a-gif: [Actualités]
+  fake-news-et-esprit-critique-a-laon: [Actualités]
+  tribune-dans-le-monde-comment-maitriser-les-algorithmes: [Esprit critique, Actualités]
   # 2025-2026, billets sans catégorie qui sont des actualités et non des analyses
   remontez-le-temps-pour-aider-les-resistants-lyonnais: [Actualités]
   deux-articles-me-concernant-dans-science-et-pseudo-sciences: [Actualités]
@@ -76,27 +82,10 @@ surcharges:
   former-les-plus-jeunes-cm1-cm2-a-lesprit-critique: [Actualités]
   fakemetre-est-en-ligne-le-jeu-pour-valider-linformation: [Actualités]
   mission-esprit-critique-avec-les-eleves-de-dagneaux: [Actualités]
-  mission-esprit-critique-avec-les-eleves-de-dagneaux: [Actualités]
-  fakemetre-est-en-ligne-le-jeu-pour-valider-linformation: [Actualités]
-  former-les-plus-jeunes-cm1-cm2-a-lesprit-critique: [Actualités]
-  fin-des-rencontres: [Actualités]
-  films-et-complot-lemission: [Actualités]
   # rangés à tort dans « Écrits » sur WordPress
   interfeel-2-les-resistants-sort-aujourdhui: [Actualités]
   la-librairie-panier-de-livres: [Actualités]
-  mon-audition-a-lassemblee-nationale: [Actualités]
-  ma-conference-ted-x-est-en-ligne: [Actualités]
-  une-semaine-de-rencontres-au-college-balzac: [Actualités]
-  fictions-et-complotisme-le-podcast: [Actualités]
-  un-smartphone-au-temps-de-la-resistance: [Actualités]
-  les-rencontres-de-la-semaine: [Actualités]
-  projet-dystopie: [Actualités]
-  une-grande-nouvelle: [Actualités]
-  les-cla-books-awards-escale-a-aublay-sous-bois: [Actualités]
-  interview-dantonin-atger-a-propos-de-son-livre-interfeel: [Actualités]
   # anciens billets sans catégorie
-  la-preuve-par-trois-2: [Écrits]
-  letincelle: [Écrits]
   "3024": [Conseils d'écriture]      # Histoire d'écrire #37
   le-piege-du-faux-dilemme: [Esprit critique]
   comment-lutter-contre-lemprise: [Esprit critique]
