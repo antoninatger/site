@@ -14,6 +14,7 @@ outil_bouton: Créer ma frise
 exemple_url: "/jeux/ressources/frise-chronologique.html?exemple=espace"
 exemple_texte: Voir un exemple
 vignette: /images/site/jeux/frise-animee.jpg
+image: /images/site/partage/frise-animee.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "La même frise dans quatre ambiances : parchemin, néon, BD et spatial"
 diaporama:
   - ["/images/site/jeux/frise-animee-parchemin.jpg", "Parchemin : la Révolution française"]

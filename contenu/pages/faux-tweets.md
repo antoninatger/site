@@ -12,6 +12,7 @@ partage_texte: "Faux échanges X, un outil gratuit pour créer un faux post Twit
 outil_url: "/jeux/fausses-conversations/creer/#x"
 outil_bouton: Créer un échange
 vignette: /images/site/jeux/faux-tweets.jpg
+image: /images/site/partage/faux-tweets.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Trois faux posts X : une moquerie sous un dessin, une fausse étude sur le chocolat, une fausse citation d'Einstein corrigée par une note de la communauté"
 icone: bulle
 faits:

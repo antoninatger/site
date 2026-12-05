@@ -12,6 +12,7 @@ description: "Créez gratuitement une fausse conversation pour la classe, sur un
 outil_url: "/jeux/fausses-conversations/creer/"
 outil_bouton: Créer une conversation
 vignette: /images/site/jeux/fausses-conversations.jpg
+image: /images/site/partage/fausses-conversations.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Trois fausses conversations : une arnaque sur WhatsApp, un message d'emprise, une rumeur dans un groupe Instagram"
 icone: bulle
 faits:

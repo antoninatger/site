@@ -13,6 +13,7 @@ partage_texte: "Fausses pages Instagram, un outil gratuit pour créer un faux pr
 outil_url: "/jeux/fausses-conversations/creer/#profil"
 outil_bouton: Créer une page
 vignette: /images/site/jeux/fausse-page-instagram.jpg
+image: /images/site/partage/fausse-page-instagram.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Trois fausses pages Instagram : un influenceur qui promet l'argent facile, un compte « confessions » qui se moque d'un élève, un faux conseil beauté signalé comme information fausse"
 icone: bulle
 faits:

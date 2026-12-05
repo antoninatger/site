@@ -905,6 +905,54 @@ RE_ROBOTS_NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex[^>]
 RE_CANONIQUE_HREF = re.compile(r'(<link[^>]+rel=["\']canonical["\'][^>]*href=["\'])([^"\']+)', re.I)
 
 
+RE_OG_IMAGE = re.compile(r'<meta[^>]+property=["\']og:image["\']', re.I)
+RE_META_DESC = re.compile(r'<meta[^>]+name=["\']description["\'][^>]*content="([^"]*)"', re.I)
+RE_TITRE_HTML = re.compile(r'<title[^>]*>([^<]*)</title>', re.I)
+
+
+def completer_partage_jeu(s, url_page):
+    """Page de jeu autonome sous /jeux/… sans image de partage : on lui ajoute titre, description,
+    image, adresse et carte X (Open Graph), d'après site.yaml → partage_jeux (préfixe le plus long).
+    Ce que la page dit déjà d'elle-même (titre, description) passe avant ce qui est écrit dans site.yaml."""
+    import urllib.parse
+    if RE_OG_IMAGE.search(s):
+        return s
+    chemin = urllib.parse.unquote(url_page)
+    cles = [k for k in (CONF.get("partage_jeux") or {}) if chemin.startswith(k)]
+    if not cles:
+        return s
+    reglage = CONF["partage_jeux"][max(cles, key=len)]
+    m = RE_TITRE_HTML.search(s)
+    titre = html.unescape(m.group(1)).strip() if m and "${" not in m.group(1) else ""
+    titre = reglage.get("titre") or titre or CONF["titre"]
+    m = RE_META_DESC.search(s)
+    desc = html.unescape(m.group(1)).strip() if m else ""
+    desc = desc or reglage.get("description") or CONF["description"]
+    a = lambda v: html.escape(str(v), quote=True)
+    url = CONF["url"] + url_page
+    balises = []
+    if not m:
+        balises.append(f'<meta name="description" content="{a(desc)}">')
+    balises += [
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{a(titre)}">',
+        f'<meta property="og:description" content="{a(desc)}">',
+        f'<meta property="og:url" content="{a(url)}">',
+        f'<meta property="og:image" content="{a(CONF["url"] + reglage["image"])}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:site_name" content="{a(CONF["titre"])}">',
+        '<meta property="og:locale" content="fr_FR">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    bloc = "\n".join(balises)
+    if "</head>" in s:
+        return s.replace("</head>", bloc + "\n</head>", 1)
+    # pages sans </head> (Sésame, oursons) : juste après le jeu de caractères
+    t = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + "\n" + bloc, s, count=1, flags=re.I)
+    return t
+
+
 def completer_balises():
     """Dernière passe sur _site/, pour Google (Search Console, 9 novembre 2026) :
     · pages de redirection (meta refresh à 0) : sans « noindex », que Google les traite comme des
@@ -922,6 +970,9 @@ def completer_balises():
         url_page = "/" + "/".join(urllib.parse.quote(x) for x in rel.split("/"))
         if url_page.endswith("/index.html"):
             url_page = url_page[:-len("index.html")]
+        avant = s
+        if url_page.startswith("/jeux/") and not re.search(r'http-equiv=["\']refresh["\']', s, re.I):
+            s = completer_partage_jeu(s, url_page)
         t = s
         if re.search(r'http-equiv=["\']refresh["\']', s, re.I):
             t = RE_ROBOTS_NOINDEX.sub("", t)
@@ -937,7 +988,7 @@ def completer_balises():
                 t = s.replace("</head>", balise + "\n</head>", 1)
             else:
                 t = re.sub(r'(<meta charset=[^>]*>)', lambda m: m.group(1) + "\n" + balise, s, count=1, flags=re.I)
-        if t != s:
+        if t != avant:
             f.write_text(t, encoding="utf-8")
 
 
