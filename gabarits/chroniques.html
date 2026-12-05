@@ -27,7 +27,7 @@
       {% for b in liste %}
       <article class="chron" data-themes="{{ b.themes|map(attribute='cle')|join(' ') }}" data-texte="{{ (b.titre ~ ' ' ~ (b.extrait|striptags))|lower }}">
         <a class="chron__lien" href="{{ b.url }}">
-          <div class="chron__img">{% if b.vignette and existe(b.vignette) %}<img src="{{ b.vignette }}" alt="" loading="lazy">{% endif %}</div>
+          <div class="chron__img">{% if b.vignette and existe(b.vignette) %}<img {{ image_reduite(b.vignette, [480, 800], "(min-width: 760px) 360px, 100vw") }} alt="" loading="lazy">{% endif %}</div>
           <div class="chron__corps">
             <time datetime="{{ b.dt.isoformat() }}">{{ b.date_fr }}</time>
             <h3>{{ b.titre }}</h3>

@@ -24,7 +24,7 @@
       </div>
       <h1>{{ page.titre }}</h1>
     </header>
-    {% if page.image_une %}<div class="article__une"><img src="{{ page.image_une }}" alt="" loading="lazy"></div>{% endif %}
+    {% if page.image_une %}<div class="article__une"><img {{ image_reduite(page.image_une, [800, 1200], "(min-width: 800px) 720px, 100vw") }} alt="" loading="lazy"></div>{% endif %}
     <div class="article__corps">
       {{ page.html | safe }}
     </div>
