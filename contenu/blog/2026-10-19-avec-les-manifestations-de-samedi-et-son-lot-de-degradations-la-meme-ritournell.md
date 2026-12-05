@@ -1,5 +1,5 @@
 ---
-titre: "Avec les manifestations de samedi et son lot de dégradations, la même ritournell"
+titre: "Avec les manifestations de samedi et leur lot de dégradations, la même ritournelle reprend"
 date: "2026-10-19T07:30:00"
 slug: "avec-les-manifestations-de-samedi-et-son-lot-de-degradations-la-meme-ritournell"
 categories: ["Esprit critique"]

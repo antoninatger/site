@@ -1,5 +1,5 @@
 ---
-titre: "Avec la sortie du jeu le plus attendu de la décennie, cette remarque de Christop"
+titre: "Avec la sortie du jeu le plus attendu de la décennie, cette remarque de Christophe Barbier a fait réagir"
 date: "2026-11-19T08:30:00"
 slug: "avec-la-sortie-du-jeu-le-plus-attendu-de-la-decennie-cette-remarque-de-christop"
 categories: ["Esprit critique"]

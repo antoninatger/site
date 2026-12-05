@@ -1,5 +1,5 @@
 ---
-titre: "Jordan Bardella et l’effet Stresand"
+titre: "Jordan Bardella et l’effet Streisand"
 date: "2026-06-01T11:02:00"
 slug: "jordan-bardella-et-leffet-stresand"
 url: "https://antoninatger.com/2026/06/01/jordan-bardella-et-leffet-stresand/"

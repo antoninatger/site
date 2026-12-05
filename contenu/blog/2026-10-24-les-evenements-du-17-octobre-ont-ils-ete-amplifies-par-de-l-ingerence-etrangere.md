@@ -1,5 +1,5 @@
 ---
-titre: "Les événements du 17 octobre ont-ils été amplifiés par de l'ingérence étrangère"
+titre: "Les événements du 17 octobre ont-ils été amplifiés par de l'ingérence étrangère ?"
 date: "2026-10-24T08:30:00"
 slug: "les-evenements-du-17-octobre-ont-ils-ete-amplifies-par-de-l-ingerence-etrangere"
 categories: ["Esprit critique"]

@@ -18,7 +18,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .haut h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .haut a{color:var(--acc);font-size:13.5px;text-decoration:none;white-space:nowrap}
 .haut a.retour{border:1px solid var(--bord);border-radius:8px;padding:5px 9px}
-@media (max-width:480px){ .haut a.retour{font-size:12.5px;padding:4px 7px} .haut h1{display:none} .haut .lg{display:none} .haut .btn.mini:first-of-type{margin-left:auto} }
+@media (max-width:480px){ .haut{gap:6px;padding:8px 10px} .haut a.retour{font-size:12.5px;padding:4px 7px} .haut h1{display:none} .haut .lg{display:none} .haut .btn.mini:first-of-type{margin-left:auto} }
 .btn{border:1px solid var(--bord);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--acc)}
 .btn.prim{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
@@ -242,7 +242,7 @@ dialog .ligne{justify-content:flex-end}
 
   <section class="bloc">
     <h2>Échanges</h2>
-    <select id="exemples"><option value="">Charger un exemple…</option></select>
+    <select id="exemples" aria-label="Charger un exemple"><option value="">Charger un exemple…</option></select>
     <div class="ligne">
       <button class="btn mini" id="coller">Importer un dialogue (texte, photo, PDF, Word)</button>
       <button class="btn mini" id="sauver">Enregistrer</button>

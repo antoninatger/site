@@ -1,5 +1,5 @@
 ---
-titre: "Premier degré s'ils arrivent au pouvoir, je serais curieux de savoir comment se"
+titre: "Premier degré : s'ils arrivent au pouvoir, comment se déroulerait une manifestation ?"
 date: "2026-10-18T15:40:00"
 slug: "premier-degre-s-ils-arrivent-au-pouvoir-je-serais-curieux-de-savoir-comment-se"
 categories: ["Esprit critique"]

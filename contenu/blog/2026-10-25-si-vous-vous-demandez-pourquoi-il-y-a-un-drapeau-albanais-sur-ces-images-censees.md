@@ -1,5 +1,5 @@
 ---
-titre: "Si vous vous demandez pourquoi il y a un drapeau albanais sur ces images censées"
+titre: "Pourquoi un drapeau albanais sur des images censées provenir de Lyon ?"
 date: "2026-10-25T10:36:00"
 slug: "si-vous-vous-demandez-pourquoi-il-y-a-un-drapeau-albanais-sur-ces-images-censees"
 categories: ["Esprit critique"]

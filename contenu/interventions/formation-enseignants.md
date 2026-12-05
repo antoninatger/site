@@ -17,7 +17,7 @@ visuel_alt: "Antonin Atger, le bras tendu, devant des salles de classe vides"
 
 Les professeurs sont de plus en plus sollicités pour enseigner l'esprit critique. Mais sont-ils eux-mêmes formés à cet enseignement ? Sur la base de mes recherches en psychologie et de mes propres interventions, j'ai conçu une formation gratuite, disponible en ligne, à destination des enseignants et du personnel encadrant. La vidéo ci-dessus, c'est la formation complète.
 
-## Contenu
+## Contenu {#programme}
 
 - Comment identifier la véracité d'une information en ligne
 - Quels outils d'esprit critique solliciter pour évaluer la pertinence d'un fait
