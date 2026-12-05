@@ -13,6 +13,7 @@ partage_texte: "Faux posts Facebook, un outil gratuit pour créer une fausse pub
 outil_url: "/jeux/fausses-conversations/creer/#facebook"
 outil_bouton: Créer une publication
 vignette: /images/site/jeux/faux-facebook.jpg
+image: /images/site/partage/faux-facebook.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Trois fausses publications Facebook : un faux remède de grand-mère, la rumeur de la camionnette blanche signalée comme information fausse, un faux jeu-concours"
 icone: bulle
 faits:

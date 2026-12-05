@@ -14,6 +14,7 @@ outil_bouton: Ouvrir l'outil
 exemple_url: "/jeux/oursons/jouer/?mode=colorier"
 exemple_texte: Créer l'enfant
 vignette: /images/site/jeux/oursons.jpg
+image: /images/site/partage/oursons.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Un arbre généalogique d'oursons en gélatine sur quatre générations : rouge et blanc, puis vert, puis orange"
 diaporama:
   - ["/images/site/jeux/oursons-arbre.jpg", "L'arbre reconstitué : quatre générations d'oursons"]

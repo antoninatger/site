@@ -11,6 +11,7 @@ description: "Créez gratuitement une fausse une de journal, un faux article, un
 outil_url: "/jeux/ressources/faux-documents.html"
 outil_bouton: Créer un document
 vignette: /images/site/jeux/faux-documents.jpg
+image: /images/site/partage/faux-documents.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Une fausse une de journal, une fausse affiche « Avis à la population », un faux post et une fausse page d'encyclopédie"
 icone: ''
 faits:

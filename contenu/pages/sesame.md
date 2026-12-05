@@ -15,6 +15,7 @@ outil_bouton: Créer mon jeu
 exemple_url: "/jeux/sesame/exemple/"
 exemple_texte: Jouer à un exemple
 vignette: /images/site/jeux/sesame.jpg
+image: /images/site/partage/sesame.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "Le même jeu dans quatre univers : steampunk, station spatiale, labo de l’horreur et grimoire magique"
 diaporama:
   - ["/images/site/jeux/sesame-vapeur.jpg", "Steampunk : leviers en laiton et manette rouge"]

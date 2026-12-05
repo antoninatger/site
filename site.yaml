@@ -87,6 +87,36 @@ jeux_url: https://antoninatger.github.io/jeux      # à remettre sur https://jeu
 # construction, ces fichiers sont recopiés dans le site. GitHub Actions récupère les dépôts dans _sources/ ;
 # en local, construire_site.py les cherche aussi dans les dossiers voisins (..\jeux, ..\fakemetre).
 # Les anciennes adresses antoninatger.github.io/… renvoient ici (partage.js, dans le dépôt jeux).
+# Image et texte de partage (Open Graph / X) des pages de jeu autonomes servies sous /jeux/… :
+# ces pages ne passent pas par les gabarits, construire_site.py ajoute les balises qui leur manquent.
+# Clé = début de l'adresse de la page (la plus longue qui correspond l'emporte). Le titre et la
+# description de la page elle-même gagnent ; ceux d'ici ne servent que s'ils manquent.
+# Images 1200 × 630 dans images/site/partage/.
+partage_jeux:
+  /jeux/fakemetre/:
+    image: /images/site/partage/fakemetre.jpg
+    titre: Fakemètre, vraie info ou fake news ?
+    description: "Fakemètre : un jeu gratuit pour apprendre à vérifier une information en jugeant la fiabilité des sources. Trois niveaux du CM2 au lycée, un mode histoire, le vote de la classe par téléphone et un mode créateur."
+  /jeux/radarnaque/: { image: /images/site/partage/radarnaque.jpg }
+  /jeux/agorateur/: { image: /images/site/partage/agorateur.jpg }
+  /jeux/Planète connaissance.html: { image: /images/site/partage/planete-connaissance.jpg }
+  /jeux/ressources/faux-messages.html: { image: /images/site/partage/fausses-conversations.jpg }
+  /jeux/ressources/faux-documents.html: { image: /images/site/partage/faux-documents.jpg }
+  /jeux/ressources/frise-chronologique.html: { image: /images/site/partage/frise-animee.jpg }
+  /jeux/fausses-conversations/: { image: /images/site/partage/fausses-conversations.jpg }
+  /jeux/faux-tweets/: { image: /images/site/partage/faux-tweets.jpg }
+  /jeux/faux-facebook/: { image: /images/site/partage/faux-facebook.jpg }
+  /jeux/fausse-page-instagram/: { image: /images/site/partage/fausse-page-instagram.jpg }
+  /jeux/faux-documents/: { image: /images/site/partage/faux-documents.jpg }
+  /jeux/frise-animee/: { image: /images/site/partage/frise-animee.jpg }
+  /jeux/oursons/: { image: /images/site/partage/oursons.jpg }
+  /jeux/sesame/:
+    image: /images/site/partage/sesame.jpg
+    description: "Sésame : transformez gratuitement vos QCM en escape game pour vos élèves. Vos questions, un message secret à débloquer, à jouer en ligne ou hors ligne."
+  /jeux/sesame/exemple/:
+    image: /images/site/partage/chronophone.jpg
+    description: "Chronophone R-43, un escape game de démonstration fait avec Sésame : 22 leviers à placer en répondant aux questions pour débloquer un message secret."
+
 jeux_copies:
   - depot: jeux
     vers: /jeux/

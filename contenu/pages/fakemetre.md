@@ -13,6 +13,7 @@ partage_texte: "Fakemètre, un jeu gratuit pour apprendre aux élèves à vérif
 outil_url: "/jeux/fakemetre/"
 outil_bouton: Jouer à Fakemètre
 vignette: /images/site/jeux/fakemetre.jpg
+image: /images/site/partage/fakemetre.jpg   # image de partage 1200 × 630 (Open Graph)
 vignette_alt: "L'écran d'accueil de Fakemètre et sa jauge, de « faux » à « vrai »"
 icone: gauge
 faits:
