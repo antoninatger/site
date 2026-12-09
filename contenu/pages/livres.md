@@ -86,7 +86,7 @@ blogueurs:
 # ── Publications scientifiques ───────────────────────────────────────────────────
 recherche:
   - titre: Un sceptique (toujours) bien entouré
-    type: Ouvrage collectif · Éditions Book-e-Book · tome 2
+    type: Ouvrage collectif · Éditions Book-e-Book · tome 2 · 2026
     image: /images/uploads/2026/12/2026-12-10-une-tranche-de-scepticisme-1.jpg
     format: couverture
     texte: >-
