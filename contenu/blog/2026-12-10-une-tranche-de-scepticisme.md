@@ -10,7 +10,7 @@ image_une: ""
 
 ![](/images/uploads/2026/12/2026-12-10-une-tranche-de-scepticisme-1.jpg)
 
-Je ne peux que vous recommander la lecture d'« Un sceptique toujours bien entouré » de Romain Menier.
+Je ne peux que vous recommander la lecture d'« Un sceptique toujours bien entouré » de Romain Meunier.
 
 Non pas parce que j'ai écrit dedans (même si c'est le cas), mais parce qu'en le feuilletant ces derniers jours, je suis vraiment devenu un lecteur naturel et heureux, heureux de retrouver ce livre chaque soir.
 

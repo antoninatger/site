@@ -4,7 +4,8 @@ gabarit: livres.html
 eyebrow: Romans, recherche, écrits
 lead: >-
   D'un côté, la trilogie de science-fiction Interfeel (Pocket Jeunesse) ; de l'autre, les publications scientifiques :
-  la postface universitaire de « La mécanique de l'emprise », les articles de Science et pseudo-sciences.
+  la postface universitaire de « La mécanique de l'emprise », les articles de Science et pseudo-sciences,
+  un texte dans « Un sceptique (toujours) bien entouré ».
   Et depuis 2012, des nouvelles et des poèmes.
 description: "Les livres d'Antonin Atger : la trilogie Interfeel (Pocket Jeunesse), la postface de La mécanique de l'emprise, les articles de Science et pseudo-sciences."
 large: true
@@ -84,6 +85,15 @@ blogueurs:
 
 # ── Publications scientifiques ───────────────────────────────────────────────────
 recherche:
+  - titre: Un sceptique (toujours) bien entouré
+    type: Ouvrage collectif · Éditions Book-e-Book · tome 2
+    image: /images/uploads/2026/12/2026-12-10-une-tranche-de-scepticisme-1.jpg
+    format: couverture
+    texte: >-
+      Science, humour et esprit critique : le recueil de Romain Meunier et d'un collectif d'auteurs, à picorer quelques
+      minutes par-ci, par-là, de la cognition à la philosophie, du nucléaire à la laïcité, des croyances lunaires à la
+      géopolitique. Mon texte raconte mon expérience d'intervenant en classe et les limites de l'enseignement de l'esprit
+      critique auprès des élèves.
   - titre: La mécanique de l'emprise
     type: Postface universitaire · First Éditions · février 2026
     image: /images/uploads/2026/04/614DJAQ-kGL._SY522_.jpg
