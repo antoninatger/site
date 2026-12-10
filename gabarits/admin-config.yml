@@ -45,8 +45,8 @@ collections:
       - label: Catégories
         name: categories
         widget: list
-        default: ["Esprit critique"]
-        hint: "Une ou plusieurs parmi : Esprit critique, Nouveautés, Conseils d'écriture, Écrits."
+        default: ["Décryptage d'actualité"]
+        hint: "Une ou plusieurs parmi : Décryptage d'actualité, Nouveautés, Conseils d'écriture, Écrits."
       - label: Thèmes des chroniques
         name: themes
         widget: select

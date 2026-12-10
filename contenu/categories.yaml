@@ -5,11 +5,11 @@
 # · pilier          : la couleur de la catégorie et de ses billets (chercheur, intervenant, romancier)
 # Pour changer la catégorie d'un billet : ajouter une ligne dans surcharges, ou modifier `categories:` dans son fichier.
 
-par_defaut: Esprit critique
+par_defaut: "Décryptage d'actualité"
 
 categories:
-  Esprit critique:
-    slug: esprit-critique
+  "Décryptage d'actualité":
+    slug: esprit-critique   # 10/12/2026 : ancien nom « Esprit critique », adresse gardée
     pilier: chercheur
     ordre: 1
     description: "Fake news, complotisme, rhétorique, influence : des analyses courtes sur l'actualité, avec les outils de la psychologie."
@@ -32,6 +32,7 @@ categories:
 
 correspondance:
   Uncategorized: ""
+  "Esprit critique": "Décryptage d'actualité"
   Actualités: Nouveautés
   "Interventions scolaires": Nouveautés
   "Vidéos Youtube": Nouveautés
@@ -52,7 +53,7 @@ surcharges:
   plonger-dans-la-rhetorique-avec-un-jeu-en-ligne: [Nouveautés]
   deux-journees-d-esprit-critique-a-gif: [Nouveautés]
   fake-news-et-esprit-critique-a-laon: [Nouveautés]
-  tribune-dans-le-monde-comment-maitriser-les-algorithmes: [Esprit critique, Nouveautés]
+  tribune-dans-le-monde-comment-maitriser-les-algorithmes: ["Décryptage d'actualité", Nouveautés]
   # 2025-2026, billets sans catégorie qui sont des actualités et non des analyses
   remontez-le-temps-pour-aider-les-resistants-lyonnais: [Nouveautés]
   deux-articles-me-concernant-dans-science-et-pseudo-sciences: [Nouveautés]
@@ -88,6 +89,6 @@ surcharges:
   la-librairie-panier-de-livres: [Nouveautés]
   # anciens billets sans catégorie
   "3024": [Conseils d'écriture]      # Histoire d'écrire #37
-  le-piege-du-faux-dilemme: [Esprit critique]
-  comment-lutter-contre-lemprise: [Esprit critique]
-  comment-lutter-contre-lemprise-sectaire: [Esprit critique]
+  le-piege-du-faux-dilemme: ["Décryptage d'actualité"]
+  comment-lutter-contre-lemprise: ["Décryptage d'actualité"]
+  comment-lutter-contre-lemprise-sectaire: ["Décryptage d'actualité"]

@@ -7,7 +7,7 @@
     <h1>{{ categorie.nom if categorie else site.blog.titre }}</h1>
     <p class="lead">{{ categorie.description if categorie and categorie.description else "Analyses sur la désinformation, la rhétorique et les théories du complot, actualités des interventions, conseils d'écriture et textes. Depuis 2012." }}</p>
   </header>
-  {% if not categorie or categorie.nom in ('Esprit critique', 'Écrits') %}
+  {% if not categorie or categorie.nom in ("Décryptage d'actualité", 'Écrits') %}
   <div class="blog-portes">
     <a class="blog-porte pilier-chercheur" href="/chroniques/"><b>Les chroniques, par thème</b><span>{% for t in themes_liste if t.nombre %}{% if loop.index <= 6 %}{{ t.nom }}{% if not loop.last and loop.index < 6 %} · {% endif %}{% endif %}{% endfor %}…</span><i>→</i></a>
     <a class="blog-porte pilier-romancier" href="/ecrits/"><b>Nouvelles et poèmes</b><span>Les Nouvelles du confinement, les premiers textes, les poèmes</span><i>→</i></a>

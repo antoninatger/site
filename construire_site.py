@@ -356,7 +356,7 @@ def _maintenant_paris():
 def charger_billets(cats):
     corr = cats.get("correspondance", {})
     surch = cats.get("surcharges", {}) or {}
-    defaut = cats.get("par_defaut", "Esprit critique")
+    defaut = cats.get("par_defaut", "Décryptage d'actualité")
     billets = []
     for f in sorted((ICI / "contenu/blog").glob("*.md")):
         meta, corps = lire_md(f)
