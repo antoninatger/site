@@ -43,7 +43,7 @@ La crise du Covid et le déferlement complotiste sur les réseaux m'ont décidé
 
 ## Ce que j'ai écrit
 
-La trilogie *Interfeel* (Pocket Jeunesse, 2018-2020), la postface de *La mécanique de l'emprise* (Benoît Judde et Amélie Dumaine, First, 2026), une contribution à *Derrière le filtre* (Audrey Chippaux, Leduc), un texte sur l'enseignement de l'esprit critique en classe dans *Un sceptique (toujours) bien entouré* (Romain Meunier et collectif, Book-e-Book, 2026). Sur les réseaux sociaux, plus de six cents conseils d'écriture, suivis par près de cent mille personnes. Le détail est sur la page [Livres](/livres/), et les textes courts dans le [blog](/blog/ecrits/).
+La trilogie *Interfeel* (Pocket Jeunesse, 2018-2020), la postface de *La mécanique de l'emprise* (Benoît Judde et Amélie Dumaine, First, 2026), une contribution à *Derrière le filtre* (Audrey Chippaux, Leduc), un texte sur l'enseignement de l'esprit critique en classe dans *Un sceptique (toujours) bien entouré* (Romain Meunier et collectif, Book-e-Book, 2026). Sur les réseaux sociaux, plus de six cents conseils d'écriture, suivis par près de cent mille personnes. Le détail est sur la page [Livres](/livres/), et les textes courts dans le [blog](/actualites/ecrits/).
 
 ## Partenaires institutionnels
 

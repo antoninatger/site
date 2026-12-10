@@ -13,8 +13,9 @@ categories:
     pilier: chercheur
     ordre: 1
     description: "Fake news, complotisme, rhétorique, influence : des analyses courtes sur l'actualité, avec les outils de la psychologie."
-  Actualités:
-    slug: actualites
+  Nouveautés:
+    slug: nouveautes
+    anciens_slugs: [actualites]   # s'appelait « Actualités » jusqu'au 10/12/2026 (la rubrique entière porte désormais ce nom)
     pilier: intervenant
     ordre: 2
     description: "Les rencontres, les conférences, les nouveaux jeux, les parutions : la vie des interventions."
@@ -31,10 +32,10 @@ categories:
 
 correspondance:
   Uncategorized: ""
-  Actualités: Actualités
-  "Interventions scolaires": Actualités
-  "Vidéos Youtube": Actualités
-  "atelier d'écriture": Actualités
+  Actualités: Nouveautés
+  "Interventions scolaires": Nouveautés
+  "Vidéos Youtube": Nouveautés
+  "atelier d'écriture": Nouveautés
   "Conseils d'écriture": Conseils d'écriture
   "Histoire d'écrire": Conseils d'écriture
   "Vis ma vie d'Écrivain": Conseils d'écriture
@@ -47,44 +48,44 @@ correspondance:
 
 surcharges:
   # 5 décembre 2026 : billets importés depuis octobre qui racontent une intervention, un jeu ou une parution
-  moi-en-intervention-ce-matin-devant-40-enfants-de-6-a-10-ans: [Actualités]
-  plonger-dans-la-rhetorique-avec-un-jeu-en-ligne: [Actualités]
-  deux-journees-d-esprit-critique-a-gif: [Actualités]
-  fake-news-et-esprit-critique-a-laon: [Actualités]
-  tribune-dans-le-monde-comment-maitriser-les-algorithmes: [Esprit critique, Actualités]
+  moi-en-intervention-ce-matin-devant-40-enfants-de-6-a-10-ans: [Nouveautés]
+  plonger-dans-la-rhetorique-avec-un-jeu-en-ligne: [Nouveautés]
+  deux-journees-d-esprit-critique-a-gif: [Nouveautés]
+  fake-news-et-esprit-critique-a-laon: [Nouveautés]
+  tribune-dans-le-monde-comment-maitriser-les-algorithmes: [Esprit critique, Nouveautés]
   # 2025-2026, billets sans catégorie qui sont des actualités et non des analyses
-  remontez-le-temps-pour-aider-les-resistants-lyonnais: [Actualités]
-  deux-articles-me-concernant-dans-science-et-pseudo-sciences: [Actualités]
-  presentation-de-mon-travail-au-centre-de-recherche-en-psychologie: [Actualités]
-  radarnaque: [Actualités]
-  rencontre-a-lalliance-francaise-de-hong-kong: [Actualités]
-  dedicace-a-hong-kong: [Actualités]
-  mise-a-jour-du-jeu-fakemetre: [Actualités]
-  jai-besoin-de-vous: [Actualités]
-  rencontre-au-lycee-carriat: [Actualités]
-  les-entretiens-pelapelaka: [Actualités]
-  les-rencontres-de-lesprit-critique-2026: [Actualités]
+  remontez-le-temps-pour-aider-les-resistants-lyonnais: [Nouveautés]
+  deux-articles-me-concernant-dans-science-et-pseudo-sciences: [Nouveautés]
+  presentation-de-mon-travail-au-centre-de-recherche-en-psychologie: [Nouveautés]
+  radarnaque: [Nouveautés]
+  rencontre-a-lalliance-francaise-de-hong-kong: [Nouveautés]
+  dedicace-a-hong-kong: [Nouveautés]
+  mise-a-jour-du-jeu-fakemetre: [Nouveautés]
+  jai-besoin-de-vous: [Nouveautés]
+  rencontre-au-lycee-carriat: [Nouveautés]
+  les-entretiens-pelapelaka: [Nouveautés]
+  les-rencontres-de-lesprit-critique-2026: [Nouveautés]
   # 10 octobre 2026 : anciens billets sans catégorie qui ne sont pas des analyses
-  interview-dantonin-atger-a-propos-de-son-livre-interfeel: [Actualités]
-  les-cla-books-awards-escale-a-aublay-sous-bois: [Actualités]
-  une-grande-nouvelle: [Actualités]
+  interview-dantonin-atger-a-propos-de-son-livre-interfeel: [Nouveautés]
+  les-cla-books-awards-escale-a-aublay-sous-bois: [Nouveautés]
+  une-grande-nouvelle: [Nouveautés]
   letincelle: [Écrits]
   la-preuve-par-trois-2: [Écrits]
-  projet-dystopie: [Actualités]
-  les-rencontres-de-la-semaine: [Actualités]
-  un-smartphone-au-temps-de-la-resistance: [Actualités]
-  fictions-et-complotisme-le-podcast: [Actualités]
-  une-semaine-de-rencontres-au-college-balzac: [Actualités]
-  ma-conference-ted-x-est-en-ligne: [Actualités]
-  mon-audition-a-lassemblee-nationale: [Actualités]
-  films-et-complot-lemission: [Actualités]
-  fin-des-rencontres: [Actualités]
-  former-les-plus-jeunes-cm1-cm2-a-lesprit-critique: [Actualités]
-  fakemetre-est-en-ligne-le-jeu-pour-valider-linformation: [Actualités]
-  mission-esprit-critique-avec-les-eleves-de-dagneaux: [Actualités]
+  projet-dystopie: [Nouveautés]
+  les-rencontres-de-la-semaine: [Nouveautés]
+  un-smartphone-au-temps-de-la-resistance: [Nouveautés]
+  fictions-et-complotisme-le-podcast: [Nouveautés]
+  une-semaine-de-rencontres-au-college-balzac: [Nouveautés]
+  ma-conference-ted-x-est-en-ligne: [Nouveautés]
+  mon-audition-a-lassemblee-nationale: [Nouveautés]
+  films-et-complot-lemission: [Nouveautés]
+  fin-des-rencontres: [Nouveautés]
+  former-les-plus-jeunes-cm1-cm2-a-lesprit-critique: [Nouveautés]
+  fakemetre-est-en-ligne-le-jeu-pour-valider-linformation: [Nouveautés]
+  mission-esprit-critique-avec-les-eleves-de-dagneaux: [Nouveautés]
   # rangés à tort dans « Écrits » sur WordPress
-  interfeel-2-les-resistants-sort-aujourdhui: [Actualités]
-  la-librairie-panier-de-livres: [Actualités]
+  interfeel-2-les-resistants-sort-aujourdhui: [Nouveautés]
+  la-librairie-panier-de-livres: [Nouveautés]
   # anciens billets sans catégorie
   "3024": [Conseils d'écriture]      # Histoire d'écrire #37
   le-piege-du-faux-dilemme: [Esprit critique]

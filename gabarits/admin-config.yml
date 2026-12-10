@@ -46,7 +46,7 @@ collections:
         name: categories
         widget: list
         default: ["Esprit critique"]
-        hint: "Une ou plusieurs parmi : Esprit critique, Actualités, Conseils d'écriture, Écrits."
+        hint: "Une ou plusieurs parmi : Esprit critique, Nouveautés, Conseils d'écriture, Écrits."
       - label: Thèmes des chroniques
         name: themes
         widget: select

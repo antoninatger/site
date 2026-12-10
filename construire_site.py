@@ -728,7 +728,7 @@ def construire(verifier=False):
     # catégories du blog : nom → {slug, description, billets}
     categories = {}
     for nom, info in (cats.get("categories") or {}).items():
-        categories[nom] = {"nom": nom, "slug": info.get("slug") or slugifier(nom), "description": info.get("description", ""), "billets": [], "ordre": info.get("ordre", 99), "pilier": info.get("pilier", "")}
+        categories[nom] = {"nom": nom, "slug": info.get("slug") or slugifier(nom), "anciens_slugs": info.get("anciens_slugs") or [], "description": info.get("description", ""), "billets": [], "ordre": info.get("ordre", 99), "pilier": info.get("pilier", "")}
     for b in billets:
         for c in b["categories"]:
             categories.setdefault(c, {"nom": c, "slug": slugifier(c), "description": "", "billets": [], "ordre": 99})
@@ -903,6 +903,14 @@ def anciennes_adresses_wordpress(billets, categories, redirs):
             vers[f"{ancien}{c['slug']}/"] = c["url"]
             for n in range(2, n_rub + 4):
                 vers[f"{ancien}{c['slug']}/page/{n}/"] = f"{c['url']}page/{n}/" if n <= n_cat else c["url"]
+    # catégories renommées : ancien slug (sous la rubrique actuelle et ses anciens chemins) → la catégorie
+    for c in categories.values():
+        n_cat = max(1, math.ceil(len(c["billets"]) / int(CONF["blog"].get("par_page", 12))))
+        for base in [RUBRIQUE] + list(CONF["blog"].get("anciens_chemins") or []):
+            for s in c.get("anciens_slugs") or []:
+                vers[f"{base}{s}/"] = c["url"]
+                for n in range(2, n_cat + 4):
+                    vers[f"{base}{s}/page/{n}/"] = f"{c['url']}page/{n}/" if n <= n_cat else c["url"]
     # /AAAA/MM/JJ/billet/feed/ → le billet
     for b in billets:
         vers[b["url"].rstrip("/") + "/feed/"] = b["url"]
