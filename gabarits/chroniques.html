@@ -3,7 +3,7 @@
 {% block contenu %}
 <div class="wrap chroniques">
   <header class="page-tete">
-    <div class="eyebrow">Blog</div>
+    <div class="eyebrow">{{ site.blog.titre }}</div>
     <h1>Chroniques de l'actualité</h1>
     <p class="lead">Complotisme, rhétorique, désinformation, réseaux sociaux : l'actualité décortiquée avec les outils de la psychologie. Choisissez un thème, cherchez un mot, ou parcourez-les dans l'ordre.</p>
   </header>
@@ -42,7 +42,7 @@
   {% endfor %}
   <p class="chron-vide" data-chron-vide hidden>Aucune chronique ne correspond. <button type="button" class="lien-bouton" data-chron-raz>Tout afficher</button></p>
 
-  <p class="muted small" style="margin:40px 0 0">Les autres billets (actualités des interventions, conseils d'écriture, textes) sont sur <a href="/blog/">le blog</a>. Les nouvelles et les poèmes ont <a href="/ecrits/">leur page</a>.</p>
+  <p class="muted small" style="margin:40px 0 0">Les autres billets (actualités des interventions, conseils d'écriture, textes) sont dans <a href="{{ site.blog.chemin }}">{{ site.blog.le_titre }}</a>. Les nouvelles et les poèmes ont <a href="/ecrits/">leur page</a>.</p>
 </div>
 <script src="/static/js/chroniques.js" defer></script>
 {% endblock %}

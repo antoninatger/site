@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-  <title>{{ site.titre }} | Blog</title>
-  <link>{{ site.url }}/blog/</link>
+  <title>{{ site.titre }} | {{ site.blog.titre }}</title>
+  <link>{{ site.url }}{{ site.blog.chemin }}</link>
   <description>{{ site.description | striptags }}</description>
   <language>fr</language>
   <lastBuildDate>{{ maj.strftime('%a, %d %b %Y %H:%M:%S +0000') }}</lastBuildDate>

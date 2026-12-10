@@ -73,6 +73,12 @@ formulaires:
   cle: "ef1fe549-c616-4a27-a6c2-97f06caa913d"
 
 blog:
+  # Nom de la rubrique des billets (menu, titres, flux RSS…) et son adresse.
+  # Si `chemin` change, les anciennes adresses (/blog/…) renvoient automatiquement vers la nouvelle.
+  titre: Blog
+  le_titre: le blog              # dans une phrase (« sur le blog »)
+  chemin: /blog/
+  anciens_chemins: []
   par_page: 12
   # Abonnement par e-mail : la liste reste chez WordPress.com (site amanalat.wordpress.com, identifiant 31556844).
   # Le formulaire envoie l'adresse à subscribe.wordpress.com, qui expédie le mail de confirmation.

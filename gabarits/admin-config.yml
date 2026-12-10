@@ -27,9 +27,9 @@ slug:
 
 collections:
   - name: billets
-    label: Articles du blog
+    label: Billets ({{ site.blog.titre }})
     label_singular: article
-    description: "Les articles du blog. Un nouvel article est en ligne environ 2 minutes après « Publier »."
+    description: "Les billets de la rubrique {{ site.blog.titre }}. Un nouvel article est en ligne environ 2 minutes après « Publier »."
     folder: contenu/blog
     create: true
     delete: true

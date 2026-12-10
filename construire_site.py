@@ -36,6 +36,17 @@ from markupsafe import Markup, escape
 ICI = Path(__file__).resolve().parent
 SORTIE = ICI / "_site"
 CONF = yaml.safe_load((ICI / "site.yaml").read_text(encoding="utf-8"))
+# rubrique des billets (ex-« blog ») : son adresse, réglée dans site.yaml → blog → chemin
+RUBRIQUE = "/" + str(CONF["blog"].get("chemin") or "/blog/").strip("/") + "/"
+CONF["blog"]["chemin"] = RUBRIQUE
+
+
+def vers_rubrique(url):
+    """Adresse écrite en /blog/… (redirections.yaml) → même adresse sous la rubrique actuelle."""
+    for ancien in ["/blog/"] + list(CONF["blog"].get("anciens_chemins") or []):
+        if isinstance(url, str) and url.startswith(ancien) and ancien != RUBRIQUE:
+            return RUBRIQUE + url[len(ancien):]
+    return url
 MD_EXT = ["extra", "sane_lists", "smarty", "toc"]
 MD_CFG = {"smarty": {"smart_dashes": False, "substitutions": {"left-double-quote": "«&nbsp;", "right-double-quote": "&nbsp;»"}}}
 RE_FRONT = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.S)
@@ -701,6 +712,7 @@ def construire(verifier=False):
     billets = charger_billets(cats)
     refs = yaml.safe_load(avec_chiffres((ICI / "contenu/references.yaml").read_text(encoding="utf-8")))
     redirs = yaml.safe_load((ICI / "contenu/redirections.yaml").read_text(encoding="utf-8")) or {}
+    redirs = {a: vers_rubrique(v) for a, v in redirs.items()}
     # Retours d'intervention : relus dans Retours.xlsx quand il est là (sur le PC),
     # sinon on garde le retours.yaml déjà publié (sur GitHub).
     try:
@@ -722,7 +734,7 @@ def construire(verifier=False):
             categories.setdefault(c, {"nom": c, "slug": slugifier(c), "description": "", "billets": [], "ordre": 99})
             categories[c]["billets"].append(b)
     for c in categories.values():
-        c["url"] = f"/blog/{c['slug']}/"
+        c["url"] = f"{RUBRIQUE}{c['slug']}/"
     cats_ordonnees = sorted(categories.values(), key=lambda c: (c["ordre"], c["nom"]))
     env.globals["categories"] = cats_ordonnees
     env.globals["interventions"] = fiches
@@ -790,7 +802,7 @@ def construire(verifier=False):
         for p in range(1, n + 1):
             url = base if p == 1 else f"{base}page/{p}/"
             rendre(gabarit, url, billets=liste[(p - 1) * par_page: p * par_page], page_num=p, pages_total=n, base=base, **ctx)
-    paginer(billets, "/blog/", "blog.html", titre="Blog", description="Analyses, actualités des interventions, conseils d'écriture et textes d'Antonin Atger.")
+    paginer(billets, RUBRIQUE, "blog.html", titre=CONF["blog"]["titre"], description="Analyses, actualités des interventions, conseils d'écriture et textes d'Antonin Atger.")
     for c in cats_ordonnees:
         paginer(c["billets"], c["url"], "blog.html", titre=c["nom"], description=c["description"] or f"Les billets de la catégorie {c['nom']}.", categorie=c)
     rendre("chroniques.html", "/chroniques/", titre="Chroniques de l'actualité",
@@ -807,7 +819,7 @@ def construire(verifier=False):
         rendre("billet.html", b["url"], page=b, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"] or b["vignette"], precedent=precedent, suivant=suivant, cats=cats_b)
     # flux, plan, robots, 404, redirections, CNAME
     ecrire("/feed.xml", env.get_template("feed.xml").render(billets=billets[:20], maj=datetime.datetime.now()))
-    urls = ["/", "/interventions/", "/blog/", "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/"] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees] + [b["url"] for b in billets]
+    urls = ["/", "/interventions/", RUBRIQUE, "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/"] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees] + [b["url"] for b in billets]
     urls += copier_jeux()
     dates = {b["url"]: f"{b['dt']:%Y-%m-%d}" for b in billets}
     ecrire("/sitemap.xml", env.get_template("sitemap.xml").render(urls=urls, dates=dates))
@@ -870,13 +882,27 @@ def anciennes_adresses_wordpress(billets, categories, redirs):
     # /page/N/ (accueil paginé) et /author/antoninatger/page/N/ → le blog
     n_pages = max(2, math.ceil(len(billets) / 10)) + 5
     for n in range(2, n_pages + 1):
-        vers[f"/page/{n}/"] = "/blog/"
-        vers[f"/author/antoninatger/page/{n}/"] = "/blog/"
+        vers[f"/page/{n}/"] = RUBRIQUE
+        vers[f"/author/antoninatger/page/{n}/"] = RUBRIQUE
     # /category/x/page/N/ → même destination que /category/x/
     for ancienne, nouvelle in redirs.items():
         if ancienne.startswith("/category/"):
             for n in range(2, n_pages + 1):
                 vers[f"{ancienne.rstrip('/')}/page/{n}/"] = nouvelle
+    # anciennes adresses de la rubrique (/blog/, /blog/page/N/, /blog/categorie/…) → la nouvelle
+    for ancien in CONF["blog"].get("anciens_chemins") or []:
+        if ancien == RUBRIQUE:
+            continue
+        par_page = int(CONF["blog"].get("par_page", 12))
+        n_rub = max(1, math.ceil(len(billets) / par_page))
+        vers[ancien] = RUBRIQUE
+        for n in range(2, n_rub + 4):   # quelques pages de plus : le nombre de pages a pu baisser
+            vers[f"{ancien}page/{n}/"] = f"{RUBRIQUE}page/{n}/" if n <= n_rub else RUBRIQUE
+        for c in categories.values():
+            n_cat = max(1, math.ceil(len(c["billets"]) / par_page))
+            vers[f"{ancien}{c['slug']}/"] = c["url"]
+            for n in range(2, n_rub + 4):
+                vers[f"{ancien}{c['slug']}/page/{n}/"] = f"{c['url']}page/{n}/" if n <= n_cat else c["url"]
     # /AAAA/MM/JJ/billet/feed/ → le billet
     for b in billets:
         vers[b["url"].rstrip("/") + "/feed/"] = b["url"]
@@ -893,7 +919,7 @@ def anciennes_adresses_wordpress(billets, categories, redirs):
             c[""] = c.get("", 0) + 1
     for slug, c in compte.items():
         total = c.pop("")
-        cible = par_nom.get(max(c, key=c.get), "/blog/") if c else "/blog/"
+        cible = par_nom.get(max(c, key=c.get), RUBRIQUE) if c else RUBRIQUE
         vers[f"/tag/{slug}/"] = cible
         vers[f"/tag/{slug}/feed/"] = cible
         for n in range(2, math.ceil(total / 10) + 1):
