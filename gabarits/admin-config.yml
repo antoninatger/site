@@ -27,9 +27,9 @@ slug:
 
 collections:
   - name: billets
-    label: Articles du blog
+    label: Billets ({{ site.blog.titre }})
     label_singular: article
-    description: "Les articles du blog. Un nouvel article est en ligne environ 2 minutes après « Publier »."
+    description: "Les billets de la rubrique {{ site.blog.titre }}. Un nouvel article est en ligne environ 2 minutes après « Publier »."
     folder: contenu/blog
     create: true
     delete: true
@@ -46,7 +46,7 @@ collections:
         name: categories
         widget: list
         default: ["Esprit critique"]
-        hint: "Une ou plusieurs parmi : Esprit critique, Actualités, Conseils d'écriture, Écrits."
+        hint: "Une ou plusieurs parmi : Esprit critique, Nouveautés, Conseils d'écriture, Écrits."
       - label: Thèmes des chroniques
         name: themes
         widget: select

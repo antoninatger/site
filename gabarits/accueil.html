@@ -247,10 +247,10 @@
   <div class="wrap">
     <div class="fil__tete">
       <div>
-        <div class="eyebrow">Le blog</div>
+        <div class="eyebrow">{{ site.blog.titre }}</div>
         <h2 class="mots" data-mots>Décrypter l'actualité, billet après billet.</h2>
       </div>
-      <a class="plus" data-rv href="/blog/">Tous les billets →</a>
+      <a class="plus" data-rv href="{{ site.blog.chemin }}">Tous les billets →</a>
     </div>
     <div class="fil__grille">
       {% for b in derniers_billets[:3] %}
@@ -262,7 +262,7 @@
       </a>
       {% endfor %}
     </div>
-    <div class="fil__bas" data-rv><a class="btn btn--primary" href="/blog/">Voir tous les billets</a><a class="btn btn--sombre" href="/blog/#abonnement">S'abonner</a></div>
+    <div class="fil__bas" data-rv><a class="btn btn--primary" href="{{ site.blog.chemin }}">Voir tous les billets</a><a class="btn btn--sombre" href="{{ site.blog.chemin }}#abonnement">S'abonner</a></div>
   </div>
 </section>
 

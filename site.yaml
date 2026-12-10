@@ -14,7 +14,7 @@ menu:
   - { titre: Interventions, url: /interventions/ }
   - { titre: Jeux et outils, url: /jeux/ }
   - { titre: Livres, url: /livres/ }
-  - { titre: Blog, url: /blog/ }
+  - { titre: Actualités, url: /actualites/ }
   - { titre: Médias, url: /presse-et-medias/ }
   - { titre: À propos, url: /a-propos/ }
 bouton: { titre: Organiser une intervention, url: /contact/ }
@@ -40,7 +40,7 @@ pied:
         - { titre: Jeux pédagogiques, url: /jeux/ }
         - { titre: Outils pédagogiques, url: /jeux/#outils }
         - { titre: Livres, url: /livres/ }
-        - { titre: Blog, url: /blog/ }
+        - { titre: Actualités, url: /actualites/ }
         - { titre: Chroniques par thème, url: /chroniques/ }
         - { titre: Nouvelles et poèmes, url: /ecrits/ }
         - { titre: Presse et médias, url: /presse-et-medias/ }
@@ -73,6 +73,12 @@ formulaires:
   cle: "ef1fe549-c616-4a27-a6c2-97f06caa913d"
 
 blog:
+  # Nom de la rubrique des billets (menu, titres, flux RSS…) et son adresse.
+  # Si `chemin` change, les anciennes adresses (/blog/…) renvoient automatiquement vers la nouvelle.
+  titre: Actualités
+  le_titre: les actualités       # dans une phrase (« dans les actualités »)
+  chemin: /actualites/
+  anciens_chemins: [/blog/]     # anciennes adresses, redirigées vers la nouvelle
   par_page: 12
   # Abonnement par e-mail : la liste reste chez WordPress.com (site amanalat.wordpress.com, identifiant 31556844).
   # Le formulaire envoie l'adresse à subscribe.wordpress.com, qui expédie le mail de confirmation.

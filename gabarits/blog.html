@@ -3,8 +3,8 @@
 {% block contenu %}
 <div class="wrap">
   <header class="page-tete">
-    <div class="eyebrow">Blog</div>
-    <h1>{{ categorie.nom if categorie else 'Le blog' }}</h1>
+    <div class="eyebrow">{{ site.blog.titre }}</div>
+    <h1>{{ categorie.nom if categorie else site.blog.titre }}</h1>
     <p class="lead">{{ categorie.description if categorie and categorie.description else "Analyses sur la désinformation, la rhétorique et les théories du complot, actualités des interventions, conseils d'écriture et textes. Depuis 2012." }}</p>
   </header>
   {% if not categorie or categorie.nom in ('Esprit critique', 'Écrits') %}
@@ -14,7 +14,7 @@
   </div>
   {% endif %}
   <nav class="cats-nav" aria-label="Catégories">
-    <a href="/blog/"{% if not categorie %} aria-current="page"{% endif %}>Tout</a>
+    <a href="{{ site.blog.chemin }}"{% if not categorie %} aria-current="page"{% endif %}>Tout</a>
     {% for c in categories %}<a href="{{ c.url }}"{% if categorie and categorie.nom == c.nom %} aria-current="page"{% endif %}>{{ c.nom }} <span class="muted">({{ c.billets | length }})</span></a>{% endfor %}
   </nav>
   <div class="billets-liste">
@@ -41,7 +41,7 @@
   </nav>
   {% endif %}
   <section class="section section--tight" id="abonnement">
-    {% set source_abonnement = site.url ~ "/blog/" %}{% include "_abonnement.html" %}
+    {% set source_abonnement = site.url ~ site.blog.chemin %}{% include "_abonnement.html" %}
   </section>
 </div>
 {% endblock %}

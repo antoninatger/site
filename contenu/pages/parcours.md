@@ -18,7 +18,7 @@ Une conférence donne l'envie et les premiers réflexes. Un parcours les install
 
 Avec plusieurs classes de collège de la Métropole de Lyon, nous avons écrit une histoire de science-fiction sur la protection des données personnelles : un téléphone portable envoyé en 1942 pour aider la résistante lyonnaise Alberte Bourde. Au fil de l'année, les élèves apprennent à protéger leurs données en résolvant des énigmes, puis créent un projet artistique de fin d'année.
 
-Ce travail a reçu en mars 2025 le prix européen Voices, catégorie « Data Wellbeing », à Zagreb, au festival qui réunit les acteurs européens du journalisme et de la lutte contre la manipulation de l'information. Il se poursuit sous la forme du jeu [Remontez le temps pour aider les résistants lyonnais](/blog/), présenté aux enseignants en 2026. [Le projet sur le site des Classes culturelles numériques](https://classeculturellenumerique.org/projets/self-data/).
+Ce travail a reçu en mars 2025 le prix européen Voices, catégorie « Data Wellbeing », à Zagreb, au festival qui réunit les acteurs européens du journalisme et de la lutte contre la manipulation de l'information. Il se poursuit sous la forme du jeu [Remontez le temps pour aider les résistants lyonnais](/actualites/), présenté aux enseignants en 2026. [Le projet sur le site des Classes culturelles numériques](https://classeculturellenumerique.org/projets/self-data/).
 
 <h2 id="perpignan">Six séances d'esprit critique pour des CM1-CM2</h2>
 
