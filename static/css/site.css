@@ -810,3 +810,6 @@ a.jeu-card--image:hover .jeu-card__visuel::after { transition: transform .9s eas
 .video-direct { margin: 1.6em 0 1.4em; }
 .video-direct video { display: block; width: 100%; height: auto; border-radius: 14px; background: #0d141e; box-shadow: 0 14px 30px rgba(20, 34, 44, .2); }
 .video-direct figcaption { margin-top: 10px; font-size: .88rem; color: var(--ink-mute); }
+
+/* Abonnement : champ piège pour les robots, invisible et hors du parcours clavier */
+.champ-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

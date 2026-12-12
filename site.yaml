@@ -80,9 +80,10 @@ blog:
   chemin: /actualites/
   anciens_chemins: [/blog/]     # anciennes adresses, redirigées vers la nouvelle
   par_page: 12
-  # Abonnement par e-mail : la liste reste chez WordPress.com (blog amanalat.blog, ex-amanalat.wordpress.com, identifiant 31556844).
-  # WordPress.com refuse les formulaires posés sur un autre site : le bouton « S'abonner » ouvre le formulaire du blog.
-  wordpress_id: 31556844
+  # Abonnement par e-mail, géré par le site lui-même (sans WordPress) : la liste des abonnés et les envois sont
+  # dans le projet Supabase « Site antoninatger.com » (voir serveur-abonnement/LISEZ-MOI.md).
+  # Si abonnement_api est vide, le bouton renvoie à l'ancien formulaire du blog WordPress (abonnement_url).
+  abonnement_api: ""
   abonnement_url: https://amanalat.blog/#subscribe-blog-blog_subscription-2
   categories_fichier: contenu/categories.yaml
 

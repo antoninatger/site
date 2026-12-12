@@ -1,0 +1,306 @@
+// Abonnement aux billets d'antoninatger.com, sans WordPress.
+// Fonction Supabase « abonnement » (projet « Site antoninatger.com ») ; copie de référence dans le dépôt du site.
+//
+// Appels (POST, corps JSON) :
+//   {action: "inscrire", email, site}     inscription ; « site » est un champ piège laissé vide par les humains
+//   {action: "confirmer", jeton}          lien de l'e-mail de confirmation (page /abonnement/ du site)
+//   {action: "desinscrire", jeton}        lien de désinscription (page /abonnement/ du site)
+//   {action: "envoyer"}                   lancé toutes les heures par pg_cron : annonce les nouveaux billets du flux RSS
+//   POST ?desinscrire=JETON               désinscription en un clic depuis Gmail, Outlook… (en-tête List-Unsubscribe)
+//
+// Secrets (Supabase → Edge Functions → Secrets) : BREVO_API_KEY (obligatoire pour envoyer),
+// facultatifs : EXPEDITEUR_EMAIL, EXPEDITEUR_NOM, REPONDRE_A, QUOTA_JOUR (300 e-mails par jour chez Brevo gratuit).
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const SITE = (Deno.env.get("SITE_URL") ?? "https://antoninatger.com").replace(/\/$/, "");
+const FLUX = Deno.env.get("FLUX_URL") ?? `${SITE}/feed.xml`;
+const EXPEDITEUR = {
+  email: Deno.env.get("EXPEDITEUR_EMAIL") ?? "billets@antoninatger.com",
+  name: Deno.env.get("EXPEDITEUR_NOM") ?? "Antonin Atger",
+};
+const REPONDRE_A = Deno.env.get("REPONDRE_A") ?? "";
+const QUOTA_JOUR = Number(Deno.env.get("QUOTA_JOUR") ?? "280");
+const CONFIRMATIONS_PAR_HEURE = 30; // garde-fou contre qui voudrait inonder des adresses de confirmations
+const FONCTION = `${Deno.env.get("SUPABASE_URL")}/functions/v1/abonnement`;
+
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+  auth: { persistSession: false },
+});
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
+};
+const repondre = (corps: unknown, statut = 200) =>
+  new Response(JSON.stringify(corps), { status: statut, headers: { ...CORS, "Content-Type": "application/json" } });
+
+const RE_EMAIL = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z]{2,}$/i;
+const RE_JETON = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// ---------- e-mails ----------
+
+const echapper = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function gabarit(contenu: string, pied: string) {
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+<body style="margin:0;background:#f4f6f8;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#14222c">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #dce3e8;border-radius:6px">
+<tr><td style="padding:20px 28px;border-bottom:1px solid #dce3e8"><a href="${SITE}/" style="color:#14222c;text-decoration:none;font-weight:700;font-size:17px">Antonin Atger</a></td></tr>
+<tr><td style="padding:24px 28px;font-size:16px;line-height:1.55">${contenu}</td></tr>
+</table>
+<p style="max-width:600px;font-size:12px;line-height:1.5;color:#586874;margin:16px auto 0">${pied}</p>
+</td></tr></table></body></html>`;
+}
+
+const bouton = (lien: string, texte: string) =>
+  `<p style="margin:24px 0 8px"><a href="${lien}" style="background:#1b6a8f;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:4px;display:inline-block;font-weight:600">${texte}</a></p>`;
+
+async function envoyerMail(a: string, sujet: string, html: string, texte: string, desinscription?: string) {
+  const cle = Deno.env.get("BREVO_API_KEY");
+  if (!cle) throw new Error("BREVO_API_KEY manquant");
+  const corps: Record<string, unknown> = {
+    sender: EXPEDITEUR,
+    to: [{ email: a }],
+    subject: sujet,
+    htmlContent: html,
+    textContent: texte,
+  };
+  if (REPONDRE_A) corps.replyTo = { email: REPONDRE_A, name: EXPEDITEUR.name };
+  if (desinscription) {
+    corps.headers = { "List-Unsubscribe": `<${desinscription}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+  }
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": cle, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(corps),
+  });
+  if (!r.ok) throw new Error(`Brevo ${r.status} : ${(await r.text()).slice(0, 300)}`);
+}
+
+async function mailsAujourdhui() {
+  const minuit = new Date();
+  minuit.setUTCHours(0, 0, 0, 0);
+  const { count } = await db.from("mails_envoyes").select("id", { count: "exact", head: true })
+    .gte("envoye_le", minuit.toISOString()).is("erreur", null);
+  return count ?? 0;
+}
+
+async function envoyerConfirmation(ab: { id: number; email: string; jeton: string }) {
+  const lien = `${SITE}/abonnement/?confirmer=${ab.jeton}`;
+  const html = gabarit(
+    `<h1 style="font-size:22px;margin:0 0 12px">Confirmez votre abonnement</h1>
+<p>Bonjour,</p><p>Vous avez demandé à recevoir mes nouveaux billets par e-mail. Pour activer l'abonnement, cliquez sur le bouton ci-dessous.</p>
+${bouton(lien, "Je confirme mon abonnement")}
+<p style="font-size:14px;color:#586874">Si vous n'avez rien demandé, ignorez ce message : sans confirmation, votre adresse ne recevra rien et sera oubliée.</p>`,
+    `Vous recevez ce message parce que votre adresse a été saisie sur <a href="${SITE}/" style="color:#586874">antoninatger.com</a>.`,
+  );
+  const texte = `Bonjour,\n\nVous avez demandé à recevoir mes nouveaux billets par e-mail. Pour activer l'abonnement, ouvrez ce lien :\n${lien}\n\nSi vous n'avez rien demandé, ignorez ce message.\n\nAntonin Atger\n${SITE}/`;
+  await envoyerMail(ab.email, "Confirmez votre abonnement aux billets d'Antonin Atger", html, texte);
+  await db.from("abonnes").update({ confirmation_envoyee_le: new Date().toISOString() }).eq("id", ab.id);
+  await db.from("mails_envoyes").insert({ abonne_id: ab.id, type: "confirmation" });
+}
+
+// ---------- actions ----------
+
+async function inscrire(corps: Record<string, unknown>) {
+  if (corps.site) return repondre({ etat: "attente" }); // champ piège rempli : un robot, on fait semblant
+  const email = String(corps.email ?? "").trim().toLowerCase();
+  if (email.length > 254 || !RE_EMAIL.test(email)) return repondre({ etat: "invalide" }, 400);
+
+  const { data: existant } = await db.from("abonnes").select("*").eq("email", email).maybeSingle();
+  if (existant?.statut === "confirme") return repondre({ etat: "deja" });
+  if (existant?.statut === "en_attente" && existant.confirmation_envoyee_le &&
+      Date.now() - Date.parse(existant.confirmation_envoyee_le) < 15 * 60_000) {
+    return repondre({ etat: "attente" });
+  }
+
+  const ilYaUneHeure = new Date(Date.now() - 3600_000).toISOString();
+  const { count } = await db.from("mails_envoyes").select("id", { count: "exact", head: true })
+    .eq("type", "confirmation").gte("envoye_le", ilYaUneHeure);
+  if ((count ?? 0) >= CONFIRMATIONS_PAR_HEURE) return repondre({ etat: "trop" }, 429);
+
+  let ab = existant;
+  if (!ab) {
+    const source = String(corps.source ?? "").slice(0, 300) || null;
+    const { data, error } = await db.from("abonnes").insert({ email, source }).select().single();
+    if (error) return repondre({ etat: "erreur" }, 500);
+    ab = data;
+  } else if (ab.statut === "desabonne") {
+    await db.from("abonnes").update({ statut: "en_attente", desabonne_le: null }).eq("id", ab.id);
+  }
+  try {
+    await envoyerConfirmation(ab);
+  } catch (e) {
+    console.error("confirmation", email, e);
+    return repondre({ etat: "erreur" }, 502);
+  }
+  return repondre({ etat: "attente" });
+}
+
+async function confirmer(jeton: string) {
+  if (!RE_JETON.test(jeton)) return repondre({ etat: "inconnu" }, 404);
+  const { data: ab } = await db.from("abonnes").select("id, statut").eq("jeton", jeton).maybeSingle();
+  if (!ab) return repondre({ etat: "inconnu" }, 404);
+  if (ab.statut !== "confirme") {
+    await db.from("abonnes").update({ statut: "confirme", confirme_le: new Date().toISOString(), desabonne_le: null })
+      .eq("id", ab.id);
+  }
+  return repondre({ etat: "confirme" });
+}
+
+async function desinscrire(jeton: string) {
+  if (!RE_JETON.test(jeton)) return repondre({ etat: "inconnu" }, 404);
+  const { data: ab } = await db.from("abonnes").select("id, statut").eq("jeton", jeton).maybeSingle();
+  if (!ab) return repondre({ etat: "inconnu" }, 404);
+  if (ab.statut !== "desabonne") {
+    await db.from("abonnes").update({ statut: "desabonne", desabonne_le: new Date().toISOString() }).eq("id", ab.id);
+  }
+  return repondre({ etat: "desabonne" });
+}
+
+// ---------- annonce des nouveaux billets ----------
+
+const entites: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const decoder = (s: string) =>
+  s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => entites[n.toLowerCase()] ?? m)
+    .trim();
+const balise = (bloc: string, nom: string) => {
+  const m = bloc.match(new RegExp(`<${nom}>([\\s\\S]*?)</${nom}>`));
+  return m ? decoder(m[1]) : "";
+};
+
+async function lireFlux() {
+  const r = await fetch(FLUX, { headers: { "User-Agent": "abonnement-antoninatger" } });
+  if (!r.ok) throw new Error(`flux ${r.status}`);
+  const xml = await r.text();
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => ({
+    titre: balise(m[1], "title"),
+    url: balise(m[1], "link"),
+    date: new Date(balise(m[1], "pubDate")),
+    extrait: balise(m[1], "description").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(),
+  })).filter((b) => b.url.startsWith(SITE));
+}
+
+async function imageDuBillet(url: string) {
+  try {
+    const page = await (await fetch(url)).text();
+    const m = page.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/);
+    return m ? decoder(m[1]) : "";
+  } catch {
+    return "";
+  }
+}
+
+function mailBillet(b: { titre: string; url: string; extrait: string; image: string }, jeton: string) {
+  const desinscription = `${SITE}/abonnement/?desinscrire=${jeton}`;
+  const image = b.image
+    ? `<a href="${b.url}"><img src="${echapper(b.image)}" alt="" width="544" style="width:100%;max-width:544px;height:auto;border-radius:4px;display:block;margin:0 0 18px"></a>`
+    : "";
+  const html = gabarit(
+    `${image}<p style="margin:0 0 6px;font-size:13px;color:#586874;text-transform:uppercase;letter-spacing:.04em">Nouveau billet</p>
+<h1 style="font-size:23px;line-height:1.25;margin:0 0 14px"><a href="${b.url}" style="color:#14222c;text-decoration:none">${echapper(b.titre)}</a></h1>
+<p style="margin:0">${echapper(b.extrait)}</p>
+${bouton(b.url, "Lire le billet")}`,
+    `Vous recevez cet e-mail parce que vous êtes abonné(e) aux billets d'<a href="${SITE}/" style="color:#586874">antoninatger.com</a>.<br>
+<a href="${desinscription}" style="color:#586874">Se désabonner</a> en un clic.`,
+  );
+  const texte = `Nouveau billet : ${b.titre}\n\n${b.extrait}\n\nLire le billet : ${b.url}\n\n--\nSe désabonner : ${desinscription}`;
+  return { html, texte, unclic: `${FONCTION}?desinscrire=${jeton}` };
+}
+
+async function annoncer() {
+  const rapport: Record<string, unknown> = {};
+  const flux = await lireFlux();
+  const { count: dejaVus } = await db.from("billets_annonces").select("url", { count: "exact", head: true });
+  const premierPassage = (dejaVus ?? 0) === 0;
+  const maintenant = Date.now();
+  // Un billet nouveau dans le flux est annoncé s'il a moins de 3 jours ; les autres (et tous au premier passage) sont seulement notés.
+  const lignes = flux.map((b) => {
+    const ancien = premierPassage || maintenant - b.date.getTime() > 3 * 86400_000;
+    return {
+      url: b.url, titre: b.titre, publie_le: isNaN(b.date.getTime()) ? null : b.date.toISOString(),
+      initial: ancien, termine_le: ancien ? new Date().toISOString() : null,
+    };
+  });
+  if (lignes.length) await db.from("billets_annonces").upsert(lignes, { onConflict: "url", ignoreDuplicates: true });
+
+  // confirmations qui n'ont pas pu partir (service d'envoi pas encore branché, panne…)
+  let reste = QUOTA_JOUR - await mailsAujourdhui();
+  const { data: enAttente } = await db.from("abonnes").select("id, email, jeton")
+    .eq("statut", "en_attente").is("confirmation_envoyee_le", null).limit(Math.max(0, Math.min(reste, 50)));
+  for (const ab of enAttente ?? []) {
+    try { await envoyerConfirmation(ab); reste--; } catch (e) { console.error("confirmation", e); break; }
+  }
+
+  const { data: aEnvoyer } = await db.from("billets_annonces").select("*").is("termine_le", null).order("publie_le");
+  for (const billet of aEnvoyer ?? []) {
+    const infos = flux.find((b) => b.url === billet.url);
+    if (!infos) continue;
+    const image = await imageDuBillet(billet.url);
+    let envoyes = 0, erreurs = 0;
+    while (reste > 0) {
+      // abonnés confirmés qui n'ont pas encore reçu ce billet
+      const { data: deja } = await db.from("mails_envoyes").select("abonne_id").eq("billet_url", billet.url).eq("type", "billet");
+      const exclus = new Set((deja ?? []).map((d) => d.abonne_id));
+      const { data: abonnes } = await db.from("abonnes").select("id, email, jeton").eq("statut", "confirme").order("id");
+      const suivants = (abonnes ?? []).filter((a) => !exclus.has(a.id)).slice(0, Math.min(reste, 40));
+      if (!suivants.length) {
+        await db.from("billets_annonces").update({ termine_le: new Date().toISOString() }).eq("url", billet.url);
+        break;
+      }
+      for (const ab of suivants) {
+        // on « réserve » l'envoi d'abord : deux passages simultanés ne peuvent pas envoyer deux fois
+        const { data: pris } = await db.from("mails_envoyes")
+          .upsert({ abonne_id: ab.id, billet_url: billet.url, type: "billet" }, { onConflict: "billet_url,abonne_id", ignoreDuplicates: true })
+          .select("id");
+        if (!pris?.length) continue;
+        const m = mailBillet({ ...infos, image }, ab.jeton);
+        try {
+          await envoyerMail(ab.email, infos.titre, m.html, m.texte, m.unclic);
+          envoyes++;
+        } catch (e) {
+          erreurs++;
+          await db.from("mails_envoyes").update({ erreur: String(e).slice(0, 500) }).eq("id", pris[0].id);
+          if (String(e).includes("BREVO_API_KEY")) {
+            await db.from("mails_envoyes").delete().eq("id", pris[0].id); // rien n'est parti : on réessaiera
+            reste = 0;
+            break;
+          }
+        }
+        reste--;
+      }
+    }
+    rapport[billet.url] = { envoyes, erreurs };
+  }
+  rapport.quota_restant = reste;
+  return repondre({ etat: "ok", premier_passage: premierPassage, ...rapport });
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  const url = new URL(req.url);
+  try {
+    // désinscription « en un clic » demandée par la messagerie (RFC 8058)
+    const unclic = url.searchParams.get("desinscrire");
+    if (unclic && req.method === "POST") return await desinscrire(unclic);
+    if (req.method !== "POST") return repondre({ etat: "methode" }, 405);
+
+    const corps = await req.json().catch(() => ({})) as Record<string, unknown>;
+    switch (corps.action) {
+      case "inscrire": return await inscrire(corps);
+      case "confirmer": return await confirmer(String(corps.jeton ?? ""));
+      case "desinscrire": return await desinscrire(String(corps.jeton ?? ""));
+      case "envoyer": return await annoncer();
+      default: return repondre({ etat: "action inconnue" }, 400);
+    }
+  } catch (e) {
+    console.error(e);
+    return repondre({ etat: "erreur" }, 500);
+  }
+});
