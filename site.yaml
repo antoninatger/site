@@ -80,9 +80,10 @@ blog:
   chemin: /actualites/
   anciens_chemins: [/blog/]     # anciennes adresses, redirigées vers la nouvelle
   par_page: 12
-  # Abonnement par e-mail : la liste reste chez WordPress.com (site amanalat.wordpress.com, identifiant 31556844).
-  # Le formulaire envoie l'adresse à subscribe.wordpress.com, qui expédie le mail de confirmation.
+  # Abonnement par e-mail : la liste reste chez WordPress.com (blog amanalat.blog, ex-amanalat.wordpress.com, identifiant 31556844).
+  # WordPress.com refuse les formulaires posés sur un autre site : le bouton « S'abonner » ouvre le formulaire du blog.
   wordpress_id: 31556844
+  abonnement_url: https://amanalat.blog/#subscribe-blog-blog_subscription-2
   categories_fichier: contenu/categories.yaml
 
 espace_formations: https://formations.amanalat.workers.dev   # petit rond discret en bas de page (espace protégé par code)

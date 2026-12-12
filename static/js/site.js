@@ -202,19 +202,4 @@
       vue.observe(v);
     });
   }
-
-  // Abonnement au blog : subscribe.wordpress.com renvoie ici avec ?subscribe=…
-  var ab = q.get('subscribe');
-  if (ab) {
-    var textes = {
-      success: 'Merci ! Un e-mail de confirmation vient de vous être envoyé : cliquez sur son lien pour activer l\'abonnement.',
-      pending: 'Votre abonnement attend sa confirmation : regardez votre boîte de réception (et les indésirables).',
-      already: 'Cette adresse est déjà abonnée.',
-      invalid_email: 'Cette adresse e-mail ne semble pas valide.',
-      blocked_email: 'Cette adresse ne peut pas être abonnée.',
-      flooded_email: 'Trop de tentatives, réessayez dans quelques minutes.'
-    };
-    var ma = document.querySelector('[data-message-abonnement]');
-    if (ma) { ma.textContent = textes[ab] || 'Merci, votre demande a bien été reçue.'; ma.hidden = false; ma.scrollIntoView({ block: 'center' }); }
-  }
 })();
