@@ -819,7 +819,7 @@ def construire(verifier=False):
         rendre("billet.html", b["url"], page=b, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"] or b["vignette"], precedent=precedent, suivant=suivant, cats=cats_b)
     # flux, plan, robots, 404, redirections, CNAME
     ecrire("/feed.xml", env.get_template("feed.xml").render(billets=billets[:20], maj=datetime.datetime.now()))
-    urls = ["/", "/interventions/", RUBRIQUE, "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/"] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees] + [b["url"] for b in billets]
+    urls = ["/", "/interventions/", RUBRIQUE, "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/" and not p.get("noindex")] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees] + [b["url"] for b in billets]
     urls += copier_jeux()
     dates = {b["url"]: f"{b['dt']:%Y-%m-%d}" for b in billets}
     ecrire("/sitemap.xml", env.get_template("sitemap.xml").render(urls=urls, dates=dates))

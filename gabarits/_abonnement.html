@@ -1,10 +1,19 @@
-{# Encart d'abonnement par e-mail (liste WordPress.com du blog amanalat.blog), utilisé sur la page des actualités et sous chaque billet.
-   Un formulaire posé ici ne peut pas inscrire directement : WordPress.com refuse les envois venus d'un autre site
-   (subscribe.wordpress.com répond « ?update=invalid », et le formulaire Jetpack exige un jeton à usage unique).
-   Le bouton ouvre donc le vrai formulaire du blog, qui envoie l'e-mail de confirmation. #}
+{# Encart d'abonnement par e-mail, utilisé sur la page des actualités et sous chaque billet.
+   Avec site.blog.abonnement_api : formulaire du site (liste maison, voir serveur-abonnement/), traité par static/js/site.js.
+   Sinon : bouton vers l'ancien formulaire du blog WordPress. Variable attendue : source_abonnement (page d'où l'on s'abonne). #}
     <div class="encart">
       <h3>Recevoir les nouveaux billets</h3>
       <p class="muted">Par e-mail, un billet par semaine environ, aucune publicité. Le <a href="/feed.xml">flux RSS</a> est aussi disponible.</p>
+{% if site.blog.abonnement_api %}
+      <form class="form form--inline" data-abonnement data-api="{{ site.blog.abonnement_api }}" data-source="{{ source_abonnement }}" novalidate>
+        <div><label for="ab-email">Adresse e-mail</label><input type="email" id="ab-email" name="email" required autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="champ-piege" aria-hidden="true"><label for="ab-site">Ne pas remplir</label><input type="text" id="ab-site" name="site" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn--primary" type="submit">S'abonner</button>
+      </form>
+      <p class="small muted" style="margin:10px 0 0">Vous recevrez un e-mail de confirmation. Votre adresse ne sert qu'à vous envoyer les billets ; désabonnement en un clic dans chaque envoi (<a href="/politique-de-confidentialite/">confidentialité</a>).</p>
+      <p class="alerte" data-message-abonnement role="status" hidden style="margin-top:12px"></p>
+{% else %}
       <p style="margin:0"><a class="btn btn--primary" href="{{ site.blog.abonnement_url }}" target="_blank" rel="noopener">S'abonner par e-mail</a></p>
       <p class="small muted" style="margin:10px 0 0">L'inscription se fait sur mon blog WordPress (amanalat.blog), dans l'encart « Suivre » : saisissez votre adresse, puis cliquez sur le lien de l'e-mail de confirmation. Désabonnement en un clic dans chaque envoi.</p>
+{% endif %}
     </div>

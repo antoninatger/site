@@ -202,4 +202,53 @@
       vue.observe(v);
     });
   }
+  // Abonnement aux billets (liste maison, fonction Supabase « abonnement » : voir serveur-abonnement/)
+  function appelAbonnement(api, donnees) {
+    return fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) })
+      .then(function (r) { return r.json().catch(function () { return { etat: 'erreur' }; }); })
+      .catch(function () { return { etat: 'reseau' }; });
+  }
+  var TEXTES_ABONNEMENT = {
+    attente: 'Merci ! Un e-mail de confirmation vient de partir : cliquez sur son lien pour activer l\'abonnement (pensez à regarder dans les indésirables).',
+    deja: 'Cette adresse est déjà abonnée : vous recevez déjà les nouveaux billets.',
+    invalide: 'Cette adresse e-mail ne semble pas valide.',
+    trop: 'Trop de demandes en ce moment : réessayez dans une heure.',
+    reseau: 'La connexion a échoué. Vérifiez votre accès à Internet et réessayez.',
+    erreur: 'L\'inscription n\'a pas pu aboutir. Réessayez un peu plus tard, ou écrivez-moi depuis la page Contact.',
+    confirme: 'C\'est fait : votre abonnement est confirmé. Vous recevrez chaque nouveau billet par e-mail.',
+    desabonne: 'C\'est fait : vous ne recevrez plus les billets par e-mail. Vous pouvez vous réabonner à tout moment.',
+    inconnu: 'Ce lien n\'est pas (ou plus) valable. Si le problème continue, écrivez-moi depuis la page Contact.'
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-abonnement]'), function (f) {
+    var msg = f.parentNode.querySelector('[data-message-abonnement]'), bouton = f.querySelector('button');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = f.elements.email.value.trim();
+      var dire = function (etat) { msg.textContent = TEXTES_ABONNEMENT[etat] || TEXTES_ABONNEMENT.erreur; msg.hidden = false; };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { dire('invalide'); f.elements.email.focus(); return; }
+      bouton.disabled = true;
+      appelAbonnement(f.getAttribute('data-api'), { action: 'inscrire', email: email, site: f.elements.site.value, source: f.getAttribute('data-source') })
+        .then(function (r) { dire(r.etat); if (r.etat === 'attente' || r.etat === 'deja') f.reset(); bouton.disabled = false; });
+    });
+  });
+
+  // Page /abonnement/ : liens des e-mails (?confirmer=… ou ?desinscrire=…)
+  var pageAb = document.querySelector('[data-abonnement-page]');
+  if (pageAb) {
+    var apiAb = pageAb.getAttribute('data-api'), msgAb = pageAb.querySelector('[data-message-abonnement]');
+    var direAb = function (etat) { msgAb.textContent = TEXTES_ABONNEMENT[etat] || TEXTES_ABONNEMENT.erreur; msgAb.hidden = false; };
+    var jc = q.get('confirmer'), jd = q.get('desinscrire');
+    if (jc) {
+      msgAb.textContent = 'Confirmation en cours…'; msgAb.hidden = false;
+      appelAbonnement(apiAb, { action: 'confirmer', jeton: jc }).then(function (r) { direAb(r.etat); });
+    } else if (jd) {
+      // un bouton plutôt qu'une désinscription immédiate : les antivirus des messageries ouvrent les liens tout seuls
+      var bd = pageAb.querySelector('[data-desinscrire]');
+      bd.hidden = false;
+      bd.querySelector('button').addEventListener('click', function () {
+        this.disabled = true;
+        appelAbonnement(apiAb, { action: 'desinscrire', jeton: jd }).then(function (r) { bd.hidden = true; direAb(r.etat); });
+      });
+    }
+  }
 })();
