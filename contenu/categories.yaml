@@ -26,6 +26,7 @@ categories:
     description: "Histoire d'écrire : les techniques de l'écriture de fiction, épisode par épisode, et les coulisses du métier."
   Écrits:
     slug: ecrits
+    voir_tout: /ecrits/   # « Nouvelles et poèmes » liste déjà tous ces billets : adresse canonique des pages de la catégorie
     pilier: romancier
     ordre: 4
     description: "Nouvelles, poèmes, textes courts publiés ici depuis 2012."
