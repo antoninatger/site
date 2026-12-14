@@ -728,7 +728,7 @@ def construire(verifier=False):
     # catégories du blog : nom → {slug, description, billets}
     categories = {}
     for nom, info in (cats.get("categories") or {}).items():
-        categories[nom] = {"nom": nom, "slug": info.get("slug") or slugifier(nom), "anciens_slugs": info.get("anciens_slugs") or [], "description": info.get("description", ""), "billets": [], "ordre": info.get("ordre", 99), "pilier": info.get("pilier", "")}
+        categories[nom] = {"nom": nom, "slug": info.get("slug") or slugifier(nom), "anciens_slugs": info.get("anciens_slugs") or [], "description": info.get("description", ""), "billets": [], "ordre": info.get("ordre", 99), "pilier": info.get("pilier", ""), "voir_tout": info.get("voir_tout") or ""}
     for b in billets:
         for c in b["categories"]:
             categories.setdefault(c, {"nom": c, "slug": slugifier(c), "description": "", "billets": [], "ordre": 99})
@@ -804,7 +804,11 @@ def construire(verifier=False):
             rendre(gabarit, url, billets=liste[(p - 1) * par_page: p * par_page], page_num=p, pages_total=n, base=base, **ctx)
     paginer(billets, RUBRIQUE, "blog.html", titre=CONF["blog"]["titre"], description="Analyses, actualités des interventions, conseils d'écriture et textes d'Antonin Atger.")
     for c in cats_ordonnees:
-        paginer(c["billets"], c["url"], "blog.html", titre=c["nom"], description=c["description"] or f"Les billets de la catégorie {c['nom']}.", categorie=c)
+        # « voir_tout » (categories.yaml) : une page du site liste déjà tous les billets de la catégorie
+        # (Écrits → /ecrits/). Les pages de la catégorie la désignent comme adresse canonique, sinon
+        # Google les tient pour des doublons et choisit seul (Search Console, 14 décembre 2026).
+        extra = {"canonique": CONF["url"].rstrip("/") + c["voir_tout"]} if c.get("voir_tout") else {}
+        paginer(c["billets"], c["url"], "blog.html", titre=c["nom"], description=c["description"] or f"Les billets de la catégorie {c['nom']}.", categorie=c, **extra)
     rendre("chroniques.html", "/chroniques/", titre="Chroniques de l'actualité",
            description="Complotisme, rhétorique, désinformation, réseaux sociaux : les chroniques d'Antonin Atger, classées par thème.",
            chroniques=chroniques)
@@ -819,7 +823,7 @@ def construire(verifier=False):
         rendre("billet.html", b["url"], page=b, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"] or b["vignette"], precedent=precedent, suivant=suivant, cats=cats_b)
     # flux, plan, robots, 404, redirections, CNAME
     ecrire("/feed.xml", env.get_template("feed.xml").render(billets=billets[:20], maj=datetime.datetime.now()))
-    urls = ["/", "/interventions/", RUBRIQUE, "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/" and not p.get("noindex")] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees] + [b["url"] for b in billets]
+    urls = ["/", "/interventions/", RUBRIQUE, "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/" and not p.get("noindex")] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees if not c.get("voir_tout")] + [b["url"] for b in billets]
     urls += copier_jeux()
     dates = {b["url"]: f"{b['dt']:%Y-%m-%d}" for b in billets}
     ecrire("/sitemap.xml", env.get_template("sitemap.xml").render(urls=urls, dates=dates))
