@@ -140,6 +140,8 @@ jeux_copies:
       - ressources/faux-documents.html
       - vendor/html2canvas.min.js
       - ressources/frise-chronologique.html
+      - Ilusions d'optique/tableau_cache.html
+      - Ilusions d'optique/illusion.css
       - collection.css
       - collection.js
       - i18n.js
