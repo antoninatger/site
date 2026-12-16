@@ -1,0 +1,18 @@
+{% extends "page.html" %}
+{# Page /abonnement/ : où mènent les liens des e-mails (?confirmer=… ou ?desinscrire=…). Traitée par static/js/site.js. #}
+{% block contenu %}
+<div class="wrap">
+  <header class="page-tete">
+    {% if page.eyebrow %}<div class="eyebrow">{{ page.eyebrow }}</div>{% endif %}
+    <h1>{{ page.titre }}</h1>
+  </header>
+  <div class="prose" data-abonnement-page data-api="{{ site.blog.abonnement_api }}">
+    <p class="alerte" data-message-abonnement role="status" hidden></p>
+    <div data-desinscrire hidden>
+      <p>Vous ne souhaitez plus recevoir mes billets par e-mail ? Un clic suffit.</p>
+      <p><button class="btn btn--primary" type="button">Me désabonner</button></p>
+    </div>
+    {{ page.html | safe }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% import "_retours.html" as rt %}
+{% block main_attr %} class="pilier-intervenant fond-teinte"{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <header class="page-tete">
+    <div class="eyebrow">Du CM1 au lycée · médiathèques · centres sociaux · entreprises</div>
+    <h1>Interventions</h1>
+    <p class="lead">Des conférences et des ateliers vivants, fondés sur la recherche en psychologie, pour apprendre à ne pas se faire avoir : fake news, rhétorique, influenceurs, arnaques en ligne, écriture. Chaque format dure de 1 h à 2 h et ne demande qu'un vidéoprojecteur et le son. Les établissements scolaires réservent sur ADAGE avec la part collective du pass Culture.</p>
+  </header>
+  <figure class="photo bandeau-photo"><img src="/images/uploads/2026/10/bron-classe.jpg" alt="Antonin Atger devant une classe de collège, vue depuis le fond de la salle" width="1800" height="1200"><figcaption>Collège Joliot-Curie, Bron. Photo : Guillaume Atger.</figcaption></figure>
+  {# Filtres (27/09/2026) : dans un même groupe, « ou » ; entre groupes, « et ». #}
+  {% set groupes_filtres = [
+    ('age', 'Âge', [('primaire', 'Primaire'), ('college', 'Collège'), ('lycee', 'Lycée'), ('superieur', 'Supérieur'), ('adultes', 'Adultes')]),
+    ('cadre', 'Cadre', [('scolaire', 'Scolaire'), ('hors-scolaire', 'Hors scolaire')]),
+    ('duree', 'Durée', [('1h', '1 h'), ('2h', '2 h')]),
+    ('mode', 'Format', [('presentiel', 'Présentiel'), ('distanciel', 'À distance')]),
+  ] %}
+  <form class="filtres" id="filtres-interventions" aria-label="Filtrer les interventions" hidden>
+    {% for cle, libelle, choix in groupes_filtres %}
+    <fieldset class="filtres__groupe">
+      <legend>{{ libelle }}</legend>
+      {% for val, txt in choix %}<button type="button" class="filtre" data-groupe="{{ cle }}" data-valeur="{{ val }}" aria-pressed="false">{{ txt }}</button>{% endfor %}
+    </fieldset>
+    {% endfor %}
+    <p class="filtres__bilan" aria-live="polite"><span id="filtres-compte">{{ fiches|length }} interventions</span>
+      <button type="button" class="filtres__raz" id="filtres-raz" hidden>Tout afficher</button></p>
+  </form>
+  <p class="filtres__vide" id="filtres-vide" hidden>Aucune intervention ne réunit tous ces critères. <button type="button" class="filtres__raz" data-raz>Tout afficher</button></p>
+  {% for groupe, titre in [('scolaire', 'Établissements scolaires, médiathèques, centres sociaux'), ('adultes', 'Enseignants, entreprises, collectivités'), ('autres', 'Autres formats')] %}
+  {% set lot = fiches | selectattr('groupe', 'equalto', groupe) | list %}
+  {% if lot %}
+  <section class="section section--tight groupe-fiches" id="{{ groupe }}">
+    <h2>{{ titre }}</h2>
+    <div class="grid grid--3" style="margin-top:18px">
+      {% for f in lot %}
+      <a class="card fiche-card" href="{{ f.url }}" data-age="{{ f.facettes.ages|join(' ') }}" data-cadre="{{ f.facettes.cadre|join(' ') }}" data-duree="{{ f.facettes.formats|join(' ') }}" data-mode="{{ f.facettes.modes|join(' ') }}">
+        {% if f.visuel %}<img class="fiche-card__visuel" src="{{ f.visuel | replace('.jpg', '-vignette.jpg') }}" alt="" width="720" height="480" loading="lazy">{% endif %}
+        <div class="tags">{% for p in f.publics %}<span class="tag">{{ p }}</span>{% endfor %}{% if f.distance %}<span class="tag tag--accent">À distance possible</span>{% endif %}</div>
+        <h3>{{ f.titre }}</h3>
+        <p>{{ f.sous_titre }}</p>
+        <div class="fiche-card__pied"><span>{{ f.duree }}</span><span>La fiche →</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+  <section class="section section--tight">
+    <div class="encart">
+      <h3>Intervention à distance</h3>
+      <p>Trop loin de Lyon ou de Paris ? L'intervention se fait aussi en visio : projetée devant la classe, ou suivie par chacun sur son ordinateur ou son téléphone, avec des votes et des commentaires en direct. <a href="/interventions/a-distance/">Voir comment ça se passe →</a></p>
+    </div>
+  </section>
+  {% set retours_seances = (retours or []) | rejectattr('type', 'equalto', 'jeu') | list %}
+  {% if retours_seances %}
+  <section class="section section--tight" id="retours">
+    <div class="section-head"><h2>Ce qu'en disent les participants</h2><span class="muted small">Retours reçus après les séances</span></div>
+    {{ rt.bloc(retours_seances) }}
+  </section>
+  {% endif %}
+  <section class="section section--tight">
+    <div class="encart">
+      <h3>Parcours et projets sur mesure</h3>
+      <p>Six séances pour des CM1-CM2, un projet pluriannuel avec la Métropole de Lyon récompensé à Zagreb, une enquête interactive sur le harcèlement : quand une intervention ne suffit pas, on construit un parcours. <a href="/parcours/">Voir les parcours →</a></p>
+    </div>
+  </section>
+  {% if galerie %}
+  <section class="section section--tight" id="en-intervention">
+    <div class="section-head"><h2>En intervention</h2><span class="muted small">Classes, médiathèques, conférences</span></div>
+    <div class="galerie galerie--grande" data-galerie>
+      {% for p in galerie %}
+      <figure><a href="/images/galerie/{{ p.fichier }}.jpg"><img src="/images/galerie/{{ p.fichier }}-vignette.jpg" alt="{{ p.legende }}" width="720" height="540" loading="lazy"></a><figcaption>{{ p.legende }}{% if p.credit %}<span class="galerie__credit"> · Photo : {{ p.credit }}</span>{% endif %}</figcaption></figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+<script src="/static/js/interventions.js" defer></script>
+<script src="/static/js/retours.js" defer></script>
+{% if galerie %}<script src="/static/js/galerie.js" defer></script>{% endif %}
+{% endblock %}
