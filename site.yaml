@@ -88,7 +88,7 @@ blog:
   categories_fichier: contenu/categories.yaml
 
 espace_formations: https://formations.amanalat.workers.dev   # petit rond discret en bas de page (espace protégé par code)
-jeux_url: https://antoninatger.github.io/jeux      # à remettre sur https://jeux.antoninatger.com quand Cloudflare sera prêt
+jeux_url: https://antoninatger.github.io/jeux
 
 # Jeux en accès libre servis sur antoninatger.com/jeux/… (pour le référencement).
 # Ils restent écrits dans leurs propres dépôts (antoninatger/jeux, antoninatger/fakemetre) : à chaque

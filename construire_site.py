@@ -60,7 +60,7 @@ EMBED_VERS_PAGE = {
     "Bibliographie/collaborations.html": "/presse-et-medias/", "Bibliographie/couverture-mediatique.html": "/presse-et-medias/",
     "Bibliographie/cv.html": "/a-propos/", "antoninatger.com/jeux-pedagogiques": "/jeux/",
 }
-EMBED_CADRE = ("antoninatger.github.io/", "jeux.antoninatger.com/", "dailymotion.com/", "videopress.com/")
+EMBED_CADRE = ("antoninatger.github.io/", "dailymotion.com/", "videopress.com/")
 
 
 # ---------------------------------------------------------------- utilitaires
