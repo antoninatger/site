@@ -268,6 +268,13 @@ details.faq p { margin: 8px 0 0; color: var(--ink-soft); font-size: .95rem; }
 .site-footer .mentions { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; }
 @media (max-width: 800px) { .site-footer .wrap { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .site-footer .wrap { grid-template-columns: 1fr; } }
+/* au doigt : liens du pied de page hauts de 44 px, pour viser sans se tromper de ligne */
+@media (pointer: coarse), (max-width: 800px) {
+  .site-footer li { margin: 0; }
+  .site-footer li a, .site-footer .mentions a { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer .pied-discret { min-width: 44px; justify-content: center; }
+  .site-footer .mentions { gap: 4px 18px; align-items: center; }
+}
 
 /* ---------- divers ---------- */
 .page-tete { padding: 44px 0 24px; }

@@ -470,6 +470,13 @@ body.dense .why .wl{display:none} body.dense .why .ws{display:inline}
   .pull{flex:none;width:90px;height:150px}
   .foot{flex-wrap:wrap}
   .tape{flex-basis:100%;white-space:normal}
+  /* lisible sur téléphone : rien sous 12 px (les clamp() descendaient à 8-10 px) */
+  .cap,.nameplate .model,.nameplate .warn,.reso-stamp,.tag,.doubt .lbl,.ctl,.ql,.fiche .note,.fiche .lbl2,.thumb .ttxt{font-size:12px}
+  body.dense .tag,body.dense .doubt .lbl{font-size:12px}
+  body.dense .why{font-size:15px}
+  .thumb .ttxt small.tch{font-size:12px}
+  body .an-sur,body .dc small{font-size:12px}
+  html body.rangs .why{font-size:15px}
 }
 /* ---------- Effets : vapeur, électricité ---------- */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}

@@ -469,6 +469,7 @@ JEUX_EXCLUS = {".git", ".github", ".claude", "_prive", "__pycache__"}
 JEUX_EXT_EXCLUES = {".md", ".py", ".ps1", ".bat", ".docx", ".txt", ".pst", ".xlsx"}
 JEUX_TEXTE = {".html", ".js", ".css"}
 RE_CANONIQUE = re.compile(r'<link[^>]+rel=["\']canonical', re.I)
+RE_CANONIQUE_URL = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', re.I)
 
 
 def trouver_depot(nom):
@@ -529,8 +530,13 @@ def copier_jeux():
                 if f.suffix.lower() == ".html":
                     if url_page.endswith("/index.html"):
                         url_page = url_page[:-len("index.html")]
-                    if 'http-equiv="refresh"' not in s:
+                    # pas dans le plan du site : les redirections, et les pages dont l'adresse
+                    # canonique en désigne une autre (faux-messages.html → /jeux/fausses-conversations/creer/)
+                    canon = RE_CANONIQUE_URL.search(s)
+                    ailleurs = canon and urllib.parse.unquote(canon.group(1)) != urllib.parse.unquote(CONF["url"] + url_page)
+                    if 'http-equiv="refresh"' not in s and not ailleurs:
                         urls.append(url_page)
+                    if 'http-equiv="refresh"' not in s:
                         if not RE_CANONIQUE.search(s):
                             s = s.replace("</head>", f'<link rel="canonical" href="{CONF["url"]}{url_page}">\n</head>', 1)
                 dest.write_text(s, encoding="utf-8")
