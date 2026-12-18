@@ -152,3 +152,24 @@ jeux_copies:
   - depot: fakemetre
     vers: /jeux/fakemetre/
     exclure: [Vidéos, Instagram posts FR, Instagram posts EN, Nouveau dossier]
+
+# Fiche PDF à transmettre (une par intervention, refaite à chaque construction : fiches_pdf.py).
+# Téléphone et e-mail : ceux du programme PDF « Fake news et écologie » d'octobre 2026.
+fiche_pdf:
+  accroche: Conférences et ateliers d'esprit critique
+  telephone: 06 48 33 81 11
+  email: contact@antoninatger.com
+  portrait: /images/uploads/2026/10/portrait-antonin-atger-2026.jpg
+  presentation: >-
+    Je m'appelle Antonin Atger. J'écris des romans de science-fiction (la trilogie Interfeel, chez Pocket Jeunesse),
+    je prépare une thèse en psychologie sur les théories du complot, et j'interviens depuis dix ans dans les classes,
+    les médiathèques et les entreprises pour apprendre à ne pas se faire avoir. Mes séances s'appuient sur ce que la
+    recherche sait de notre cerveau, avec des énigmes, des jeux et des exemples tirés des réseaux.
+  references: TEDx 2024 · audition à l'Assemblée nationale · prix européen Voices 2025 · France 3
+  accroche_en: Critical thinking and media literacy talks and workshops
+  presentation_en: >-
+    My name is Antonin Atger. I write science fiction novels (the Interfeel trilogy, Pocket Jeunesse), I am
+    completing a PhD in psychology on conspiracy theories, and for ten years I have been running sessions in schools,
+    libraries and companies on one thing: learning not to be fooled. My sessions draw on what research knows about
+    the brain, with puzzles, games and examples taken from social media.
+  references_en: TEDx 2024 · hearing at the French National Assembly · European Voices Prize 2025 · France 3

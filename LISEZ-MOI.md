@@ -111,3 +111,16 @@ lit ce fichier : un établissement nouveau entre dans la liste, et le compteur a
 les séances, une seule fois par intervention et seulement une fois la date passée. Sur GitHub, le
 fichier n'existe pas : c'est le `confiance.yaml` publié qui sert. `4 - Publier.bat` met donc le site à jour.
 Format du fichier : voir l'en-tête de `synchroniser_confiance.py`.
+
+## Fiche PDF à transmettre (18 décembre 2026)
+
+Chaque page d'intervention propose « Télécharger la fiche PDF » (`/fiches/antonin-atger-<fiche>.pdf`) : deux pages
+A4 pour un enseignant, une direction ou un organisateur, avec le visuel, les informations pratiques (durée, publics,
+format, lieu, matériel, financement ADAGE ou devis, programmes), la présentation et le programme repris de la fiche,
+les témoignages et la note moyenne des retours, une présentation de l'intervenant, les étapes pour organiser la
+séance, le téléphone, l'e-mail et un QR code vers la page. Les PDF sont refaits à **chaque construction** à partir
+de la fiche Markdown : modifier la fiche suffit. Mise en page : `gabarits/fiche-pdf.html` ; textes communs
+(téléphone, e-mail, présentation) : `site.yaml` → `fiche_pdf` ; code : `fiches_pdf.py`. Une fiche trop longue est
+resserrée automatiquement pour tenir sur deux pages. `langue: en` dans une fiche donne une fiche en anglais ;
+`sans_fiche_pdf: true` la retire ; `pdf:` remplace la fiche générée par un PDF fait à la main.
+Il faut Chrome ou Edge sur la machine (Playwright les trouve seul) ; sans eux, le site se construit sans les fiches.

@@ -8,7 +8,6 @@ groupe: adultes
 ordre: 23
 distance: true
 ou: Sur place en Île-de-France et en Auvergne-Rhône-Alpes, en tournée ailleurs
-pdf: /images/uploads/2026/10/programme-fake-news-et-ecologie.pdf
 programmes: [Plan climat, Agents territoriaux, Formation des élus, Fête de la science, Semaine du développement durable, Éducation aux médias, Lycée agricole]
 description: "Un Français sur trois doute du réchauffement climatique ou de son origine humaine, et les preuves ne le font pas changer d'avis. Une conférence interactive, issue de la recherche en psychologie, pour comprendre ce doute et savoir en parler sans braquer."
 visuel: /images/interventions/fake-news-environnement.jpg
