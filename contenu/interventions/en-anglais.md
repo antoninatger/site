@@ -10,6 +10,7 @@ distance: true
 ou: On site or online, anywhere
 programmes: [International schools, Erasmus+, Summer schools, French institutes abroad]
 description: "The whole programme is available in English and has been delivered in Croatia, Hong Kong and Berlin: fake news, misinformation and democracy, AI, media literacy for teachers."
+langue: en   # fiche PDF en anglais
 visuel: /images/interventions/en-anglais.jpg
 visuel_alt: "Antonin Atger devant la grande roue de Londres et Big Ben"
 ---

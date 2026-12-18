@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="{{ langue }}">
+<head>
+<meta charset="utf-8">
+<title>{{ f.titre }} · {{ t.fiche|lower }} · Antonin Atger</title>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url({{ polices['inter-latin-400-normal'] }}) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 400; font-style: italic; src: url({{ polices['inter-latin-400-italic'] }}) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; src: url({{ polices['inter-latin-500-normal'] }}) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; src: url({{ polices['inter-latin-600-normal'] }}) format("woff2"); }
+@font-face { font-family: Grotesk; font-weight: 500; src: url({{ polices['space-grotesk-latin-500-normal'] }}) format("woff2"); }
+@font-face { font-family: Grotesk; font-weight: 600; src: url({{ polices['space-grotesk-latin-600-normal'] }}) format("woff2"); }
+@font-face { font-family: Grotesk; font-weight: 700; src: url({{ polices['space-grotesk-latin-700-normal'] }}) format("woff2"); }
+@page { size: A4; margin: 14mm 15mm 16mm; }
+:root { --ink: #14222c; --soft: #3d4f5c; --mute: #586874; --accent: #1b6a8f; --accent-dark: #134f6b; --clair: #e3f1f7; --bord: #dce3e8; --sapin: #2e7565; --rose: #a44d67; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 9.6pt/1.5 Inter, sans-serif; color: var(--ink); }
+h1, h2, h3, h4 { font-family: Grotesk, sans-serif; margin: 0; line-height: 1.15; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul { margin: 0 0 6pt; padding-left: 13pt; }
+li { margin: 0 0 2.5pt; }
+li::marker { color: var(--accent); }
+em, i { font-style: italic; }
+strong, b { font-weight: 600; }
+
+.bandeau { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6pt; font-size: 8pt; color: var(--mute); }
+.bandeau b { font-family: Grotesk; font-size: 11pt; color: var(--ink); font-weight: 700; letter-spacing: .01em; }
+.signature { height: 3pt; border-radius: 2pt; background: linear-gradient(90deg, var(--sapin), var(--accent) 50%, var(--rose)); margin-bottom: 14pt; }
+.eyebrow { font: 600 7.6pt/1.2 Inter; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin-bottom: 4pt; }
+h1 { font-size: 22pt; font-weight: 700; letter-spacing: -.01em; }
+.sous-titre { font-size: 11.5pt; color: var(--soft); margin: 5pt 0 12pt; font-style: italic; }
+
+.haut { display: grid; grid-template-columns: 1fr 62mm; gap: 12pt; align-items: start; }
+.visuel { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6pt; display: block; }
+.pratique { background: var(--clair); border-radius: 6pt; padding: 10pt 11pt; font-size: 8.6pt; line-height: 1.4; }
+.pratique h3 { font-size: 10.5pt; margin-bottom: 6pt; color: var(--accent-dark); }
+.pratique dl { margin: 0; }
+.pratique dt { font: 600 7pt/1.2 Inter; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); margin-top: 6pt; }
+.pratique dd { margin: 1.5pt 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 3pt; margin-top: 2pt; }
+.tag { background: #fff; border-radius: 10pt; padding: 1pt 6pt; font-size: 7.8pt; }
+
+.corps { margin-top: 12pt; }
+.corps h2 { font-size: 12.5pt; color: var(--accent-dark); margin: 11pt 0 5pt; }
+.corps h4 { font-size: 10pt; margin: 6pt 0 3pt; }
+.intro p:first-child { font-size: 10.4pt; line-height: 1.5; }
+blockquote { margin: 6pt 0; padding: 4pt 0 4pt 10pt; border-left: 2.5pt solid var(--accent); color: var(--soft); font-style: italic; }
+blockquote p { margin: 0; }
+.section { break-inside: auto; }
+
+.temoins { display: grid; grid-template-columns: repeat(auto-fit, minmax(70mm, 1fr)); gap: 8pt; margin-top: 4pt; }
+.temoin { border: 1pt solid var(--bord); border-radius: 6pt; padding: 8pt 10pt; break-inside: avoid; font-size: 8.8pt; }
+.temoin blockquote { border: 0; padding: 0; margin: 0 0 4pt; color: var(--ink); }
+.temoin .qui { font-size: 7.8pt; color: var(--mute); }
+.note { display: inline-block; font: 600 9pt Inter; color: var(--accent-dark); background: var(--clair); border-radius: 10pt; padding: 2pt 8pt; margin: 2pt 0 4pt; }
+
+.bio { display: grid; grid-template-columns: 24mm 1fr; gap: 10pt; align-items: start; break-inside: avoid; margin-top: 12pt; }
+.bio img { width: 24mm; height: 24mm; border-radius: 50%; object-fit: cover; }
+.bio h2 { margin-top: 0 !important; }
+.refs { font-size: 8.2pt; color: var(--mute); margin-top: 3pt; }
+
+.organiser { break-inside: avoid; margin-top: 14pt; border: 1.5pt solid var(--accent); border-radius: 8pt; padding: 11pt 13pt; display: grid; grid-template-columns: 1fr 30mm; gap: 14pt; align-items: center; }
+.organiser h2 { margin: 0 0 5pt !important; }
+.organiser ol { margin: 0 0 6pt; padding-left: 14pt; }
+.organiser ol li::marker { font-weight: 600; color: var(--accent); }
+.contact { font-size: 9.4pt; }
+.contact b { font-weight: 600; }
+.qr { text-align: center; font-size: 7pt; color: var(--mute); line-height: 1.3; }
+.qr svg { width: 28mm; height: 28mm; display: block; margin: 0 auto 3pt; }
+/* resserré quand la fiche dépasse deux pages (fiches_pdf.py essaie niveau par niveau) */
+.serre1 { font-size: 9.1pt; } .serre1 .intro p:first-child { font-size: 9.8pt; } .serre1 .visuel { aspect-ratio: 16 / 9; }
+.serre2 { font-size: 8.7pt; line-height: 1.42; } .serre2 .intro p:first-child { font-size: 9.3pt; } .serre2 .visuel { aspect-ratio: 2 / 1; }
+.serre2 .corps h2 { margin: 8pt 0 4pt; font-size: 11.5pt; } .serre2 .organiser { margin-top: 10pt; } .serre2 .bio { margin-top: 8pt; }
+.serre3 { font-size: 8.3pt; line-height: 1.38; } .serre3 .sous-titre { margin-bottom: 8pt; } .serre3 .visuel { aspect-ratio: 5 / 2; }
+.serre3 .pratique { font-size: 8pt; padding: 8pt 9pt; } .serre3 .temoin { font-size: 8pt; }
+.pied { margin-top: 10pt; font-size: 7.4pt; color: var(--mute); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body class="serre{{ niveau }}">
+<div class="bandeau">
+  <div><b>Antonin Atger</b><br>{{ reglages.accroche or "Conférences et ateliers d'esprit critique" }}</div>
+  <div style="text-align:right">{{ t.fiche }}<br>{{ url_court }}</div>
+</div>
+<div class="signature"></div>
+
+<div class="eyebrow">{{ f.publics | join(' · ') }}</div>
+<h1>{{ f.titre }}</h1>
+{% if f.sous_titre %}<p class="sous-titre">{{ f.sous_titre }}</p>{% endif %}
+
+<div class="haut">
+  <div>
+    {% if visuel %}<img class="visuel" src="{{ visuel }}" alt="">{% endif %}
+  </div>
+  <aside class="pratique">
+    <h3>{{ t.pratique }}</h3>
+    <dl>
+      <dt>{{ t.duree }}</dt><dd>{{ f.duree }}</dd>
+      <dt>{{ t.publics }}</dt><dd>{{ f.publics | join(', ') }}</dd>
+      <dt>{{ t.format }}</dt><dd>{{ formats }}</dd>
+      <dt>{{ t.lieu }}</dt><dd>{{ lieu }}{% if f.distance and f.presentiel is not false %}{{ t.partout }}{% endif %}</dd>
+      <dt>{{ t.materiel }}</dt><dd>{{ materiel }}</dd>
+      <dt>{{ t.financement }}</dt><dd>{{ t.adage if f.adage else t.devis }}</dd>
+      {% if f.programmes %}<dt>{{ t.programmes }}</dt><dd><div class="tags">{% for p in f.programmes %}<span class="tag">{{ p }}</span>{% endfor %}</div></dd>{% endif %}
+    </dl>
+  </aside>
+</div>
+
+<div class="corps">
+  <div class="intro">{{ intro | safe }}</div>
+  {% for titre, contenu in sections %}
+  <section class="section"><h2>{{ titre }}</h2>{{ contenu | safe }}</section>
+  {% endfor %}
+
+  {% if temoins or avis or note %}
+  <section class="section">
+    <h2>{{ t.avis }}</h2>
+    {% if note %}<span class="note">{{ ('%.1f' % note[0]).replace('.', ',') }}{{ t.moyenne.replace('{n}', note[1]|string) }}</span>{% endif %}
+    <div class="temoins">
+      {% for t in temoins %}<figure class="temoin" style="margin:0"><blockquote>« {{ t.texte }} »</blockquote><div class="qui"><b>{{ t.auteur }}</b>, {{ t.fonction }}</div></figure>{% endfor %}
+      {% for r in avis %}<figure class="temoin" style="margin:0"><blockquote>« {{ r.texte }} »</blockquote><div class="qui">{{ r.qui }}{% if r.etablissement %}, {{ r.etablissement }}{% endif %}</div></figure>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="bio">
+    {% if portrait %}<img src="{{ portrait }}" alt="">{% else %}<div></div>{% endif %}
+    <div>
+      <h2>{{ t.intervenant }}</h2>
+      <p>{{ reglages.presentation }}</p>
+      <div class="refs">{{ reglages.references }} · {{ t.accueilli.replace('{e}', chiffres.etablissements|string).replace('{m}', chiffres.mediatheques|string) }}</div>
+    </div>
+  </div>
+
+  <div class="organiser">
+    <div>
+      <h2>{{ t.organiser }}</h2>
+      <ol>
+        <li>{{ t.etape1 }}</li>
+        <li>{{ t.etape2_adage if f.adage else t.etape2 }}</li>
+        <li>{{ t.etape3 }}</li>
+      </ol>
+      <div class="contact">
+        {% if reglages.telephone %}<b>{{ reglages.telephone }}</b> · {% endif %}{% if reglages.email %}<b>{{ reglages.email }}</b> · {% endif %}antoninatger.com/contact
+      </div>
+    </div>
+    <div class="qr">{{ qr | safe }}{{ t.qr | safe }}</div>
+  </div>
+  <div class="pied"><span>Antonin Atger · {{ url_court }}</span><span>{{ t.maj.replace('{d}', date_fr) }}</span></div>
+</div>
+</body>
+</html>
