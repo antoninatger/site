@@ -210,7 +210,8 @@ main a:not(.btn), main .card p, .commentaire__texte { overflow-wrap: anywhere; }
 .article__nav small { display: block; color: var(--ink-soft); }
 .article__nav .suivant { text-align: right; }
 .encart { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 24px; }
-.encart h3 { margin-top: 0; }
+.encart h3, .encart__titre { margin-top: 0; }
+.encart__titre { font-size: 1.45rem; }
 
 /* ---------- fiche d'intervention ---------- */
 .fiche { display: grid; grid-template-columns: 8fr 4fr; gap: 48px; align-items: start; }

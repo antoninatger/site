@@ -38,6 +38,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      # Miniatures WebP des images (vignettes, photos des billets) : gardées d'une construction à l'autre,
+      # sinon les ~1 300 images sont refaites à chaque passage (plus d'une minute au lieu de quelques secondes).
+      - uses: actions/cache@v4
+        with:
+          path: _miniatures
+          key: miniatures-${{ hashFiles('images/**') }}
+          restore-keys: miniatures-
       - run: python construire_site.py --verifier
       - uses: actions/upload-pages-artifact@v3
         with:

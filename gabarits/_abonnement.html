@@ -2,7 +2,7 @@
    Avec site.blog.abonnement_api : formulaire du site (liste maison, voir serveur-abonnement/), traité par static/js/site.js.
    Sinon : bouton vers l'ancien formulaire du blog WordPress. Variable attendue : source_abonnement (page d'où l'on s'abonne). #}
     <div class="encart">
-      <h3>Recevoir les nouveaux billets</h3>
+      <h2 class="encart__titre">Recevoir les nouveaux billets</h2>
       <p class="muted">Par e-mail, un billet par semaine environ, aucune publicité. Le <a href="/feed.xml">flux RSS</a> est aussi disponible.</p>
 {% if site.blog.abonnement_api %}
       <form class="form form--inline" data-abonnement data-api="{{ site.blog.abonnement_api }}" data-source="{{ source_abonnement }}" novalidate>

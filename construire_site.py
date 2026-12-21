@@ -353,6 +353,29 @@ def _maintenant_paris():
         return datetime.datetime.now()
 
 
+def avec_fuseau(dt):
+    """Date d'un billet (heure de Paris, écrite sans fuseau) → même instant, fuseau compris :
+    le flux RSS et les données pour Google donnent alors la bonne heure (sinon décalée d'une ou deux heures)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.replace(tzinfo=ZoneInfo("Europe/Paris"))
+    except Exception:
+        return dt.replace(tzinfo=datetime.timezone.utc)
+
+
+def date_rss(dt):
+    """Date au format des flux RSS (RFC 822), en anglais quelle que soit la langue de l'ordinateur."""
+    import email.utils
+    if dt.tzinfo is None:
+        dt = avec_fuseau(dt)
+    return email.utils.format_datetime(dt)
+
+
+def cdata(h):
+    """Texte placé dans <![CDATA[ … ]]> : seule la suite « ]]> » doit être coupée."""
+    return Markup(str(h).replace("]]>", "]]]]><![CDATA[>"))
+
+
 def charger_billets(cats):
     corr = cats.get("correspondance", {})
     surch = cats.get("surcharges", {}) or {}
@@ -638,25 +661,57 @@ def _source_image(src):
     return None
 
 
+LOURDE = 150_000   # octets : au-delà, une image déjà petite en pixels est quand même convertie en WebP
+
+
+_TAILLES_SOURCES = None
+
+
+def _tailles_sources():
+    """Poids des images d'origine au moment où leurs miniatures ont été faites (_miniatures/sources.json).
+    Sur GitHub, les fichiers fraîchement récupérés sont tous « plus récents » que les miniatures gardées
+    en cache : c'est ce poids qui dit si l'image a vraiment changé."""
+    global _TAILLES_SOURCES
+    if _TAILLES_SOURCES is None:
+        try:
+            _TAILLES_SOURCES = json.loads((MINI_CACHE / "sources.json").read_text(encoding="utf-8"))
+        except Exception:
+            _TAILLES_SOURCES = {}
+    return _TAILLES_SOURCES
+
+
+def _perimee(f, cache, largeur, rel):
+    cle = f"{largeur}/{rel.as_posix()}"
+    taille = f.stat().st_size
+    connue = _tailles_sources().get(cle)
+    if connue is not None:
+        perimee = connue != taille
+    else:
+        perimee = cache.stat().st_mtime < f.stat().st_mtime
+    _tailles_sources()[cle] = taille
+    return perimee
+
+
 def miniature(src, largeur):
     """Version réduite (WebP) d'une image du site, à `largeur` pixels au plus. Renvoie son adresse,
-    ou l'image d'origine si elle est déjà assez petite ou ne peut pas être réduite."""
+    ou l'image d'origine si elle est déjà assez petite (en pixels et en poids) ou ne peut pas être réduite."""
     f = _source_image(src)
     if not f:
         return src
     rel = f.relative_to(ICI).with_suffix(".webp")
     cache = MINI_CACHE / str(largeur) / rel
     try:
-        if not cache.exists() or cache.stat().st_mtime < f.stat().st_mtime:
+        if not cache.exists() or _perimee(f, cache, largeur, rel):
             from PIL import Image, ImageOps
             with Image.open(f) as im:
-                if im.width <= largeur * 1.15:      # gain négligeable : on garde l'original
+                if im.width <= largeur * 1.15 and f.stat().st_size < LOURDE:   # gain négligeable : on garde l'original
                     return src
                 im = ImageOps.exif_transpose(im)
                 im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
                 im.thumbnail((largeur, largeur * 4), Image.LANCZOS)
                 cache.parent.mkdir(parents=True, exist_ok=True)
                 im.save(cache, "WEBP", quality=80, method=4)
+                _tailles_sources()[f"{largeur}/{rel.as_posix()}"] = f.stat().st_size
     except Exception as e:
         print(f"  ! miniature impossible pour {src} ({e})")
         return src
@@ -664,7 +719,7 @@ def miniature(src, largeur):
     return f"{MINI_URL}/{largeur}/" + urllib.parse.quote(rel.as_posix())
 
 
-def image_reduite(src, largeurs, sizes):
+def image_reduite(src, largeurs, sizes, original=False):
     """Attributs src, srcset et sizes d'une <img> : le navigateur choisit la plus petite version suffisante
     pour la taille à l'écran (sizes) et la densité de l'écran."""
     f = _source_image(src)
@@ -677,14 +732,67 @@ def image_reduite(src, largeurs, sizes):
     except Exception:
         return Markup(f'src="{escape(src)}"')
     choix = [(miniature(src, l), l) for l in largeurs if l * 1.15 < larg_orig]
+    if not choix and f.stat().st_size >= LOURDE:
+        # petite en pixels mais lourde (souvent une capture PNG) : même taille, en WebP
+        choix = [(miniature(src, larg_orig), larg_orig)]
     choix = [(u, l) for u, l in choix if u != src]      # réduction impossible (fichier abîmé…) : écartée
+    if original and choix and choix[-1][1] < larg_orig:
+        # pleine largeur aussi (écrans haute densité), en WebP si l'original est lourd
+        choix.append((miniature(src, larg_orig), larg_orig))
     if not choix:
         return Markup(f'src="{escape(src)}"')
     srcset = ", ".join(f"{escape(u)} {l}w" for u, l in choix)
     return Markup(f'src="{escape(choix[-1][0])}" srcset="{srcset}" sizes="{escape(sizes)}"')
 
 
+RE_IMG = re.compile(r"<img\b[^>]*>", re.I)
+
+
+def dimensions_image(src):
+    """(largeur, hauteur) d'une image du site, ou None."""
+    f = _source_image(src)
+    if not f:
+        return None
+    try:
+        from PIL import Image
+        with Image.open(f) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def alleger_images(h, sizes="(min-width: 800px) 720px, 100vw", largeurs=(480, 800, 1200), premiere_visible=True):
+    """Images d'un billet : version WebP à la bonne taille (srcset), dimensions (la page ne saute pas
+    pendant le chargement), chargement différé hors de la première. Le fichier d'origine n'est pas touché ;
+    seule la page servie change. Les images d'autres sites restent telles quelles (chargement différé en plus)."""
+    compte = [0]
+
+    def une(m):
+        balise = m.group(0)
+        compte[0] += 1
+        ms = re.search(r'\ssrc="([^"]+)"', balise)
+        if not ms or "srcset=" in balise:
+            return balise
+        src = html.unescape(ms.group(1))
+        attrs = ""
+        if src.startswith("/") and not src.startswith("//"):
+            dims = dimensions_image(src)
+            if dims and not re.search(r"\swidth=", balise):
+                attrs += f' width="{dims[0]}" height="{dims[1]}"'
+            reduite = str(image_reduite(src, list(largeurs), sizes, original=True))
+            if "srcset=" in reduite:
+                balise = balise.replace(ms.group(0), " " + reduite, 1)
+        if "loading=" not in balise:
+            attrs += ' decoding="async"' if (premiere_visible and compte[0] == 1) else ' loading="lazy" decoding="async"'
+        return balise[:-1].rstrip("/").rstrip() + attrs + ">"
+
+    return RE_IMG.sub(une, h)
+
+
 def copier_miniatures():
+    if _TAILLES_SOURCES:
+        MINI_CACHE.mkdir(exist_ok=True)
+        (MINI_CACHE / "sources.json").write_text(json.dumps(_TAILLES_SOURCES, sort_keys=True), encoding="utf-8")
     for largeur, rel in MINI_FAITES:
         dest = SORTIE / MINI_URL.strip("/") / str(largeur) / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -705,10 +813,14 @@ def construire(verifier=False):
     env = Environment(loader=FileSystemLoader(str(ICI / "gabarits")), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
     env.filters["date_fr"] = date_fr
     env.filters["slug"] = slugifier
+    env.filters["avec_fuseau"] = avec_fuseau
+    env.filters["date_rss"] = date_rss
+    env.filters["cdata"] = cdata
     env.globals["site"] = CONF
     env.globals["annee"] = datetime.date.today().year
     env.globals["youtube"] = lambda vid, titre="": youtube_html(vid, titre)
     env.globals["image_reduite"] = image_reduite
+    env.globals["dimensions"] = dimensions_image
     env.filters["miniature"] = miniature
 
     preparer_galerie()
@@ -795,7 +907,7 @@ def construire(verifier=False):
     for nom, p in pages.items():
         p["galerie"] = [galerie_par_nom[f] for f in p.get("photos") or [] if f in galerie_par_nom]
         image = p.get("image") or (f"/images/galerie/{p['galerie'][0]['fichier']}.jpg" if p["galerie"] else None)
-        rendre(p["gabarit"], p["url"], page=p, titre=p.get("titre", ""), description=p.get("description", ""), image=image)
+        rendre(p["gabarit"], p["url"], page={**p, "html": alleger_images(p.get("html") or "", premiere_visible=False)} if p.get("html") else p, titre=p.get("titre", ""), description=p.get("description", ""), image=image)
     # interventions
     rendre("interventions.html", "/interventions/", titre="Interventions", titre_seo="Interventions scolaires sur les fake news, la désinformation et l'esprit critique", description="Conférences et ateliers d'esprit critique, du CM1 au lycée, en médiathèque, en centre social et en entreprise. À Lyon, à Paris, et à distance partout ailleurs.", fiches=fiches, galerie=charger_galerie())
     # fiche PDF à transmettre, une par intervention (fiches_pdf.py, gabarits/fiche-pdf.html)
@@ -829,9 +941,9 @@ def construire(verifier=False):
         precedent = billets[i + 1] if i + 1 < len(billets) else None
         suivant = billets[i - 1] if i > 0 else None
         cats_b = [categories[c] for c in b["categories"] if c in categories]
-        rendre("billet.html", b["url"], page=b, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"] or b["vignette"], precedent=precedent, suivant=suivant, cats=cats_b)
+        rendre("billet.html", b["url"], page={**b, "html": alleger_images(b["html"], premiere_visible=not b["image_une"])}, titre=b["titre"], description=b["extrait"][:160], image=b["image_une"] or b["vignette"], precedent=precedent, suivant=suivant, cats=cats_b)
     # flux, plan, robots, 404, redirections, CNAME
-    ecrire("/feed.xml", env.get_template("feed.xml").render(billets=billets[:20], maj=datetime.datetime.now()))
+    ecrire("/feed.xml", env.get_template("feed.xml").render(billets=billets[:20], maj=datetime.datetime.now(datetime.timezone.utc)))
     urls = ["/", "/interventions/", RUBRIQUE, "/chroniques/", "/ecrits/"] + [p["url"] for p in pages.values() if p["url"] != "/" and not p.get("noindex")] + [f["url"] for f in fiches] + [c["url"] for c in cats_ordonnees if not c.get("voir_tout")] + [b["url"] for b in billets]
     urls += copier_jeux()
     dates = {b["url"]: f"{b['dt']:%Y-%m-%d}" for b in billets}

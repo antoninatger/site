@@ -251,4 +251,22 @@
       });
     }
   }
+
+  // Vieux billets : certaines images venaient d'autres sites (aperçus Qwant, Giphy…) qui ne les servent plus.
+  // Une image qui ne se charge pas est retirée, avec le lien ou la légende qui l'entoure, plutôt que
+  // de laisser un cadre vide.
+  var masquerImage = function (img) {
+    var bloc = img;
+    while (bloc.parentNode && !bloc.parentNode.classList.contains('article__corps') &&
+           bloc.parentNode.textContent.trim() === (bloc.textContent || '').trim() &&
+           bloc.parentNode.querySelectorAll('img').length === 1) { bloc = bloc.parentNode; }
+    var leg = bloc.nextElementSibling;
+    if (bloc.tagName === 'FIGURE' || !leg || leg.tagName !== 'FIGCAPTION') leg = null;
+    bloc.style.display = 'none';
+    if (leg) leg.style.display = 'none';
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.article__corps img'), function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc !== '' ) { masquerImage(img); return; }
+    img.addEventListener('error', function () { masquerImage(img); }, { once: true });
+  });
 })();
