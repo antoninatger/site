@@ -32,7 +32,7 @@
       <article class="roman" id="{{ r.titre|slug }}">
         <span class="roman__point" aria-hidden="true"></span>
         <div class="roman__couv" data-rv="gauche">
-          {% if existe(r.couverture) %}<img src="{{ r.couverture }}" alt="Couverture de {{ r.titre }}" loading="lazy">{% else %}<div class="roman__couv-vide"><span>{{ r.tome }}</span></div>{% endif %}
+          {% if existe(r.couverture) %}<img {{ image_reduite(r.couverture, [400, 600], "220px") }} alt="Couverture de {{ r.titre }}" loading="lazy" decoding="async">{% else %}<div class="roman__couv-vide"><span>{{ r.tome }}</span></div>{% endif %}
         </div>
         <div class="roman__corps">
           <div class="roman__tete" data-rv>
@@ -77,7 +77,7 @@
     <div class="recherche-grille">
       {% for e in page.recherche %}
       <article id="{{ e.titre|slug }}" class="essai{% if not (e.image and existe(e.image)) %} essai--sans-image{% endif %}" data-rv style="--d:{{ '%.2f' % ((loop.index0 % 2) * 0.12) }}s">
-        {% if e.image and existe(e.image) %}<div class="essai__img{% if e.format == 'couverture' %} essai__img--couv{% endif %}"><img src="{{ e.image }}" alt="" loading="lazy"></div>{% endif %}
+        {% if e.image and existe(e.image) %}<div class="essai__img{% if e.format == 'couverture' %} essai__img--couv{% endif %}"><img {{ image_reduite(e.image, [480, 800], "(min-width: 760px) 360px, 100vw") }} alt="" loading="lazy" decoding="async"></div>{% endif %}
         <div class="essai__corps">
           <div class="essai__type">{{ e.type }}</div>
           <h3>{{ e.titre }}</h3>
