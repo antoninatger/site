@@ -83,7 +83,7 @@ blog:
   # Abonnement par e-mail, géré par le site lui-même (sans WordPress) : la liste des abonnés et les envois sont
   # dans le projet Supabase « Site antoninatger.com » (voir serveur-abonnement/LISEZ-MOI.md).
   # Si abonnement_api est vide, le bouton renvoie à l'ancien formulaire du blog WordPress (abonnement_url).
-  abonnement_api: ""
+  abonnement_api: https://oyygxgjamkgyafbdbtxr.supabase.co/functions/v1/abonnement
   abonnement_url: https://amanalat.blog/#subscribe-blog-blog_subscription-2
   categories_fichier: contenu/categories.yaml
 
