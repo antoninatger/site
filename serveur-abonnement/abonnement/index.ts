@@ -235,7 +235,8 @@ function mailBillet(b: { titre: string; url: string; extrait: string; image: str
 <p style="margin:0">${echapper(b.extrait)}</p>
 ${bouton(b.url, "Lire le billet")}`,
     `Vous recevez cet e-mail parce que vous êtes abonné(e) aux billets d'<a href="${SITE}/" style="color:#586874">antoninatger.com</a>.<br>
-<a href="${desinscription}" style="color:#586874">Se désabonner</a> en un clic.`,
+Vous ne souhaitez plus les recevoir ? Un clic suffit, sans rien à remplir.</p>
+<p style="max-width:600px;margin:12px auto 0"><a href="${desinscription}" style="display:inline-block;border:1px solid #586874;border-radius:4px;padding:8px 16px;color:#14222c;text-decoration:none;font-size:14px;font-weight:600">Me désabonner</a>`,
   );
   const texte = `Nouveau billet : ${b.titre}\n\n${b.extrait}\n\nLire le billet : ${b.url}\n\n--\nSe désabonner : ${desinscription}`;
   return { html, texte, unclic: `${FONCTION}?desinscrire=${jeton}` };
