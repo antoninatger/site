@@ -238,7 +238,7 @@ function corpsPourMail(h: string) {
   return h
     .replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi, "")
     .replace(/<img\b([^>]*)>/gi, (_, a: string) =>
-      `<img${a.replace(/\s(width|height|style|srcset|sizes|loading|decoding)="[^"]*"/gi, "")} style="max-width:100%;height:auto;border-radius:4px;display:block;margin:16px 0">`)
+      `<img${a.replace(/\s(width|height|style|srcset|sizes|loading|decoding)="[^"]*"/gi, "")} width="544" style="width:100%;max-width:544px;height:auto;border-radius:4px;display:block;margin:16px 0">`)
     .replace(/<a\b(?![^>]*style=)/gi, '<a style="color:#1b6a8f"')
     .replace(/<blockquote\b/gi, '<blockquote style="margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid #dce3e8;color:#3b4a55"')
     .replace(/<h([2-4])\b/gi, '<h$1 style="font-size:19px;line-height:1.3;margin:24px 0 8px"');
@@ -250,7 +250,19 @@ const enTexte = (h: string) =>
 
 function mailBillet(b: { titre: string; url: string; extrait: string; image: string; contenu?: string }, jeton: string) {
   const desinscription = `${SITE}/abonnement/?desinscrire=${jeton}`;
-  const image = b.image && !/<img\b/i.test(b.contenu ?? "")   // le billet commence souvent par cette image : pas deux fois
+  // La photo du billet va toujours en haut de l'e-mail ; si le texte commence par la même, elle n'y est pas répétée.
+  const fichier = (u: string) => decodeURIComponent(u.split("?")[0].split("/").pop() ?? "");
+  let contenu = b.contenu ?? "";
+  if (b.image && contenu) {
+    let retiree = false;
+    contenu = contenu.replace(/<img\b[^>]*\ssrc="([^"]+)"[^>]*>/gi, (m, src: string) => {
+      if (retiree || fichier(src) !== fichier(b.image)) return m;
+      retiree = true;
+      return "";
+    }).replace(/<p>\s*<\/p>/g, "");
+  }
+  b = { ...b, contenu };
+  const image = b.image
     ? `<a href="${b.url}"><img src="${echapper(b.image)}" alt="" width="544" style="width:100%;max-width:544px;height:auto;border-radius:4px;display:block;margin:0 0 18px"></a>`
     : "";
   const html = gabarit(
