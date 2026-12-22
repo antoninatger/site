@@ -12,7 +12,9 @@
 //
 // Secrets (Supabase → Edge Functions → Secrets) : BREVO_API_KEY (obligatoire pour envoyer),
 // facultatifs : EXPEDITEUR_EMAIL, EXPEDITEUR_NOM, REPONDRE_A, QUOTA_JOUR (300 e-mails par jour chez Brevo gratuit),
-// LISTE_BREVO (nom de la liste Brevo dont les contacts sont abonnés d'office ; par défaut « Abonnés antoninatger.com »).
+// LISTE_BREVO (noms de listes Brevo séparés par « | » ; toutes celles qui existent sont reprises ;
+// par défaut « Abonnés antoninatger.com », « Abonnés du site » et « Votre première liste »).
+//   {action: "listes"}                    noms et tailles des listes Brevo (même en-tête x-cle)
 //
 // Liste Brevo : Antonin y importe lui-même ses anciens abonnés (export WordPress). À chaque passage horaire,
 // ses contacts entrent dans la table `abonnes` comme confirmés (source « brevo »), une seule fois : quelqu'un
@@ -29,7 +31,8 @@ const REPONDRE_A = Deno.env.get("REPONDRE_A") ?? "";
 const QUOTA_JOUR = Number(Deno.env.get("QUOTA_JOUR") ?? "280");
 const CONFIRMATIONS_PAR_HEURE = 30; // garde-fou contre qui voudrait inonder des adresses de confirmations
 const FONCTION = `${Deno.env.get("SUPABASE_URL")}/functions/v1/abonnement`;
-const LISTE_BREVO = Deno.env.get("LISTE_BREVO") ?? "Abonnés antoninatger.com";
+// Listes Brevo reprises (« Votre première liste » est celle que Brevo crée d'office).
+const LISTES_BREVO = (Deno.env.get("LISTE_BREVO") ?? "Abonnés antoninatger.com|Abonnés du site|Votre première liste|Your first list").split("|");
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -190,12 +193,16 @@ async function desinscrire(jeton: string) {
 
 // ---------- annonce des nouveaux billets ----------
 
-const entites: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const entites: Record<string, string> = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”",
+  laquo: "«", raquo: "»", hellip: "…", ndash: "–", mdash: "—", rarr: "→", euro: "€", eacute: "é", egrave: "è",
+  ecirc: "ê", agrave: "à", acirc: "â", ccedil: "ç", icirc: "î", ocirc: "ô", ucirc: "û", ugrave: "ù", Eacute: "É",
+};
 const decoder = (s: string) =>
   s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&([a-z]+);/gi, (m, n) => entites[n.toLowerCase()] ?? m)
+    .replace(/&([a-z]+);/gi, (m, n) => entites[n] ?? entites[n.toLowerCase()] ?? m)
     .trim();
 const balise = (bloc: string, nom: string) => {
   const m = bloc.match(new RegExp(`<${nom}>([\\s\\S]*?)</${nom}>`));
@@ -211,6 +218,7 @@ async function lireFlux() {
     url: balise(m[1], "link"),
     date: new Date(balise(m[1], "pubDate")),
     extrait: balise(m[1], "description").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(),
+    contenu: balise(m[1], "content:encoded"),
   })).filter((b) => b.url.startsWith(SITE));
 }
 
@@ -224,21 +232,37 @@ async function imageDuBillet(url: string) {
   }
 }
 
-function mailBillet(b: { titre: string; url: string; extrait: string; image: string }, jeton: string) {
+// Texte entier du billet (HTML du flux) mis en forme pour une messagerie : images à la largeur de l'e-mail,
+// sans cadres intégrés ni scripts.
+function corpsPourMail(h: string) {
+  return h
+    .replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<img\b([^>]*)>/gi, (_, a: string) =>
+      `<img${a.replace(/\s(width|height|style|srcset|sizes|loading|decoding)="[^"]*"/gi, "")} style="max-width:100%;height:auto;border-radius:4px;display:block;margin:16px 0">`)
+    .replace(/<a\b(?![^>]*style=)/gi, '<a style="color:#1b6a8f"')
+    .replace(/<blockquote\b/gi, '<blockquote style="margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid #dce3e8;color:#3b4a55"')
+    .replace(/<h([2-4])\b/gi, '<h$1 style="font-size:19px;line-height:1.3;margin:24px 0 8px"');
+}
+
+const enTexte = (h: string) =>
+  decoder(h.replace(/<\/(p|h[1-6]|li|blockquote|div)>/gi, "\n\n").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, ""))
+    .replace(/[ \t]+/g, " ").replace(/\n\s*\n\s*/g, "\n\n").trim();
+
+function mailBillet(b: { titre: string; url: string; extrait: string; image: string; contenu?: string }, jeton: string) {
   const desinscription = `${SITE}/abonnement/?desinscrire=${jeton}`;
-  const image = b.image
+  const image = b.image && !/<img\b/i.test(b.contenu ?? "")   // le billet commence souvent par cette image : pas deux fois
     ? `<a href="${b.url}"><img src="${echapper(b.image)}" alt="" width="544" style="width:100%;max-width:544px;height:auto;border-radius:4px;display:block;margin:0 0 18px"></a>`
     : "";
   const html = gabarit(
     `${image}<p style="margin:0 0 6px;font-size:13px;color:#586874;text-transform:uppercase;letter-spacing:.04em">Nouveau billet</p>
 <h1 style="font-size:23px;line-height:1.25;margin:0 0 14px"><a href="${b.url}" style="color:#14222c;text-decoration:none">${echapper(b.titre)}</a></h1>
-<p style="margin:0">${echapper(b.extrait)}</p>
-${bouton(b.url, "Lire le billet")}`,
+${b.contenu ? `<div style="font-size:16px;line-height:1.6">${corpsPourMail(b.contenu)}</div>` : `<p style="margin:0">${echapper(b.extrait)}</p>`}
+${bouton(b.url, b.contenu ? "Lire et commenter sur le site" : "Lire le billet")}`,
     `Vous recevez cet e-mail parce que vous êtes abonné(e) aux billets d'<a href="${SITE}/" style="color:#586874">antoninatger.com</a>.<br>
 Vous ne souhaitez plus les recevoir ? Un clic suffit, sans rien à remplir.</p>
 <p style="max-width:600px;margin:12px auto 0"><a href="${desinscription}" style="display:inline-block;border:1px solid #586874;border-radius:4px;padding:8px 16px;color:#14222c;text-decoration:none;font-size:14px;font-weight:600">Me désabonner</a>`,
   );
-  const texte = `Nouveau billet : ${b.titre}\n\n${b.extrait}\n\nLire le billet : ${b.url}\n\n--\nSe désabonner : ${desinscription}`;
+  const texte = `Nouveau billet : ${b.titre}\n\n${b.contenu ? enTexte(b.contenu) : b.extrait}\n\nSur le site : ${b.url}\n\n--\nSe désabonner : ${desinscription}`;
   return { html, texte, unclic: `${FONCTION}?desinscrire=${jeton}` };
 }
 
@@ -253,30 +277,39 @@ async function brevo(chemin: string, options: RequestInit = {}) {
   return r.status === 204 ? {} : await r.json();
 }
 
-// Identifiant de la liste Brevo des abonnés (créée par Antonin), ou null si elle n'existe pas.
+// Listes du compte Brevo : nom, identifiant, nombre de contacts (jamais les adresses).
 const nomListe = (n: string) => n.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
-async function listeBrevo(): Promise<number | null> {
+async function listesBrevo(): Promise<{ id: number; name: string; totalSubscribers: number }[]> {
+  const toutes: { id: number; name: string; totalSubscribers: number }[] = [];
   for (let offset = 0; ; offset += 50) {
     const r = await brevo(`/contacts/lists?limit=50&offset=${offset}`);
-    const l = (r.lists ?? []).find((x: { name: string }) => nomListe(x.name) === nomListe(LISTE_BREVO));
-    if (l) return l.id;
-    if ((r.lists ?? []).length < 50) return null;
+    toutes.push(...(r.lists ?? []).map((l: { id: number; name: string; totalSubscribers: number }) =>
+      ({ id: l.id, name: l.name, totalSubscribers: l.totalSubscribers })));
+    if ((r.lists ?? []).length < 50) return toutes;
   }
+}
+
+// Listes Brevo des abonnés : celles des LISTES_BREVO qui existent.
+async function listesAbonnes() {
+  const voulues = LISTES_BREVO.map(nomListe);
+  return (await listesBrevo()).filter((x) => voulues.includes(nomListe(x.name)));
 }
 
 // Contacts de la liste Brevo → abonnés confirmés (sans jamais réinscrire un désabonné).
 async function reprendreListeBrevo() {
-  const id = await listeBrevo();
-  if (id === null) return { liste: LISTE_BREVO, introuvable: true };
+  const listes = await listesAbonnes();
+  if (!listes.length) return { listes_cherchees: LISTES_BREVO, introuvable: true };
   const actifs: string[] = [], noirs: string[] = [];
-  for (let offset = 0; ; offset += 500) {
-    const r = await brevo(`/contacts/lists/${id}/contacts?limit=500&offset=${offset}`);
-    for (const c of r.contacts ?? []) {
-      const email = String(c.email ?? "").trim().toLowerCase();
-      if (!RE_EMAIL.test(email)) continue;
-      (c.emailBlacklisted ? noirs : actifs).push(email);
+  for (const { id } of listes) {
+    for (let offset = 0; ; offset += 500) {
+      const r = await brevo(`/contacts/lists/${id}/contacts?limit=500&offset=${offset}`);
+      for (const c of r.contacts ?? []) {
+        const email = String(c.email ?? "").trim().toLowerCase();
+        if (!RE_EMAIL.test(email)) continue;
+        (c.emailBlacklisted ? noirs : actifs).push(email);
+      }
+      if ((r.contacts ?? []).length < 500) break;
     }
-    if ((r.contacts ?? []).length < 500) break;
   }
   const maintenant = new Date().toISOString();
   for (let i = 0; i < actifs.length; i += 500) {
@@ -289,7 +322,7 @@ async function reprendreListeBrevo() {
     await db.from("abonnes").update({ statut: "desabonne", desabonne_le: maintenant })
       .in("email", noirs.slice(i, i + 500)).neq("statut", "desabonne");
   }
-  return { liste: LISTE_BREVO, liste_id: id, contacts: actifs.length, liste_noire: noirs.length };
+  return { listes: listes.map((l) => l.name), contacts: actifs.length, liste_noire: noirs.length };
 }
 
 async function annoncer() {
@@ -396,6 +429,7 @@ Deno.serve(async (req) => {
       case "confirmer": return await confirmer(String(corps.jeton ?? ""));
       case "desinscrire": return await desinscrire(String(corps.jeton ?? ""));
       case "envoyer": return await autorise(req) ? await annoncer() : repondre({ etat: "refuse" }, 403);
+      case "listes": return await autorise(req) ? repondre({ listes: await listesBrevo() }) : repondre({ etat: "refuse" }, 403);
       case "test": return await autorise(req) ? await essai(String(corps.email ?? "")) : repondre({ etat: "refuse" }, 403);
       default: return repondre({ etat: "action inconnue" }, 400);
     }
