@@ -248,6 +248,19 @@ const enTexte = (h: string) =>
   decoder(h.replace(/<\/(p|h[1-6]|li|blockquote|div)>/gi, "\n\n").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, ""))
     .replace(/[ \t]+/g, " ").replace(/\n\s*\n\s*/g, "\n\n").trim();
 
+// En bas de chaque billet envoyé : les interventions d'abord, puis les jeux.
+const lienPromo = (lien: string, titre: string, texte: string) =>
+  `<tr><td style="padding:10px 0"><a href="${SITE}${lien}" style="color:#1b6a8f;text-decoration:none;font-weight:600;font-size:16px">${titre} →</a><br><span style="font-size:14px;color:#586874">${texte}</span></td></tr>`;
+const PROMO = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;border-top:1px solid #dce3e8">
+<tr><td style="padding:18px 0 4px;font-size:13px;color:#586874;text-transform:uppercase;letter-spacing:.04em">Aussi sur le site</td></tr>
+${lienPromo("/interventions/", "Découvrez mes interventions", "Fake news, désinformation, rhétorique, arnaques en ligne : conférences et ateliers, du CM1 à l'entreprise, en présentiel ou à distance.")}
+${lienPromo("/jeux/", "Découvrez mes jeux en ligne", "Gratuits, pour s'entraîner à repérer les fausses informations, en classe ou chez soi.")}
+<tr><td style="padding:14px 0 0;font-size:14px;color:#586874">Suivez-moi aussi sur
+<a href="https://www.linkedin.com/in/antonin-atger-68254217/" style="color:#1b6a8f;font-weight:600">LinkedIn</a>,
+<a href="https://www.instagram.com/antoninatgerauteur/" style="color:#1b6a8f;font-weight:600">Instagram</a> et
+<a href="https://bsky.app/profile/antoninatger.bsky.social" style="color:#1b6a8f;font-weight:600">Bluesky</a>.</td></tr>
+</table>`;
+
 function mailBillet(b: { titre: string; url: string; extrait: string; image: string; contenu?: string }, jeton: string) {
   const desinscription = `${SITE}/abonnement/?desinscrire=${jeton}`;
   // La photo du billet va toujours en haut de l'e-mail ; si le texte commence par la même, elle n'y est pas répétée.
@@ -269,12 +282,13 @@ function mailBillet(b: { titre: string; url: string; extrait: string; image: str
     `${image}<p style="margin:0 0 6px;font-size:13px;color:#586874;text-transform:uppercase;letter-spacing:.04em">Nouveau billet</p>
 <h1 style="font-size:23px;line-height:1.25;margin:0 0 14px"><a href="${b.url}" style="color:#14222c;text-decoration:none">${echapper(b.titre)}</a></h1>
 ${b.contenu ? `<div style="font-size:16px;line-height:1.6">${corpsPourMail(b.contenu)}</div>` : `<p style="margin:0">${echapper(b.extrait)}</p>`}
-${bouton(b.url, b.contenu ? "Lire et commenter sur le site" : "Lire le billet")}`,
+${bouton(b.url, b.contenu ? "Lire et commenter sur le site" : "Lire le billet")}
+${PROMO}`,
     `Vous recevez cet e-mail parce que vous êtes abonné(e) aux billets d'<a href="${SITE}/" style="color:#586874">antoninatger.com</a>.<br>
 Vous ne souhaitez plus les recevoir ? Un clic suffit, sans rien à remplir.</p>
 <p style="max-width:600px;margin:12px auto 0"><a href="${desinscription}" style="display:inline-block;border:1px solid #586874;border-radius:4px;padding:8px 16px;color:#14222c;text-decoration:none;font-size:14px;font-weight:600">Me désabonner</a>`,
   );
-  const texte = `Nouveau billet : ${b.titre}\n\n${b.contenu ? enTexte(b.contenu) : b.extrait}\n\nSur le site : ${b.url}\n\n--\nSe désabonner : ${desinscription}`;
+  const texte = `Nouveau billet : ${b.titre}\n\n${b.contenu ? enTexte(b.contenu) : b.extrait}\n\nSur le site : ${b.url}\n\nDécouvrez mes interventions : ${SITE}/interventions/\nDécouvrez mes jeux en ligne : ${SITE}/jeux/\n\n--\nSe désabonner : ${desinscription}`;
   return { html, texte, unclic: `${FONCTION}?desinscrire=${jeton}` };
 }
 
