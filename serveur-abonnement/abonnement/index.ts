@@ -5,11 +5,18 @@
 //   {action: "inscrire", email, site}     inscription ; « site » est un champ piège laissé vide par les humains
 //   {action: "confirmer", jeton}          lien de l'e-mail de confirmation (page /abonnement/ du site)
 //   {action: "desinscrire", jeton}        lien de désinscription (page /abonnement/ du site)
-//   {action: "envoyer"}                   lancé toutes les heures par pg_cron : annonce les nouveaux billets du flux RSS
+//   {action: "envoyer"}                   lancé toutes les heures par pg_cron : reprend la liste Brevo, puis annonce
+//                                         les nouveaux billets du flux RSS (en-tête x-cle = reglages.cle_cron)
+//   {action: "test", email}               envoie un billet d'essai à cette adresse (même en-tête x-cle)
 //   POST ?desinscrire=JETON               désinscription en un clic depuis Gmail, Outlook… (en-tête List-Unsubscribe)
 //
 // Secrets (Supabase → Edge Functions → Secrets) : BREVO_API_KEY (obligatoire pour envoyer),
-// facultatifs : EXPEDITEUR_EMAIL, EXPEDITEUR_NOM, REPONDRE_A, QUOTA_JOUR (300 e-mails par jour chez Brevo gratuit).
+// facultatifs : EXPEDITEUR_EMAIL, EXPEDITEUR_NOM, REPONDRE_A, QUOTA_JOUR (300 e-mails par jour chez Brevo gratuit),
+// LISTE_BREVO (nom de la liste Brevo dont les contacts sont abonnés d'office ; par défaut « Abonnés antoninatger.com »).
+//
+// Liste Brevo : Antonin y importe lui-même ses anciens abonnés (export WordPress). À chaque passage horaire,
+// ses contacts entrent dans la table `abonnes` comme confirmés (source « brevo »), une seule fois : quelqu'un
+// qui s'est désabonné n'est jamais réinscrit, et un contact mis en liste noire chez Brevo est désabonné.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SITE = (Deno.env.get("SITE_URL") ?? "https://antoninatger.com").replace(/\/$/, "");
@@ -22,6 +29,7 @@ const REPONDRE_A = Deno.env.get("REPONDRE_A") ?? "";
 const QUOTA_JOUR = Number(Deno.env.get("QUOTA_JOUR") ?? "280");
 const CONFIRMATIONS_PAR_HEURE = 30; // garde-fou contre qui voudrait inonder des adresses de confirmations
 const FONCTION = `${Deno.env.get("SUPABASE_URL")}/functions/v1/abonnement`;
+const LISTE_BREVO = Deno.env.get("LISTE_BREVO") ?? "Abonnés antoninatger.com";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
@@ -30,13 +38,32 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
+  "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info, x-cle",
 };
 const repondre = (corps: unknown, statut = 200) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const RE_EMAIL = /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z]{2,}$/i;
 const RE_JETON = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Supabase ne renvoie que 1 000 lignes par requête : on lit par tranches.
+async function toutes<T>(requete: (de: number, a: number) => PromiseLike<{ data: T[] | null; error: unknown }>) {
+  const lignes: T[] = [];
+  for (let de = 0; ; de += 1000) {
+    const { data, error } = await requete(de, de + 999);
+    if (error) throw error;
+    lignes.push(...(data ?? []));
+    if (!data || data.length < 1000) return lignes;
+  }
+}
+
+// « envoyer » et « test » ne sont acceptés que de la tâche horaire (clé rangée dans la table reglages).
+async function autorise(req: Request) {
+  const donnee = req.headers.get("x-cle") ?? "";
+  if (!donnee) return false;
+  const { data } = await db.from("reglages").select("valeur").eq("cle", "cle_cron").maybeSingle();
+  return !!data?.valeur && data.valeur === donnee;
+}
 
 // ---------- e-mails ----------
 
@@ -214,8 +241,64 @@ ${bouton(b.url, "Lire le billet")}`,
   return { html, texte, unclic: `${FONCTION}?desinscrire=${jeton}` };
 }
 
+async function brevo(chemin: string, options: RequestInit = {}) {
+  const cle = Deno.env.get("BREVO_API_KEY");
+  if (!cle) throw new Error("BREVO_API_KEY manquant");
+  const r = await fetch(`https://api.brevo.com/v3${chemin}`, {
+    ...options,
+    headers: { "api-key": cle, "Content-Type": "application/json", Accept: "application/json" },
+  });
+  if (!r.ok) throw new Error(`Brevo ${r.status} : ${(await r.text()).slice(0, 300)}`);
+  return r.status === 204 ? {} : await r.json();
+}
+
+// Identifiant de la liste Brevo des abonnés (créée par Antonin), ou null si elle n'existe pas.
+const nomListe = (n: string) => n.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+async function listeBrevo(): Promise<number | null> {
+  for (let offset = 0; ; offset += 50) {
+    const r = await brevo(`/contacts/lists?limit=50&offset=${offset}`);
+    const l = (r.lists ?? []).find((x: { name: string }) => nomListe(x.name) === nomListe(LISTE_BREVO));
+    if (l) return l.id;
+    if ((r.lists ?? []).length < 50) return null;
+  }
+}
+
+// Contacts de la liste Brevo → abonnés confirmés (sans jamais réinscrire un désabonné).
+async function reprendreListeBrevo() {
+  const id = await listeBrevo();
+  if (id === null) return { liste: LISTE_BREVO, introuvable: true };
+  const actifs: string[] = [], noirs: string[] = [];
+  for (let offset = 0; ; offset += 500) {
+    const r = await brevo(`/contacts/lists/${id}/contacts?limit=500&offset=${offset}`);
+    for (const c of r.contacts ?? []) {
+      const email = String(c.email ?? "").trim().toLowerCase();
+      if (!RE_EMAIL.test(email)) continue;
+      (c.emailBlacklisted ? noirs : actifs).push(email);
+    }
+    if ((r.contacts ?? []).length < 500) break;
+  }
+  const maintenant = new Date().toISOString();
+  for (let i = 0; i < actifs.length; i += 500) {
+    await db.from("abonnes").upsert(
+      actifs.slice(i, i + 500).map((email) => ({ email, statut: "confirme", source: "brevo", confirme_le: maintenant })),
+      { onConflict: "email", ignoreDuplicates: true },
+    );
+  }
+  for (let i = 0; i < noirs.length; i += 500) {
+    await db.from("abonnes").update({ statut: "desabonne", desabonne_le: maintenant })
+      .in("email", noirs.slice(i, i + 500)).neq("statut", "desabonne");
+  }
+  return { liste: LISTE_BREVO, liste_id: id, contacts: actifs.length, liste_noire: noirs.length };
+}
+
 async function annoncer() {
   const rapport: Record<string, unknown> = {};
+  try {
+    rapport.brevo = await reprendreListeBrevo();
+  } catch (e) {
+    console.error("liste Brevo", e);
+    rapport.brevo = { erreur: String(e).slice(0, 300) };
+  }
   const flux = await lireFlux();
   const { count: dejaVus } = await db.from("billets_annonces").select("url", { count: "exact", head: true });
   const premierPassage = (dejaVus ?? 0) === 0;
@@ -244,42 +327,57 @@ async function annoncer() {
     if (!infos) continue;
     const image = await imageDuBillet(billet.url);
     let envoyes = 0, erreurs = 0;
-    while (reste > 0) {
-      // abonnés confirmés qui n'ont pas encore reçu ce billet
-      const { data: deja } = await db.from("mails_envoyes").select("abonne_id").eq("billet_url", billet.url).eq("type", "billet");
-      const exclus = new Set((deja ?? []).map((d) => d.abonne_id));
-      const { data: abonnes } = await db.from("abonnes").select("id, email, jeton").eq("statut", "confirme").order("id");
-      const suivants = (abonnes ?? []).filter((a) => !exclus.has(a.id)).slice(0, Math.min(reste, 40));
-      if (!suivants.length) {
-        await db.from("billets_annonces").update({ termine_le: new Date().toISOString() }).eq("url", billet.url);
-        break;
-      }
-      for (const ab of suivants) {
-        // on « réserve » l'envoi d'abord : deux passages simultanés ne peuvent pas envoyer deux fois
-        const { data: pris } = await db.from("mails_envoyes")
-          .upsert({ abonne_id: ab.id, billet_url: billet.url, type: "billet" }, { onConflict: "billet_url,abonne_id", ignoreDuplicates: true })
-          .select("id");
-        if (!pris?.length) continue;
-        const m = mailBillet({ ...infos, image }, ab.jeton);
-        try {
-          await envoyerMail(ab.email, infos.titre, m.html, m.texte, m.unclic);
-          envoyes++;
-        } catch (e) {
-          erreurs++;
-          await db.from("mails_envoyes").update({ erreur: String(e).slice(0, 500) }).eq("id", pris[0].id);
-          if (String(e).includes("BREVO_API_KEY")) {
-            await db.from("mails_envoyes").delete().eq("id", pris[0].id); // rien n'est parti : on réessaiera
-            reste = 0;
-            break;
-          }
+    // abonnés confirmés qui n'ont pas encore reçu ce billet (lus par tranches de 1 000)
+    const deja = await toutes<{ abonne_id: number }>((de, a) =>
+      db.from("mails_envoyes").select("abonne_id").eq("billet_url", billet.url).eq("type", "billet").order("id").range(de, a));
+    const exclus = new Set(deja.map((d) => d.abonne_id));
+    const abonnes = await toutes<{ id: number; email: string; jeton: string }>((de, a) =>
+      db.from("abonnes").select("id, email, jeton").eq("statut", "confirme").order("id").range(de, a));
+    const suivants = abonnes.filter((a) => !exclus.has(a.id));
+    let fini = true;
+    for (const ab of suivants) {
+      if (reste <= 0) { fini = false; break; }   // quota du jour atteint : la suite au prochain passage
+      // on « réserve » l'envoi d'abord : deux passages simultanés ne peuvent pas envoyer deux fois
+      const { data: pris } = await db.from("mails_envoyes")
+        .upsert({ abonne_id: ab.id, billet_url: billet.url, type: "billet" }, { onConflict: "billet_url,abonne_id", ignoreDuplicates: true })
+        .select("id");
+      if (!pris?.length) continue;
+      const m = mailBillet({ ...infos, image }, ab.jeton);
+      try {
+        await envoyerMail(ab.email, infos.titre, m.html, m.texte, m.unclic);
+        envoyes++;
+      } catch (e) {
+        erreurs++;
+        await db.from("mails_envoyes").update({ erreur: String(e).slice(0, 500) }).eq("id", pris[0].id);
+        if (String(e).includes("BREVO_API_KEY")) {
+          await db.from("mails_envoyes").delete().eq("id", pris[0].id); // rien n'est parti : on réessaiera
+          reste = 0;
+          fini = false;
+          break;
         }
-        reste--;
       }
+      reste--;
     }
+    if (fini) await db.from("billets_annonces").update({ termine_le: new Date().toISOString() }).eq("url", billet.url);
     rapport[billet.url] = { envoyes, erreurs };
   }
   rapport.quota_restant = reste;
   return repondre({ etat: "ok", premier_passage: premierPassage, ...rapport });
+}
+
+// Billet d'essai (le plus récent du flux) envoyé à une seule adresse, sans rien enregistrer.
+async function essai(email: string) {
+  email = email.trim().toLowerCase();
+  if (!RE_EMAIL.test(email)) return repondre({ etat: "invalide" }, 400);
+  const [dernier] = await lireFlux();
+  if (!dernier) return repondre({ etat: "flux vide" }, 500);
+  const m = mailBillet({ ...dernier, image: await imageDuBillet(dernier.url) }, "00000000-0000-0000-0000-000000000000");
+  try {
+    await envoyerMail(email, `[Essai] ${dernier.titre}`, m.html, m.texte);
+    return repondre({ etat: "envoye", billet: dernier.url, brevo: await reprendreListeBrevo() });
+  } catch (e) {
+    return repondre({ etat: "erreur", detail: String(e).slice(0, 300) }, 502);
+  }
 }
 
 Deno.serve(async (req) => {
@@ -296,7 +394,8 @@ Deno.serve(async (req) => {
       case "inscrire": return await inscrire(corps);
       case "confirmer": return await confirmer(String(corps.jeton ?? ""));
       case "desinscrire": return await desinscrire(String(corps.jeton ?? ""));
-      case "envoyer": return await annoncer();
+      case "envoyer": return await autorise(req) ? await annoncer() : repondre({ etat: "refuse" }, 403);
+      case "test": return await autorise(req) ? await essai(String(corps.email ?? "")) : repondre({ etat: "refuse" }, 403);
       default: return repondre({ etat: "action inconnue" }, 400);
     }
   } catch (e) {

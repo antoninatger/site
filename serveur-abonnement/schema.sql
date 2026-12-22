@@ -33,8 +33,14 @@ alter table public.abonnes enable row level security;
 alter table public.billets_annonces enable row level security;
 alter table public.mails_envoyes enable row level security;
 
+-- Clé de la tâche horaire : « envoyer » et « test » ne sont acceptés qu'avec l'en-tête x-cle (22 décembre 2026)
+create table public.reglages (cle text primary key, valeur text not null);
+alter table public.reglages enable row level security;
+insert into public.reglages (cle, valeur) values ('cle_cron', replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''));
+
 -- Passage toutes les heures (extensions pg_net et pg_cron)
 select cron.schedule('annoncer-nouveaux-billets', '17 * * * *', $$select net.http_post(
   url := 'https://oyygxgjamkgyafbdbtxr.supabase.co/functions/v1/abonnement',
-  body := '{"action":"envoyer"}'::jsonb, headers := '{"Content-Type":"application/json"}'::jsonb,
+  body := '{"action":"envoyer"}'::jsonb,
+  headers := jsonb_build_object('Content-Type', 'application/json', 'x-cle', (select valeur from public.reglages where cle = 'cle_cron')),
   timeout_milliseconds := 120000)$$);

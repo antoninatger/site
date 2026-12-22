@@ -23,6 +23,13 @@ La liste des abonnés et les envois sont gérés par le site lui-même :
 Le quota quotidien (280 par défaut, secret `QUOTA_JOUR`) compte confirmations et billets : si la liste dépasse le
 quota, la suite part au passage horaire suivant après minuit.
 
+## Anciens abonnés (liste Brevo)
+
+Les abonnés repris de WordPress sont importés par Antonin lui-même dans Brevo, liste **« Abonnés antoninatger.com »**
+(Contacts → Listes). À chaque passage horaire, les contacts de cette liste deviennent abonnés confirmés (source `brevo`),
+une seule fois : un désabonné n'est jamais réinscrit, un contact en liste noire chez Brevo est désabonné. Pour ajouter
+des abonnés plus tard, il suffit de les importer dans la même liste.
+
 ## Voir ou corriger la liste
 
 Supabase → projet « Site antoninatger.com » → Table Editor → `abonnes`. `statut` vaut `en_attente`, `confirme` ou
