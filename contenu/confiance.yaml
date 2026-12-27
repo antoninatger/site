@@ -2,11 +2,17 @@
 # Mis à jour par synchroniser_confiance.py à partir de l'export du Hub (Interventions-site.json),
 # à chaque construction du site sur le PC. On peut aussi corriger ici à la main (orthographe, ordre) :
 # un nom déjà présent n'est jamais ajouté deux fois.
-#   interventions : total des séances affiché sur le site (+1 ou +2 par nouvelle intervention du Hub)
+#   interventions : total affiché sur le site, arrondi à la dizaine inférieure (« plus de 670 »).
+#                   Repris du bilan complet du Hub (date dans bilan_au), puis +1 ou +2 par nouvelle intervention.
+#   lieux         : nombre de lieux différents (bilan du Hub), arrondi pareil ; +1 par nouveau lieu.
+#                   Les listes ci-dessous n'en nomment qu'une partie (les années d'avant le Hub n'y sont pas toutes).
+#   bilan_au      : date du bilan ; les interventions du Hub datées de ce jour ou avant y sont déjà comptées.
 #   etablissements / mediatheques : comptés dans « N établissements », « N médiathèques », « N structures »
 #   autres : collectivités, institutions, événements (listés, pas comptés)
 #   deja_comptees : empreintes des interventions du Hub déjà ajoutées (rien de lisible, ne pas toucher)
-interventions: 207
+interventions: 675
+lieux: 244
+bilan_au: '2026-12-27'
 etablissements:
 - Lycée Pierre Termier
 - Collège Gérard de Nerval

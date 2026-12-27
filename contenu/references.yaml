@@ -5,7 +5,7 @@ bande:
   - { titre: Assemblée nationale, texte: "Audition sur les réseaux sociaux et les jeunes", url: /presse-et-medias/#assemblee }
   - { titre: Prix Voices 2025, texte: "Prix européen, Zagreb, projet Self Data", url: /parcours/#self-data }
   - { titre: France 3, texte: "Décrypter les fake news à l'école", url: /presse-et-medias/#television }
-  - { titre: "[[structures]] structures", texte: "[[etablissements]] établissements, [[mediatheques]] médiathèques, partout en France", url: /a-propos/#confiance }
+  - { titre: "[[lieux]]+ établissements", texte: "Collèges, lycées, médiathèques, partout en France", url: /a-propos/#confiance }
 
 # temoignages : « categorie: mediatheque » pour un responsable de médiathèque, sinon enseignant·e.
 # Accueil : 2 de chaque (médiathèques, enseignants, élèves), tirés au hasard à chaque visite.

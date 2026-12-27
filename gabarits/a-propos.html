@@ -27,7 +27,7 @@
   </div>
   {% include "_carte.html" ignore missing %}
   <section class="section" id="confiance">
-    <div class="section-head"><h2>Ils m'ont fait confiance</h2><span class="muted small">{{ confiance.chiffres.etablissements }} établissements scolaires · {{ confiance.chiffres.mediatheques }} médiathèques et bibliothèques</span></div>
+    <div class="section-head"><h2>Ils m'ont fait confiance</h2><span class="muted small">Plus de {{ confiance.chiffres.lieux }} établissements m'ont accueilli : en voici une partie</span></div>
     <details class="liste-refs" open>
       <summary>Établissements scolaires</summary>
       <p class="small muted">{{ confiance.etablissements|join(', ') }}</p>
