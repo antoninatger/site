@@ -64,11 +64,11 @@ html:not(.anim) .accueil .bande { overflow-x: auto; }
 
 /* ---------- 3. chiffres ---------- */
 .accueil .chiffres { padding: 40px 0 110px; }
-.accueil .chiffres .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.accueil .chiffres .wrap { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 28px; }
 .accueil .chiffre { border-top: 1px solid var(--ink); padding-top: 18px; }
 .accueil .chiffre b { display: block; font-family: var(--serif); font-size: clamp(3rem, 6.5vw, 5.4rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .accueil .chiffre span { color: var(--ink-soft); font-size: .95rem; }
-@media (max-width: 760px) { .accueil .chiffres .wrap { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .accueil .chiffres .wrap { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
 
 /* ---------- 4. une séance en trois temps ---------- */
 .accueil .recit { background: var(--ink); color: var(--paper); padding: 110px 0 60px; }

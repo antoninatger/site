@@ -128,7 +128,7 @@ blockquote p { margin: 0; }
     <div>
       <h2>{{ t.intervenant }}</h2>
       <p>{{ reglages.presentation }}</p>
-      <div class="refs">{{ reglages.references }} · {{ t.accueilli.replace('{e}', chiffres.etablissements|string).replace('{m}', chiffres.mediatheques|string) }}</div>
+      <div class="refs">{{ reglages.references }} · {{ t.accueilli.replace('{l}', chiffres.lieux|string) }}</div>
     </div>
   </div>
 

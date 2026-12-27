@@ -72,9 +72,9 @@ def slugifier(s):
     return s or "sans-titre"
 
 
-# Compteurs écrits [[etablissements]], [[mediatheques]], [[structures]], [[interventions]]
+# Compteurs écrits [[etablissements]], [[mediatheques]], [[structures]], [[interventions]], [[lieux]]
 # dans les pages et references.yaml : remplacés par les chiffres de contenu/confiance.yaml.
-RE_CHIFFRE = re.compile(r"\[\[(etablissements|mediatheques|structures|interventions)\]\]")
+RE_CHIFFRE = re.compile(r"\[\[(etablissements|mediatheques|structures|interventions|lieux)\]\]")
 _CONFIANCE = {}
 
 
@@ -90,7 +90,9 @@ def confiance():
             c[k] = c.get(k) or []
         c["chiffres"] = {"etablissements": len(c["etablissements"]), "mediatheques": len(c["mediatheques"]),
                          "structures": len(c["etablissements"]) + len(c["mediatheques"]),
-                         "interventions": int(c.get("interventions") or 0)}
+                         # Bilan du Hub, arrondi à la dizaine inférieure : « plus de 670 », « plus de 240 ».
+                         "interventions": int(c.get("interventions") or 0) // 10 * 10}
+        c["chiffres"]["lieux"] = max(int(c.get("lieux") or 0), c["chiffres"]["structures"]) // 10 * 10
         _CONFIANCE.update(c)
     return _CONFIANCE
 

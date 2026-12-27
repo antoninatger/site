@@ -22,6 +22,9 @@ liste « Ils m'ont fait confiance » (s'il n'y est pas déjà) et le compteur d'
 augmente du nombre de séances. Chaque intervention n'est comptée qu'une fois : son
 empreinte (un code illisible) est gardée dans `deja_comptees`.
 
+Les interventions datées du jour du bilan (`bilan_au`) ou avant sont déjà dans les chiffres
+du bilan : seuls leurs noms sont ajoutés. Un nouveau lieu après le bilan ajoute 1 à `lieux`.
+
 Premier passage (deja_comptees vide) : les interventions déjà passées sont seulement
 notées, sans toucher au compteur, qui les inclut déjà. Les noms manquants sont ajoutés.
 
@@ -91,12 +94,16 @@ def synchroniser(donnees, conf, aujourd_hui=None):
         if e in comptees:
             continue
         comptees.add(e)
+        # Déjà compris dans le bilan complet du Hub (bilan_au) : on note le nom, sans toucher aux compteurs.
+        apres_bilan = not premier and date > str(conf.get("bilan_au") or "")
         if _cle(nom) not in connus:
             connus.add(_cle(nom))
             liste = _type(nom, i.get("type"))
             conf[liste].append(nom)
             changements.append(f"+ {nom} ({liste})")
-        if not premier:
+            if apres_bilan and conf.get("lieux"):
+                conf["lieux"] = int(conf["lieux"]) + 1
+        if apres_bilan:
             n = _seances(i.get("seances"))
             conf["interventions"] = int(conf.get("interventions") or 0) + n
             changements.append(f"+{n} intervention{'s' if n > 1 else ''} ({nom}, {date})")
