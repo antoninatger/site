@@ -685,6 +685,13 @@ a.jeu-card--image:hover .jeu-card__visuel::after { transition: transform .9s eas
 .aj--planete .aj-e2 { animation-delay: .7s; } .aj--planete .aj-e3 { animation-delay: 1.4s; }
 @keyframes aj-scintille { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
 
+/* Qui a dit quoi ? : un bulletin tombe dans l'urne */
+.aj--urne .aj-bulletin rect { fill: #fff; stroke: none; } .aj--urne .aj-bulletin path { fill: none; stroke: #5b2bd9; stroke-width: 1.8; }
+.aj--urne .aj-caisse { fill: #f47a20; stroke: none; } .aj--urne .aj-fente { fill: none; stroke: #1d1033; stroke-width: 3; }
+.aj--urne .aj-bulletin { animation: aj-vote 3s ease-in infinite; }
+@keyframes aj-vote { 0%, 45% { transform: none; } 70%, 88% { transform: translateY(25px); } 89% { transform: translateY(-34px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .aj--urne .aj-bulletin { animation: none; } }
+
 /* page Jeux : les jeux en accès libre en grand, deux par ligne, qui entrent l'un après l'autre */
 .jeux-libres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
 .jeux-libres .jeu-card h3 { font-size: 1.7rem; }
